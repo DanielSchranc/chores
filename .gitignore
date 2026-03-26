@@ -1,0 +1,7 @@
+node_modules/
+.output/
+.vinxi/
+dist/
+.turbo/
+*.tsbuildinfo
+apps/web/app/routeTree.gen.ts
