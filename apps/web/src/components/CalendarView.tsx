@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   startOfMonth,
   endOfMonth,
@@ -8,10 +9,26 @@ import {
 } from 'date-fns'
 import { Header } from './Header'
 import { CalendarCell } from './CalendarCell'
+import { ChoreModal } from './ChoreModal'
+import { ChoreDetailSheet } from './ChoreDetailSheet'
+import { TeamModal } from './TeamModal'
 import { generateOccurrences } from '@/lib/recurrence'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
 const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+type Sheet =
+  | { type: 'none' }
+  | { type: 'addChore' }
+  | { type: 'editChore'; definition: ChoreDefinition }
+  | {
+      type: 'choreDetail'
+      definition: ChoreDefinition
+      instance?: ChoreInstance
+      dueDate: string
+      instanceId: string
+    }
+  | { type: 'team' }
 
 interface CalendarViewProps {
   currentMonth: Date
@@ -20,14 +37,15 @@ interface CalendarViewProps {
   members: TeamMember[]
   onPrevMonth: () => void
   onNextMonth: () => void
-  onAddChore: () => void
-  onManageTeam: () => void
-  onChoreClick: (payload: {
-    definition: ChoreDefinition
-    instance?: ChoreInstance
-    dueDate: string
-    instanceId: string
-  }) => void
+  onAddDefinition: (def: Omit<ChoreDefinition, 'id'>) => void
+  onUpdateDefinition: (id: string, def: Omit<ChoreDefinition, 'id'>) => void
+  onRemoveDefinition: (id: string) => void
+  onAddMember: (name: string, color: string) => void
+  onRemoveMember: (id: string) => void
+  onMarkComplete: (instanceId: string, definitionId: string, dueDate: string, assigneeId?: string) => void
+  onMarkIncomplete: (instanceId: string, definitionId: string, dueDate: string, assigneeId?: string) => void
+  onReassign: (instanceId: string, definitionId: string, dueDate: string, assigneeId: string | undefined) => void
+  onRemoveInstancesForDefinition: (definitionId: string) => void
 }
 
 export function CalendarView({
@@ -37,10 +55,18 @@ export function CalendarView({
   members,
   onPrevMonth,
   onNextMonth,
-  onAddChore,
-  onManageTeam,
-  onChoreClick,
+  onAddDefinition,
+  onUpdateDefinition,
+  onRemoveDefinition,
+  onAddMember,
+  onRemoveMember,
+  onMarkComplete,
+  onMarkIncomplete,
+  onReassign,
+  onRemoveInstancesForDefinition,
 }: CalendarViewProps) {
+  const [sheet, setSheet] = useState<Sheet>({ type: 'none' })
+
   const monthStart = startOfMonth(currentMonth)
   const monthEnd = endOfMonth(currentMonth)
   const calStart = startOfWeek(monthStart, { weekStartsOn: 1 })
@@ -75,8 +101,8 @@ export function CalendarView({
         currentMonth={currentMonth}
         onPrevMonth={onPrevMonth}
         onNextMonth={onNextMonth}
-        onAddChore={onAddChore}
-        onManageTeam={onManageTeam}
+        onAddChore={() => setSheet({ type: 'addChore' })}
+        onManageTeam={() => setSheet({ type: 'team' })}
       />
 
       <div className="flex flex-row flex-1 overflow-hidden">
@@ -109,13 +135,82 @@ export function CalendarView({
                   currentMonth={currentMonth}
                   chores={chores}
                   members={members}
-                  onChoreClick={onChoreClick}
+                  onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+                    setSheet({ type: 'choreDetail', definition, instance, dueDate, instanceId })
+                  }
                 />
               )
             })}
           </div>
         </div>
       </div>
+
+      {/* Add/Edit Chore Modal */}
+      {(sheet.type === 'addChore' || sheet.type === 'editChore') && (
+        <ChoreModal
+          members={members}
+          editingDef={sheet.type === 'editChore' ? sheet.definition : undefined}
+          onSave={(def) => {
+            if (sheet.type === 'editChore') {
+              onUpdateDefinition(sheet.definition.id, def)
+            } else {
+              onAddDefinition(def)
+            }
+          }}
+          onClose={() => setSheet({ type: 'none' })}
+          onDelete={
+            sheet.type === 'editChore'
+              ? () => {
+                  if (confirm('Delete this chore and all its data?')) {
+                    onRemoveDefinition(sheet.definition.id)
+                    onRemoveInstancesForDefinition(sheet.definition.id)
+                    setSheet({ type: 'none' })
+                  }
+                }
+              : undefined
+          }
+        />
+      )}
+
+      {/* Chore Detail Sheet */}
+      {sheet.type === 'choreDetail' && (
+        <ChoreDetailSheet
+          definition={sheet.definition}
+          instance={instances.find((i) => i.id === sheet.instanceId)}
+          dueDate={sheet.dueDate}
+          members={members}
+          onMarkDone={() => {
+            const assigneeId =
+              instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
+              sheet.definition.defaultAssigneeId
+            onMarkComplete(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId)
+          }}
+          onMarkUndone={() => {
+            const assigneeId =
+              instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
+              sheet.definition.defaultAssigneeId
+            onMarkIncomplete(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId)
+          }}
+          onReassign={(assigneeId) => {
+            onReassign(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId)
+          }}
+          onEditChore={() =>
+            setSheet({ type: 'editChore', definition: sheet.definition })
+          }
+          onClose={() => setSheet({ type: 'none' })}
+        />
+      )}
+
+      {/* Team Modal */}
+      {sheet.type === 'team' && (
+        <TeamModal
+          members={members}
+          definitions={definitions}
+          onAddMember={onAddMember}
+          onRemoveMember={onRemoveMember}
+          onClose={() => setSheet({ type: 'none' })}
+        />
+      )}
     </div>
   )
 }
