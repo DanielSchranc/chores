@@ -4,4 +4,5 @@ node_modules/
 dist/
 .turbo/
 *.tsbuildinfo
+app.config.timestamp_*.js
 apps/web/app/routeTree.gen.ts
