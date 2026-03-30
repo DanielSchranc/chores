@@ -1,9 +1,19 @@
-import { eachDayOfInterval, format, isToday, isSameDay } from 'date-fns'
+import { useEffect, useState } from 'react'
+import { eachDayOfInterval, format, isToday, isSameDay, isWithinInterval } from 'date-fns'
+import { ChoreChip } from './ChoreChip'
+import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i)
 const HOUR_HEIGHT_REM = 3
-import { ChoreChip } from './ChoreChip'
-import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
+
+function useNow(intervalMs = 60_000): Date {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), intervalMs)
+    return () => clearInterval(id)
+  }, [intervalMs])
+  return now
+}
 
 interface WeekViewProps {
   rangeStart: Date
@@ -33,7 +43,10 @@ export function WeekView({
   onDateSelect,
   onTimeSlotDoubleClick,
 }: WeekViewProps) {
+  const now = useNow()
   const days = eachDayOfInterval({ start: rangeStart, end: rangeEnd })
+  const todayInRange = isWithinInterval(now, { start: rangeStart, end: rangeEnd })
+  const nowTopRem = (now.getHours() + now.getMinutes() / 60) * HOUR_HEIGHT_REM
 
   // All-day chores: definitions without a time, keyed by date string
   const allDayByDate = new Map<string, Array<{ definition: ChoreDefinition; instance?: ChoreInstance; dueDate: string; instanceId: string }>>()
@@ -175,6 +188,17 @@ export function WeekView({
                     />
                   )
                 })}
+
+                {/* Current time indicator */}
+                {todayInRange && isToday(day) && (
+                  <div
+                    className="absolute left-0 right-0 z-20 pointer-events-none flex items-center"
+                    style={{ top: `${nowTopRem}rem` }}
+                  >
+                    <div className="w-2 h-2 rounded-full bg-blue-500 -ml-1 flex-shrink-0" />
+                    <div className="flex-1 h-px bg-blue-500" />
+                  </div>
+                )}
 
                 {/* Timed chore blocks */}
                 {timedChores.map(({ definition: def, instance, dueDate, instanceId }) => {
