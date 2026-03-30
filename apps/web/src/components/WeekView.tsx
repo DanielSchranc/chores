@@ -1,4 +1,6 @@
 import { eachDayOfInterval, format, isToday, isSameDay } from 'date-fns'
+
+const HOURS = Array.from({ length: 24 }, (_, i) => i)
 import { ChoreChip } from './ChoreChip'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
@@ -28,6 +30,7 @@ export function WeekView({
   members,
   onChoreClick,
   onDateSelect,
+  onTimeSlotDoubleClick,
 }: WeekViewProps) {
   const days = eachDayOfInterval({ start: rangeStart, end: rangeEnd })
 
@@ -122,8 +125,34 @@ export function WeekView({
         })}
       </div>
 
-      {/* Scrollable time grid — added in task #32 */}
-      <div className="flex-1 overflow-auto" />
+      {/* Scrollable time grid */}
+      <div className="flex-1 overflow-auto">
+        {HOURS.map((hour) => {
+          const label = `${String(hour).padStart(2, '0')}:00`
+          return (
+            <div
+              key={hour}
+              className="grid border-b border-gray-100"
+              style={{ gridTemplateColumns: `4rem repeat(${colCount}, 1fr)`, height: '3rem' }}
+            >
+              {/* Hour label */}
+              <div className="border-r border-gray-200 flex items-start justify-end pr-2 pt-0.5">
+                <span className="text-xs text-gray-400">{label}</span>
+              </div>
+              {/* Day cells */}
+              {days.map((day) => (
+                <div
+                  key={day.toISOString()}
+                  className="border-r border-gray-100 hover:bg-blue-50/30 transition-colors cursor-default"
+                  onDoubleClick={() =>
+                    onTimeSlotDoubleClick(day, label)
+                  }
+                />
+              ))}
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }
