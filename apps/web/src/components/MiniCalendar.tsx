@@ -78,7 +78,8 @@ export function MiniCalendar({ selectedDate, onDateSelect }: MiniCalendarProps) 
           return (
             <button
               key={day.toISOString()}
-              aria-label={format(day, 'd')}
+              aria-label={format(day, 'MMMM d, yyyy')}
+              aria-pressed={selected}
               onClick={() => {
                 onDateSelect(day)
                 setViewDate(day)
