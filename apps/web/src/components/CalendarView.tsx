@@ -12,6 +12,7 @@ import { CalendarCell } from './CalendarCell'
 import { ChoreModal } from './ChoreModal'
 import { ChoreDetailSheet } from './ChoreDetailSheet'
 import { TeamModal } from './TeamModal'
+import { useCalendarState } from '@/hooks/useCalendarState'
 import { generateOccurrences } from '@/lib/recurrence'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
@@ -31,12 +32,9 @@ type Sheet =
   | { type: 'team' }
 
 interface CalendarViewProps {
-  currentMonth: Date
   definitions: ChoreDefinition[]
   instances: ChoreInstance[]
   members: TeamMember[]
-  onPrevMonth: () => void
-  onNextMonth: () => void
   onAddDefinition: (def: Omit<ChoreDefinition, 'id'>) => void
   onUpdateDefinition: (id: string, def: Omit<ChoreDefinition, 'id'>) => void
   onRemoveDefinition: (id: string) => void
@@ -49,12 +47,9 @@ interface CalendarViewProps {
 }
 
 export function CalendarView({
-  currentMonth,
   definitions,
   instances,
   members,
-  onPrevMonth,
-  onNextMonth,
   onAddDefinition,
   onUpdateDefinition,
   onRemoveDefinition,
@@ -65,10 +60,19 @@ export function CalendarView({
   onReassign,
   onRemoveInstancesForDefinition,
 }: CalendarViewProps) {
+  const {
+    selectedDate,
+    selectedView,
+    headerLabel,
+    goToPrev,
+    goToNext,
+    goToToday,
+    setSelectedView,
+  } = useCalendarState()
   const [sheet, setSheet] = useState<Sheet>({ type: 'none' })
 
-  const monthStart = startOfMonth(currentMonth)
-  const monthEnd = endOfMonth(currentMonth)
+  const monthStart = startOfMonth(selectedDate)
+  const monthEnd = endOfMonth(selectedDate)
   const calStart = startOfWeek(monthStart, { weekStartsOn: 1 })
   const calEnd = endOfWeek(monthEnd, { weekStartsOn: 1 })
   const days = eachDayOfInterval({ start: calStart, end: calEnd })
@@ -98,9 +102,12 @@ export function CalendarView({
   return (
     <div className="flex flex-col h-screen">
       <Header
-        currentMonth={currentMonth}
-        onPrevMonth={onPrevMonth}
-        onNextMonth={onNextMonth}
+        headerLabel={headerLabel}
+        selectedView={selectedView}
+        onPrev={goToPrev}
+        onNext={goToNext}
+        onToday={goToToday}
+        onViewChange={setSelectedView}
         onAddChore={() => setSheet({ type: 'addChore' })}
         onManageTeam={() => setSheet({ type: 'team' })}
       />
@@ -132,7 +139,7 @@ export function CalendarView({
                 <CalendarCell
                   key={dateStr}
                   date={day}
-                  currentMonth={currentMonth}
+                  currentMonth={selectedDate}
                   chores={chores}
                   members={members}
                   onChoreClick={({ definition, instance, dueDate, instanceId }) =>
