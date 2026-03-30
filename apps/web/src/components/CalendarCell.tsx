@@ -60,6 +60,7 @@ export function CalendarCell({
             <ChoreChip
               key={chore.instanceId}
               title={chore.definition.title}
+              time={chore.definition.time}
               assignee={assignee}
               completed={!!chore.instance?.completedAt}
               color={color}

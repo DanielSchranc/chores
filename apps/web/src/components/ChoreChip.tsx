@@ -2,6 +2,7 @@ import type { TeamMember } from '@/lib/types'
 
 interface ChoreChipProps {
   title: string
+  time?: string
   assignee?: TeamMember
   completed: boolean
   color: string
@@ -10,6 +11,7 @@ interface ChoreChipProps {
 
 export function ChoreChip({
   title,
+  time,
   assignee,
   completed,
   color,
@@ -33,6 +35,9 @@ export function ChoreChip({
       style={{ backgroundColor: color + '22', color }}
     >
       <span className={`truncate flex-1 ${completed ? 'line-through' : ''}`}>
+        {time && (
+          <span className="mr-1 opacity-75">{time}</span>
+        )}
         {title}
       </span>
       {initials && (

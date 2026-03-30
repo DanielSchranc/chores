@@ -155,21 +155,28 @@ export function ChoreDetailSheet({
 function getRecurrenceLabel(def: ChoreDefinition): string {
   const { recurrence: r } = def
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+  let label: string
   switch (r.type) {
     case 'once':
-      return 'One-time'
+      label = 'One-time'
+      break
     case 'daily':
-      return 'Every day'
+      label = 'Every day'
+      break
     case 'weekly': {
       const days = (r.daysOfWeek ?? []).map((d) => DOW[d] ?? d).join(', ')
       const every = r.interval && r.interval > 1 ? `Every ${r.interval} weeks` : 'Weekly'
-      return days ? `${every} on ${days}` : every
+      label = days ? `${every} on ${days}` : every
+      break
     }
     case 'monthly':
-      return `Monthly on day ${r.dayOfMonth ?? 1}`
+      label = `Monthly on day ${r.dayOfMonth ?? 1}`
+      break
     case 'custom':
-      return `Every ${r.interval ?? 1} ${r.intervalUnit ?? 'days'}`
+      label = `Every ${r.interval ?? 1} ${r.intervalUnit ?? 'days'}`
+      break
     default:
-      return r.type
+      label = r.type
   }
+  return def.time ? `${label} at ${def.time}` : label
 }
