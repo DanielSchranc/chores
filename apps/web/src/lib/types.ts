@@ -1,3 +1,5 @@
+export type CalendarView = 'month' | 'week' | 'workWeek'
+
 export interface TeamMember {
   id: string
   name: string
