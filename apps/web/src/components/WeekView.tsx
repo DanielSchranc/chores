@@ -1,6 +1,7 @@
 import { eachDayOfInterval, format, isToday, isSameDay } from 'date-fns'
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i)
+const HOUR_HEIGHT_REM = 3
 import { ChoreChip } from './ChoreChip'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
@@ -127,31 +128,96 @@ export function WeekView({
 
       {/* Scrollable time grid */}
       <div className="flex-1 overflow-auto">
-        {HOURS.map((hour) => {
-          const label = `${String(hour).padStart(2, '0')}:00`
-          return (
-            <div
-              key={hour}
-              className="grid border-b border-gray-100"
-              style={{ gridTemplateColumns: `4rem repeat(${colCount}, 1fr)`, height: '3rem' }}
-            >
-              {/* Hour label */}
-              <div className="border-r border-gray-200 flex items-start justify-end pr-2 pt-0.5">
-                <span className="text-xs text-gray-400">{label}</span>
+        <div
+          className="grid relative"
+          style={{
+            gridTemplateColumns: `4rem repeat(${colCount}, 1fr)`,
+            height: `${HOURS.length * HOUR_HEIGHT_REM}rem`,
+          }}
+        >
+          {/* Hour label gutter */}
+          <div className="border-r border-gray-200 relative">
+            {HOURS.map((hour) => (
+              <div
+                key={hour}
+                className="absolute flex items-start justify-end pr-2 pt-0.5 w-full"
+                style={{ top: `${hour * HOUR_HEIGHT_REM}rem`, height: `${HOUR_HEIGHT_REM}rem` }}
+              >
+                <span className="text-xs text-gray-400">
+                  {`${String(hour).padStart(2, '0')}:00`}
+                </span>
               </div>
-              {/* Day cells */}
-              {days.map((day) => (
-                <div
-                  key={day.toISOString()}
-                  className="border-r border-gray-100 hover:bg-blue-50/30 transition-colors cursor-default"
-                  onDoubleClick={() =>
-                    onTimeSlotDoubleClick(day, label)
-                  }
-                />
-              ))}
-            </div>
-          )
-        })}
+            ))}
+          </div>
+
+          {/* Day columns */}
+          {days.map((day) => {
+            const dateStr = format(day, 'yyyy-MM-dd')
+            const timedChores = definitions
+              .filter((def) => !!def.time)
+              .map((def) => {
+                const instanceId = `${def.id}:${dateStr}`
+                const instance = instances.find((i) => i.id === instanceId)
+                return { definition: def, instance, dueDate: dateStr, instanceId }
+              })
+
+            return (
+              <div key={dateStr} className="border-r border-gray-200 relative">
+                {/* Hour boundary lines + double-click targets */}
+                {HOURS.map((hour) => {
+                  const label = `${String(hour).padStart(2, '0')}:00`
+                  return (
+                    <div
+                      key={hour}
+                      className="absolute w-full border-b border-gray-100 hover:bg-blue-50/30 transition-colors"
+                      style={{ top: `${hour * HOUR_HEIGHT_REM}rem`, height: `${HOUR_HEIGHT_REM}rem` }}
+                      onDoubleClick={() => onTimeSlotDoubleClick(day, label)}
+                    />
+                  )
+                })}
+
+                {/* Timed chore blocks */}
+                {timedChores.map(({ definition: def, instance, dueDate, instanceId }) => {
+                  const [hStr, mStr] = (def.time ?? '00:00').split(':')
+                  const hour = parseInt(hStr ?? '0', 10)
+                  const minute = parseInt(mStr ?? '0', 10)
+                  const topRem = hour * HOUR_HEIGHT_REM + (minute / 60) * HOUR_HEIGHT_REM
+                  const color = stringToColor(def.id)
+                  const memberId = instance?.assigneeId ?? def.defaultAssigneeId
+                  const assignee = memberId ? members.find((m) => m.id === memberId) : undefined
+                  const initials = assignee
+                    ? assignee.name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2)
+                    : null
+                  return (
+                    <button
+                      key={instanceId}
+                      onClick={() => onChoreClick({ definition: def, instance, dueDate, instanceId })}
+                      className="absolute left-0 right-0 mx-0.5 rounded text-xs overflow-hidden z-10 flex items-center gap-1 px-1"
+                      style={{
+                        top: `${topRem}rem`,
+                        height: `${HOUR_HEIGHT_REM}rem`,
+                        backgroundColor: color + '22',
+                        borderLeft: `3px solid ${color}`,
+                        color,
+                        opacity: instance?.completedAt ? 0.5 : 1,
+                      }}
+                    >
+                      <span className="truncate flex-1 font-medium">{def.title}</span>
+                      {initials && (
+                        <span
+                          className="flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white"
+                          style={{ backgroundColor: assignee?.color ?? color }}
+                        >
+                          {initials}
+                        </span>
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
