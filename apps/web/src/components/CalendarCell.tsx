@@ -35,12 +35,20 @@ export function CalendarCell({
 
   return (
     <div
+      role="gridcell"
+      tabIndex={0}
+      aria-label={format(date, 'MMMM d, yyyy')}
+      aria-current={isToday(date) ? 'date' : undefined}
       data-testid={`cell-${dateStr}`}
       className={`min-h-24 p-1 border-b border-r border-gray-200 cursor-pointer ${
         inMonth ? 'bg-white' : 'bg-gray-50'
       }`}
       onClick={() => onDateSelect?.(date)}
       onDoubleClick={() => onDateDoubleClick?.(date)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') onDateSelect?.(date)
+        if (e.key === ' ') { e.preventDefault(); onDateSelect?.(date) }
+      }}
     >
       <div className="flex items-center justify-end mb-1">
         <span
