@@ -2,9 +2,11 @@
 
 ## Commit Message Format
 ```
-<type>: <description>
+<type>[optional scope]: <description>
 
-<optional body>
+[optional body]
+
+[optional footer(s)]
 ```
 
 Types: feat, fix, refactor, docs, test, chore, perf, ci
