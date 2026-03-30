@@ -6,3 +6,4 @@ dist/
 *.tsbuildinfo
 app.config.timestamp_*.js
 apps/web/app/routeTree.gen.ts
+coverage/
