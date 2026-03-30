@@ -5,6 +5,7 @@
     "build": { "outputs": [".output/**"], "dependsOn": ["^build"] },
     "lint": { "dependsOn": ["^lint"] },
     "format": { "cache": false },
-    "typecheck": { "dependsOn": ["^typecheck"] }
+    "typecheck": { "dependsOn": ["^typecheck"] },
+    "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] }
   }
 }
