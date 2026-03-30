@@ -6,7 +6,7 @@ on:
 
 jobs:
   ci:
-    name: Lint, Typecheck, Build
+    name: Lint, Test, Build, Typecheck
     runs-on: ubuntu-latest
 
     steps:
