@@ -47,7 +47,8 @@ function deriveRange(
 			? new Date(rangeStart.getTime() + 4 * 24 * 60 * 60 * 1000) // Mon–Fri
 			: endOfWeek(date, { weekStartsOn: WEEK_STARTS_ON }); // Mon–Sun
 
-	const headerLabel = format(rangeStart, "MMM d") + " – " + format(rangeEnd, "MMM d, yyyy");
+	const headerLabel =
+		format(rangeStart, "MMM d") + " – " + format(rangeEnd, "MMM d, yyyy");
 
 	return { rangeStart, rangeEnd, headerLabel };
 }
@@ -56,14 +57,21 @@ export function useCalendarState(): CalendarState {
 	const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
 	const [selectedView, setSelectedView] = useState<CalendarView>("month");
 
-	const { rangeStart, rangeEnd, headerLabel } = deriveRange(selectedDate, selectedView);
+	const { rangeStart, rangeEnd, headerLabel } = deriveRange(
+		selectedDate,
+		selectedView,
+	);
 
 	function goToPrev() {
-		setSelectedDate((d) => (selectedView === "month" ? subMonths(d, 1) : subWeeks(d, 1)));
+		setSelectedDate((d) =>
+			selectedView === "month" ? subMonths(d, 1) : subWeeks(d, 1),
+		);
 	}
 
 	function goToNext() {
-		setSelectedDate((d) => (selectedView === "month" ? addMonths(d, 1) : addWeeks(d, 1)));
+		setSelectedDate((d) =>
+			selectedView === "month" ? addMonths(d, 1) : addWeeks(d, 1),
+		);
 	}
 
 	function goToToday() {

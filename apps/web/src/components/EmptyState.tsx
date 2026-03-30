@@ -22,7 +22,9 @@ export function EmptyState({ onAddChore }: EmptyStateProps) {
 			</div>
 			<div>
 				<p className="text-sm font-semibold text-gray-800">No chores yet</p>
-				<p className="text-xs text-gray-500 mt-1">Add your first chore to get started</p>
+				<p className="text-xs text-gray-500 mt-1">
+					Add your first chore to get started
+				</p>
 			</div>
 			<button
 				onClick={onAddChore}

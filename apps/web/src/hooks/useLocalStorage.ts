@@ -16,7 +16,8 @@ export function useLocalStorage<T>(
 	const setValue = useCallback(
 		(value: T | ((prev: T) => T)) => {
 			setStored((prev) => {
-				const next = typeof value === "function" ? (value as (prev: T) => T)(prev) : value;
+				const next =
+					typeof value === "function" ? (value as (prev: T) => T)(prev) : value;
 				try {
 					localStorage.setItem(key, JSON.stringify(next));
 				} catch {

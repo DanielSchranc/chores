@@ -9,7 +9,14 @@ interface ChoreChipProps {
 	onClick: () => void;
 }
 
-export function ChoreChip({ title, time, assignee, completed, color, onClick }: ChoreChipProps) {
+export function ChoreChip({
+	title,
+	time,
+	assignee,
+	completed,
+	color,
+	onClick,
+}: ChoreChipProps) {
 	const initials = assignee
 		? assignee.name
 				.split(" ")

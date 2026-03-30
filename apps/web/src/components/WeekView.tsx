@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { eachDayOfInterval, format, isToday, isSameDay, isWithinInterval } from "date-fns";
+import {
+	eachDayOfInterval,
+	format,
+	isToday,
+	isSameDay,
+	isWithinInterval,
+} from "date-fns";
 import { ChoreChip } from "./ChoreChip";
 import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
 
@@ -45,7 +51,10 @@ export function WeekView({
 }: WeekViewProps) {
 	const now = useNow();
 	const days = eachDayOfInterval({ start: rangeStart, end: rangeEnd });
-	const todayInRange = isWithinInterval(now, { start: rangeStart, end: rangeEnd });
+	const todayInRange = isWithinInterval(now, {
+		start: rangeStart,
+		end: rangeEnd,
+	});
 	const nowTopRem = (now.getHours() + now.getMinutes() / 60) * HOUR_HEIGHT_REM;
 
 	// All-day chores: definitions without a time, keyed by date string
@@ -70,7 +79,12 @@ export function WeekView({
 			const instance = instances.find((i) => i.id === instanceId);
 			if (instance !== undefined || def.recurrence.startDate <= dateStr) {
 				const existing = allDayByDate.get(dateStr) ?? [];
-				existing.push({ definition: def, instance, dueDate: dateStr, instanceId });
+				existing.push({
+					definition: def,
+					instance,
+					dueDate: dateStr,
+					instanceId,
+				});
 				allDayByDate.set(dateStr, existing);
 			}
 		}
@@ -127,10 +141,17 @@ export function WeekView({
 					const dateStr = format(day, "yyyy-MM-dd");
 					const chores = allDayByDate.get(dateStr) ?? [];
 					return (
-						<div key={dateStr} className="border-r border-gray-200 p-1 space-y-0.5 min-h-8">
+						<div
+							key={dateStr}
+							className="border-r border-gray-200 p-1 space-y-0.5 min-h-8"
+						>
 							{chores.map((chore) => {
-								const memberId = chore.instance?.assigneeId ?? chore.definition.defaultAssigneeId;
-								const assignee = memberId ? members.find((m) => m.id === memberId) : undefined;
+								const memberId =
+									chore.instance?.assigneeId ??
+									chore.definition.defaultAssigneeId;
+								const assignee = memberId
+									? members.find((m) => m.id === memberId)
+									: undefined;
 								return (
 									<ChoreChip
 										key={chore.instanceId}
@@ -162,7 +183,10 @@ export function WeekView({
 							<div
 								key={hour}
 								className="absolute flex items-start justify-end pr-2 pt-0.5 w-full"
-								style={{ top: `${hour * HOUR_HEIGHT_REM}rem`, height: `${HOUR_HEIGHT_REM}rem` }}
+								style={{
+									top: `${hour * HOUR_HEIGHT_REM}rem`,
+									height: `${HOUR_HEIGHT_REM}rem`,
+								}}
 							>
 								<span className="text-xs text-gray-400">
 									{`${String(hour).padStart(2, "0")}:00`}
@@ -179,7 +203,12 @@ export function WeekView({
 							.map((def) => {
 								const instanceId = `${def.id}:${dateStr}`;
 								const instance = instances.find((i) => i.id === instanceId);
-								return { definition: def, instance, dueDate: dateStr, instanceId };
+								return {
+									definition: def,
+									instance,
+									dueDate: dateStr,
+									instanceId,
+								};
 							});
 
 						return (
@@ -213,50 +242,65 @@ export function WeekView({
 								)}
 
 								{/* Timed chore blocks */}
-								{timedChores.map(({ definition: def, instance, dueDate, instanceId }) => {
-									const [hStr, mStr] = (def.time ?? "00:00").split(":");
-									const hour = parseInt(hStr ?? "0", 10);
-									const minute = parseInt(mStr ?? "0", 10);
-									const topRem = hour * HOUR_HEIGHT_REM + (minute / 60) * HOUR_HEIGHT_REM;
-									const color = stringToColor(def.id);
-									const memberId = instance?.assigneeId ?? def.defaultAssigneeId;
-									const assignee = memberId ? members.find((m) => m.id === memberId) : undefined;
-									const initials = assignee
-										? assignee.name
-												.split(" ")
-												.map((n) => n[0])
-												.join("")
-												.toUpperCase()
-												.slice(0, 2)
-										: null;
-									return (
-										<button
-											key={instanceId}
-											onClick={() =>
-												onChoreClick({ definition: def, instance, dueDate, instanceId })
-											}
-											className="absolute left-0 right-0 mx-0.5 rounded text-xs overflow-hidden z-10 flex items-center gap-1 px-1"
-											style={{
-												top: `${topRem}rem`,
-												height: `${HOUR_HEIGHT_REM}rem`,
-												backgroundColor: color + "22",
-												borderLeft: `3px solid ${color}`,
-												color,
-												opacity: instance?.completedAt ? 0.5 : 1,
-											}}
-										>
-											<span className="truncate flex-1 font-medium">{def.title}</span>
-											{initials && (
-												<span
-													className="flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white"
-													style={{ backgroundColor: assignee?.color ?? color }}
-												>
-													{initials}
+								{timedChores.map(
+									({ definition: def, instance, dueDate, instanceId }) => {
+										const [hStr, mStr] = (def.time ?? "00:00").split(":");
+										const hour = parseInt(hStr ?? "0", 10);
+										const minute = parseInt(mStr ?? "0", 10);
+										const topRem =
+											hour * HOUR_HEIGHT_REM + (minute / 60) * HOUR_HEIGHT_REM;
+										const color = stringToColor(def.id);
+										const memberId =
+											instance?.assigneeId ?? def.defaultAssigneeId;
+										const assignee = memberId
+											? members.find((m) => m.id === memberId)
+											: undefined;
+										const initials = assignee
+											? assignee.name
+													.split(" ")
+													.map((n) => n[0])
+													.join("")
+													.toUpperCase()
+													.slice(0, 2)
+											: null;
+										return (
+											<button
+												key={instanceId}
+												onClick={() =>
+													onChoreClick({
+														definition: def,
+														instance,
+														dueDate,
+														instanceId,
+													})
+												}
+												className="absolute left-0 right-0 mx-0.5 rounded text-xs overflow-hidden z-10 flex items-center gap-1 px-1"
+												style={{
+													top: `${topRem}rem`,
+													height: `${HOUR_HEIGHT_REM}rem`,
+													backgroundColor: color + "22",
+													borderLeft: `3px solid ${color}`,
+													color,
+													opacity: instance?.completedAt ? 0.5 : 1,
+												}}
+											>
+												<span className="truncate flex-1 font-medium">
+													{def.title}
 												</span>
-											)}
-										</button>
-									);
-								})}
+												{initials && (
+													<span
+														className="flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white"
+														style={{
+															backgroundColor: assignee?.color ?? color,
+														}}
+													>
+														{initials}
+													</span>
+												)}
+											</button>
+										);
+									},
+								)}
 							</div>
 						);
 					})}

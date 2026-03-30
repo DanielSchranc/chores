@@ -29,7 +29,9 @@ export function TeamModal({
 	}
 
 	function handleRemove(member: TeamMember) {
-		const assignedChores = definitions.filter((d) => d.defaultAssigneeId === member.id);
+		const assignedChores = definitions.filter(
+			(d) => d.defaultAssigneeId === member.id,
+		);
 		if (assignedChores.length > 0) {
 			const names = assignedChores.map((d) => d.title).join(", ");
 			if (
@@ -48,8 +50,16 @@ export function TeamModal({
 			<div className="bg-white rounded-xl shadow-xl w-full max-w-sm">
 				<div className="flex items-center justify-between p-4 border-b border-gray-200">
 					<h2 className="text-lg font-semibold text-gray-900">Team Members</h2>
-					<button onClick={onClose} className="p-1.5 rounded-md hover:bg-gray-100 text-gray-500">
-						<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<button
+						onClick={onClose}
+						className="p-1.5 rounded-md hover:bg-gray-100 text-gray-500"
+					>
+						<svg
+							className="w-5 h-5"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
 							<path
 								strokeLinecap="round"
 								strokeLinejoin="round"
@@ -69,7 +79,10 @@ export function TeamModal({
 					) : (
 						<ul className="space-y-2">
 							{members.map((member) => (
-								<li key={member.id} className="flex items-center justify-between py-1">
+								<li
+									key={member.id}
+									className="flex items-center justify-between py-1"
+								>
 									<div className="flex items-center gap-2">
 										<div
 											className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
@@ -82,7 +95,9 @@ export function TeamModal({
 												.toUpperCase()
 												.slice(0, 2)}
 										</div>
-										<span className="text-sm font-medium text-gray-900">{member.name}</span>
+										<span className="text-sm font-medium text-gray-900">
+											{member.name}
+										</span>
 									</div>
 									<button
 										onClick={() => handleRemove(member)}
@@ -97,7 +112,9 @@ export function TeamModal({
 
 					{/* Add member form */}
 					<form onSubmit={handleAdd} className="border-t border-gray-200 pt-4">
-						<label className="block text-sm font-medium text-gray-700 mb-2">Add Member</label>
+						<label className="block text-sm font-medium text-gray-700 mb-2">
+							Add Member
+						</label>
 						<div className="flex gap-2">
 							<input
 								type="text"
@@ -128,7 +145,9 @@ export function TeamModal({
 									type="button"
 									onClick={() => setColor(c)}
 									className={`w-5 h-5 rounded-full transition-transform ${
-										color === c ? "scale-125 ring-2 ring-offset-1 ring-gray-400" : ""
+										color === c
+											? "scale-125 ring-2 ring-offset-1 ring-gray-400"
+											: ""
 									}`}
 									style={{ backgroundColor: c }}
 									title={c}

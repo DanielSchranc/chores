@@ -53,7 +53,12 @@ export function MonthView({
 			const instanceId = `${def.id}:${dateStr}`;
 			const instance = instances.find((i) => i.id === instanceId);
 			const existing = choresByDate.get(dateStr) ?? [];
-			existing.push({ definition: def, instance, dueDate: dateStr, instanceId });
+			existing.push({
+				definition: def,
+				instance,
+				dueDate: dateStr,
+				instanceId,
+			});
 			choresByDate.set(dateStr, existing);
 		}
 	}

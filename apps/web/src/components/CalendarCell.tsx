@@ -56,7 +56,11 @@ export function CalendarCell({
 			<div className="flex items-center justify-end mb-1">
 				<span
 					className={`text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full ${
-						today ? "bg-blue-600 text-white" : inMonth ? "text-gray-900" : "text-gray-400"
+						today
+							? "bg-blue-600 text-white"
+							: inMonth
+								? "text-gray-900"
+								: "text-gray-400"
 					}`}
 				>
 					{dayNum}
@@ -64,8 +68,11 @@ export function CalendarCell({
 			</div>
 			<div className="space-y-0.5">
 				{chores.map((chore) => {
-					const memberId = chore.instance?.assigneeId ?? chore.definition.defaultAssigneeId;
-					const assignee = memberId ? members.find((m) => m.id === memberId) : undefined;
+					const memberId =
+						chore.instance?.assigneeId ?? chore.definition.defaultAssigneeId;
+					const assignee = memberId
+						? members.find((m) => m.id === memberId)
+						: undefined;
 					// Use a consistent color per definition based on id hash
 					const color = stringToColor(chore.definition.id);
 					return (

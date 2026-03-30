@@ -37,12 +37,19 @@ export function ChoreDetailSheet({
 			{/* Sheet */}
 			<div className="fixed right-0 top-0 h-full w-full max-w-sm bg-white shadow-xl z-50 flex flex-col">
 				<div className="flex items-center justify-between p-4 border-b border-gray-200">
-					<h2 className="text-lg font-semibold text-gray-900 truncate">{definition.title}</h2>
+					<h2 className="text-lg font-semibold text-gray-900 truncate">
+						{definition.title}
+					</h2>
 					<button
 						onClick={onClose}
 						className="p-1.5 rounded-md hover:bg-gray-100 text-gray-500 flex-shrink-0"
 					>
-						<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<svg
+							className="w-5 h-5"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
 							<path
 								strokeLinecap="round"
 								strokeLinejoin="round"
@@ -56,7 +63,9 @@ export function ChoreDetailSheet({
 				<div className="flex-1 overflow-y-auto p-4 space-y-4">
 					{/* Due date */}
 					<div>
-						<p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Due</p>
+						<p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
+							Due
+						</p>
 						<p className="text-sm text-gray-900">{dueDateFormatted}</p>
 					</div>
 
@@ -80,10 +89,16 @@ export function ChoreDetailSheet({
 
 					{/* Status */}
 					<div>
-						<p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Status</p>
+						<p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
+							Status
+						</p>
 						{completed ? (
 							<div className="flex items-center gap-1.5 text-sm text-green-700">
-								<svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+								<svg
+									className="w-4 h-4"
+									fill="currentColor"
+									viewBox="0 0 20 20"
+								>
 									<path
 										fillRule="evenodd"
 										d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
@@ -94,7 +109,8 @@ export function ChoreDetailSheet({
 									Done
 									{instance?.completedAt && (
 										<span className="text-gray-500 ml-1">
-											({format(new Date(instance.completedAt), "MMM d, h:mm a")})
+											({format(new Date(instance.completedAt), "MMM d, h:mm a")}
+											)
 										</span>
 									)}
 								</span>
@@ -165,7 +181,8 @@ function getRecurrenceLabel(def: ChoreDefinition): string {
 			break;
 		case "weekly": {
 			const days = (r.daysOfWeek ?? []).map((d) => DOW[d] ?? d).join(", ");
-			const every = r.interval && r.interval > 1 ? `Every ${r.interval} weeks` : "Weekly";
+			const every =
+				r.interval && r.interval > 1 ? `Every ${r.interval} weeks` : "Weekly";
 			label = days ? `${every} on ${days}` : every;
 			break;
 		}

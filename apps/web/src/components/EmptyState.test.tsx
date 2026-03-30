@@ -11,7 +11,9 @@ describe("EmptyState", () => {
 
 	it("renders an add chore call-to-action button", () => {
 		render(<EmptyState onAddChore={vi.fn()} />);
-		expect(screen.getByRole("button", { name: /add.*chore/i })).toBeInTheDocument();
+		expect(
+			screen.getByRole("button", { name: /add.*chore/i }),
+		).toBeInTheDocument();
 	});
 
 	it("calls onAddChore when the button is clicked", async () => {

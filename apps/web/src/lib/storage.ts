@@ -26,5 +26,6 @@ export const storage = {
 	saveChoreDefinitions: <T>(defs: T[]) => save(KEYS.choreDefinitions, defs),
 
 	loadChoreInstances: <T>() => load<T[]>(KEYS.choreInstances, [] as T[]),
-	saveChoreInstances: <T>(instances: T[]) => save(KEYS.choreInstances, instances),
+	saveChoreInstances: <T>(instances: T[]) =>
+		save(KEYS.choreInstances, instances),
 };

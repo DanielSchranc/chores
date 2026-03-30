@@ -19,7 +19,9 @@ export function useChoreDefinitions() {
 
 	const updateDefinition = useCallback(
 		(id: string, updates: Partial<Omit<ChoreDefinition, "id">>) => {
-			setDefinitions((prev) => prev.map((d) => (d.id === id ? { ...d, ...updates } : d)));
+			setDefinitions((prev) =>
+				prev.map((d) => (d.id === id ? { ...d, ...updates } : d)),
+			);
 		},
 		[setDefinitions],
 	);

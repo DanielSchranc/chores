@@ -20,7 +20,10 @@ interface MiniCalendarProps {
 	onDateSelect: (date: Date) => void;
 }
 
-export function MiniCalendar({ selectedDate, onDateSelect }: MiniCalendarProps) {
+export function MiniCalendar({
+	selectedDate,
+	onDateSelect,
+}: MiniCalendarProps) {
 	const [viewDate, setViewDate] = useState(() => new Date(selectedDate));
 
 	const monthStart = startOfMonth(viewDate);
@@ -38,7 +41,12 @@ export function MiniCalendar({ selectedDate, onDateSelect }: MiniCalendarProps) 
 					onClick={() => setViewDate((d) => subMonths(d, 1))}
 					className="p-1 rounded hover:bg-gray-100 text-gray-500"
 				>
-					<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<svg
+						className="w-4 h-4"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+					>
 						<path
 							strokeLinecap="round"
 							strokeLinejoin="round"
@@ -47,14 +55,26 @@ export function MiniCalendar({ selectedDate, onDateSelect }: MiniCalendarProps) 
 						/>
 					</svg>
 				</button>
-				<span className="text-sm font-semibold text-gray-800">{format(viewDate, "MMMM yyyy")}</span>
+				<span className="text-sm font-semibold text-gray-800">
+					{format(viewDate, "MMMM yyyy")}
+				</span>
 				<button
 					aria-label="Next month"
 					onClick={() => setViewDate((d) => addMonths(d, 1))}
 					className="p-1 rounded hover:bg-gray-100 text-gray-500"
 				>
-					<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+					<svg
+						className="w-4 h-4"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+					>
+						<path
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							strokeWidth={2}
+							d="M9 5l7 7-7 7"
+						/>
 					</svg>
 				</button>
 			</div>
@@ -62,7 +82,10 @@ export function MiniCalendar({ selectedDate, onDateSelect }: MiniCalendarProps) 
 			{/* Day headers */}
 			<div className="grid grid-cols-7 mb-1">
 				{DAY_HEADERS.map((h, i) => (
-					<div key={i} className="text-center text-[10px] font-medium text-gray-400 py-0.5">
+					<div
+						key={i}
+						className="text-center text-[10px] font-medium text-gray-400 py-0.5"
+					>
 						{h}
 					</div>
 				))}

@@ -14,10 +14,17 @@ import {
 import type { ChoreDefinition } from "./types";
 
 function inRange(date: Date, from: Date, to: Date): boolean {
-	return (isEqual(date, from) || isAfter(date, from)) && (isEqual(date, to) || isBefore(date, to));
+	return (
+		(isEqual(date, from) || isAfter(date, from)) &&
+		(isEqual(date, to) || isBefore(date, to))
+	);
 }
 
-export function generateOccurrences(def: ChoreDefinition, from: Date, to: Date): Date[] {
+export function generateOccurrences(
+	def: ChoreDefinition,
+	from: Date,
+	to: Date,
+): Date[] {
 	const { recurrence } = def;
 	const start = parseISO(recurrence.startDate);
 	const end = recurrence.endDate ? parseISO(recurrence.endDate) : null;
@@ -82,7 +89,10 @@ export function generateOccurrences(def: ChoreDefinition, from: Date, to: Date):
 				const monthEnd = endOfMonth(cursor);
 				const targetDay = Math.min(dom, monthEnd.getDate());
 				const occurrence = setDate(cursor, targetDay);
-				if (inRange(occurrence, from, rangeEnd) && !isBefore(occurrence, start)) {
+				if (
+					inRange(occurrence, from, rangeEnd) &&
+					!isBefore(occurrence, start)
+				) {
 					results.push(occurrence);
 				}
 				cursor = addMonths(cursor, 1);
@@ -98,7 +108,10 @@ export function generateOccurrences(def: ChoreDefinition, from: Date, to: Date):
 				if (inRange(cursor, from, rangeEnd)) {
 					results.push(cursor);
 				}
-				cursor = unit === "weeks" ? addWeeks(cursor, interval) : addDays(cursor, interval);
+				cursor =
+					unit === "weeks"
+						? addWeeks(cursor, interval)
+						: addDays(cursor, interval);
 			}
 			break;
 		}

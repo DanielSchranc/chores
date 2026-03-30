@@ -105,7 +105,10 @@ export function CalendarView({
 			<div className="flex flex-row flex-1 overflow-hidden">
 				{/* Sidebar */}
 				<div className="w-56 flex-shrink-0 border-r border-gray-200 flex flex-col">
-					<MiniCalendar selectedDate={selectedDate} onDateSelect={setSelectedDate} />
+					<MiniCalendar
+						selectedDate={selectedDate}
+						onDateSelect={setSelectedDate}
+					/>
 					<div className="px-3 pb-3">
 						<button
 							onClick={goToToday}
@@ -126,7 +129,13 @@ export function CalendarView({
 						instances={instances}
 						members={members}
 						onChoreClick={({ definition, instance, dueDate, instanceId }) =>
-							setSheet({ type: "choreDetail", definition, instance, dueDate, instanceId })
+							setSheet({
+								type: "choreDetail",
+								definition,
+								instance,
+								dueDate,
+								instanceId,
+							})
 						}
 						onDateSelect={setSelectedDate}
 						onDateDoubleClick={(date) => {
@@ -144,7 +153,13 @@ export function CalendarView({
 							instances={instances}
 							members={members}
 							onChoreClick={({ definition, instance, dueDate, instanceId }) =>
-								setSheet({ type: "choreDetail", definition, instance, dueDate, instanceId })
+								setSheet({
+									type: "choreDetail",
+									definition,
+									instance,
+									dueDate,
+									instanceId,
+								})
 							}
 							onDateSelect={setSelectedDate}
 							onTimeSlotDoubleClick={(date, _time) => {
@@ -194,18 +209,35 @@ export function CalendarView({
 						const assigneeId =
 							instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
 							sheet.definition.defaultAssigneeId;
-						onMarkComplete(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId);
+						onMarkComplete(
+							sheet.instanceId,
+							sheet.definition.id,
+							sheet.dueDate,
+							assigneeId,
+						);
 					}}
 					onMarkUndone={() => {
 						const assigneeId =
 							instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
 							sheet.definition.defaultAssigneeId;
-						onMarkIncomplete(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId);
+						onMarkIncomplete(
+							sheet.instanceId,
+							sheet.definition.id,
+							sheet.dueDate,
+							assigneeId,
+						);
 					}}
 					onReassign={(assigneeId) => {
-						onReassign(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId);
+						onReassign(
+							sheet.instanceId,
+							sheet.definition.id,
+							sheet.dueDate,
+							assigneeId,
+						);
 					}}
-					onEditChore={() => setSheet({ type: "editChore", definition: sheet.definition })}
+					onEditChore={() =>
+						setSheet({ type: "editChore", definition: sheet.definition })
+					}
 					onClose={() => setSheet({ type: "none" })}
 				/>
 			)}

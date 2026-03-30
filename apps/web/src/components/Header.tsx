@@ -72,7 +72,12 @@ export function Header({
 						viewBox="0 0 24 24"
 						stroke="currentColor"
 					>
-						<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+						<path
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							strokeWidth={2}
+							d="M9 5l7 7-7 7"
+						/>
 					</svg>
 				</button>
 				<h1 className="text-xl font-semibold text-gray-900 min-w-[180px] text-center">
@@ -99,7 +104,11 @@ export function Header({
 									: "bg-white text-gray-700 hover:bg-gray-50"
 							}`}
 						>
-							{view === "month" ? "Month" : view === "workWeek" ? "Work Week" : "Week"}
+							{view === "month"
+								? "Month"
+								: view === "workWeek"
+									? "Work Week"
+									: "Week"}
 						</button>
 					))}
 				</div>

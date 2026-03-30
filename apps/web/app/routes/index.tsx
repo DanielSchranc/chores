@@ -10,9 +10,15 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
 	const { members, addMember, removeMember } = useTeamMembers();
-	const { definitions, addDefinition, updateDefinition, removeDefinition } = useChoreDefinitions();
-	const { instances, markComplete, markIncomplete, reassign, removeInstancesForDefinition } =
-		useChoreInstances();
+	const { definitions, addDefinition, updateDefinition, removeDefinition } =
+		useChoreDefinitions();
+	const {
+		instances,
+		markComplete,
+		markIncomplete,
+		reassign,
+		removeInstancesForDefinition,
+	} = useChoreInstances();
 
 	return (
 		<CalendarView

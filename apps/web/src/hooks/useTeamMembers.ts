@@ -14,7 +14,10 @@ const COLORS = [
 ];
 
 export function useTeamMembers() {
-	const [members, setMembers] = useLocalStorage<TeamMember[]>("chores:teamMembers", []);
+	const [members, setMembers] = useLocalStorage<TeamMember[]>(
+		"chores:teamMembers",
+		[],
+	);
 
 	const addMember = useCallback(
 		(name: string, color?: string) => {
@@ -38,7 +41,9 @@ export function useTeamMembers() {
 
 	const updateMember = useCallback(
 		(id: string, updates: Partial<Omit<TeamMember, "id">>) => {
-			setMembers((prev) => prev.map((m) => (m.id === id ? { ...m, ...updates } : m)));
+			setMembers((prev) =>
+				prev.map((m) => (m.id === id ? { ...m, ...updates } : m)),
+			);
 		},
 		[setMembers],
 	);

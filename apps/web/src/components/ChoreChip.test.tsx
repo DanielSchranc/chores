@@ -30,7 +30,10 @@ describe("ChoreChip", () => {
 
 	it("shows assignee initials when assignee is provided", () => {
 		render(
-			<ChoreChip {...baseProps} assignee={{ id: "1", name: "Daniel Schranc", color: "#f97316" }} />,
+			<ChoreChip
+				{...baseProps}
+				assignee={{ id: "1", name: "Daniel Schranc", color: "#f97316" }}
+			/>,
 		);
 		expect(screen.getByText("DS")).toBeInTheDocument();
 	});

@@ -30,13 +30,17 @@ describe("MiniCalendar", () => {
 		const year = today.getFullYear();
 		render(<MiniCalendar selectedDate={today} onDateSelect={vi.fn()} />);
 		// The today cell should have a blue bg class — query by full aria-label
-		const todayBtn = screen.getByRole("button", { name: `${month} ${day}, ${year}` });
+		const todayBtn = screen.getByRole("button", {
+			name: `${month} ${day}, ${year}`,
+		});
 		expect(todayBtn.className.includes("bg-blue-600")).toBe(true);
 	});
 
 	it("calls onDateSelect when a day is clicked", async () => {
 		const onDateSelect = vi.fn();
-		render(<MiniCalendar selectedDate={SELECTED} onDateSelect={onDateSelect} />);
+		render(
+			<MiniCalendar selectedDate={SELECTED} onDateSelect={onDateSelect} />,
+		);
 		// Click day 15 — aria-label is now full date
 		const btn = screen.getByRole("button", { name: "March 15, 2026" });
 		await userEvent.click(btn);
@@ -49,7 +53,9 @@ describe("MiniCalendar", () => {
 
 	it("navigates to the previous month", async () => {
 		render(<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} />);
-		await userEvent.click(screen.getByRole("button", { name: /previous month/i }));
+		await userEvent.click(
+			screen.getByRole("button", { name: /previous month/i }),
+		);
 		expect(screen.getByText("February 2026")).toBeInTheDocument();
 	});
 

@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { format } from "date-fns";
-import type { ChoreDefinition, RecurrenceRule, RecurrenceType, TeamMember } from "@/lib/types";
+import type {
+	ChoreDefinition,
+	RecurrenceRule,
+	RecurrenceType,
+	TeamMember,
+} from "@/lib/types";
 
 interface ChoreModalProps {
 	members: TeamMember[];
@@ -18,10 +23,18 @@ const DEFAULT_RECURRENCE: RecurrenceRule = {
 	startDate: today,
 };
 
-export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: ChoreModalProps) {
+export function ChoreModal({
+	members,
+	editingDef,
+	onSave,
+	onClose,
+	onDelete,
+}: ChoreModalProps) {
 	const [title, setTitle] = useState(editingDef?.title ?? "");
 	const [description, setDescription] = useState(editingDef?.description ?? "");
-	const [defaultAssigneeId, setDefaultAssigneeId] = useState(editingDef?.defaultAssigneeId ?? "");
+	const [defaultAssigneeId, setDefaultAssigneeId] = useState(
+		editingDef?.defaultAssigneeId ?? "",
+	);
 	const [time, setTime] = useState(editingDef?.time ?? "");
 	const [recurrence, setRecurrence] = useState<RecurrenceRule>(
 		editingDef?.recurrence ?? DEFAULT_RECURRENCE,
@@ -69,8 +82,16 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 					<h2 className="text-lg font-semibold text-gray-900">
 						{editingDef ? "Edit Chore" : "Add Chore"}
 					</h2>
-					<button onClick={onClose} className="p-1.5 rounded-md hover:bg-gray-100 text-gray-500">
-						<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<button
+						onClick={onClose}
+						className="p-1.5 rounded-md hover:bg-gray-100 text-gray-500"
+					>
+						<svg
+							className="w-5 h-5"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+						>
 							<path
 								strokeLinecap="round"
 								strokeLinejoin="round"
@@ -99,7 +120,9 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 
 					{/* Description */}
 					<div>
-						<label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+						<label className="block text-sm font-medium text-gray-700 mb-1">
+							Description
+						</label>
 						<textarea
 							value={description}
 							onChange={(e) => setDescription(e.target.value)}
@@ -111,7 +134,9 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 
 					{/* Assignee */}
 					<div>
-						<label className="block text-sm font-medium text-gray-700 mb-1">Default Assignee</label>
+						<label className="block text-sm font-medium text-gray-700 mb-1">
+							Default Assignee
+						</label>
 						<select
 							value={defaultAssigneeId}
 							onChange={(e) => setDefaultAssigneeId(e.target.value)}
@@ -128,31 +153,41 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 
 					{/* Recurrence type */}
 					<div>
-						<label className="block text-sm font-medium text-gray-700 mb-1">Recurrence</label>
+						<label className="block text-sm font-medium text-gray-700 mb-1">
+							Recurrence
+						</label>
 						<div className="flex flex-wrap gap-1">
-							{(["once", "daily", "weekly", "monthly", "custom"] as RecurrenceType[]).map(
-								(type) => (
-									<button
-										key={type}
-										type="button"
-										onClick={() => handleRecurrenceType(type)}
-										className={`px-3 py-1 rounded-full text-xs font-medium capitalize transition-colors ${
-											recurrence.type === type
-												? "bg-blue-600 text-white"
-												: "bg-gray-100 text-gray-700 hover:bg-gray-200"
-										}`}
-									>
-										{type}
-									</button>
-								),
-							)}
+							{(
+								[
+									"once",
+									"daily",
+									"weekly",
+									"monthly",
+									"custom",
+								] as RecurrenceType[]
+							).map((type) => (
+								<button
+									key={type}
+									type="button"
+									onClick={() => handleRecurrenceType(type)}
+									className={`px-3 py-1 rounded-full text-xs font-medium capitalize transition-colors ${
+										recurrence.type === type
+											? "bg-blue-600 text-white"
+											: "bg-gray-100 text-gray-700 hover:bg-gray-200"
+									}`}
+								>
+									{type}
+								</button>
+							))}
 						</div>
 					</div>
 
 					{/* Weekly: days of week */}
 					{recurrence.type === "weekly" && (
 						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Days of Week</label>
+							<label className="block text-sm font-medium text-gray-700 mb-1">
+								Days of Week
+							</label>
 							<div className="flex gap-1">
 								{DOW_LABELS.map((label, i) => (
 									<button
@@ -171,7 +206,9 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 								))}
 							</div>
 							<div className="mt-2">
-								<label className="block text-xs text-gray-500 mb-1">Every N weeks</label>
+								<label className="block text-xs text-gray-500 mb-1">
+									Every N weeks
+								</label>
 								<input
 									type="number"
 									min={1}
@@ -191,7 +228,9 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 					{/* Monthly: day of month */}
 					{recurrence.type === "monthly" && (
 						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Day of Month</label>
+							<label className="block text-sm font-medium text-gray-700 mb-1">
+								Day of Month
+							</label>
 							<input
 								type="number"
 								min={1}
@@ -211,7 +250,9 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 					{/* Custom interval */}
 					{recurrence.type === "custom" && (
 						<div>
-							<label className="block text-sm font-medium text-gray-700 mb-1">Repeat every</label>
+							<label className="block text-sm font-medium text-gray-700 mb-1">
+								Repeat every
+							</label>
 							<div className="flex items-center gap-2">
 								<input
 									type="number"
@@ -245,11 +286,15 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 					{/* Start date */}
 					<div className="flex gap-3">
 						<div className="flex-1">
-							<label className="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+							<label className="block text-sm font-medium text-gray-700 mb-1">
+								Start Date
+							</label>
 							<input
 								type="date"
 								value={recurrence.startDate}
-								onChange={(e) => setRecurrence((r) => ({ ...r, startDate: e.target.value }))}
+								onChange={(e) =>
+									setRecurrence((r) => ({ ...r, startDate: e.target.value }))
+								}
 								className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
 							/>
 						</div>
@@ -275,7 +320,9 @@ export function ChoreModal({ members, editingDef, onSave, onClose, onDelete }: C
 
 					{/* Time of day */}
 					<div>
-						<label className="block text-sm font-medium text-gray-700 mb-1">Time (optional)</label>
+						<label className="block text-sm font-medium text-gray-700 mb-1">
+							Time (optional)
+						</label>
 						<input
 							type="time"
 							value={time}

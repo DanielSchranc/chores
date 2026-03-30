@@ -5,7 +5,9 @@
     "dev": "turbo dev",
     "build": "turbo build",
     "lint": "oxlint apps/ packages/",
+    "lint:fix": "oxlint --fix apps/ packages/",
     "format": "oxfmt apps/ packages/",
+    "format:check": "oxfmt --check apps/ packages/",
     "typecheck": "turbo typecheck",
     "test": "turbo test"
   },

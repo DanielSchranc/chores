@@ -41,7 +41,9 @@ describe("useCalendarState", () => {
 		act(() => result.current.setSelectedDate(new Date(2020, 0, 1)));
 		act(() => result.current.goToToday());
 		const today = new Date();
-		expect(result.current.selectedDate.toDateString()).toBe(today.toDateString());
+		expect(result.current.selectedDate.toDateString()).toBe(
+			today.toDateString(),
+		);
 	});
 
 	it("headerLabel shows month and year in month view", () => {

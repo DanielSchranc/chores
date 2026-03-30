@@ -3,7 +3,10 @@ import { useLocalStorage } from "./useLocalStorage";
 import type { ChoreInstance } from "@/lib/types";
 
 export function useChoreInstances() {
-	const [instances, setInstances] = useLocalStorage<ChoreInstance[]>("chores:choreInstances", []);
+	const [instances, setInstances] = useLocalStorage<ChoreInstance[]>(
+		"chores:choreInstances",
+		[],
+	);
 
 	const getInstance = useCallback(
 		(instanceId: string) => instances.find((i) => i.id === instanceId),
@@ -22,7 +25,12 @@ export function useChoreInstances() {
 	);
 
 	const markComplete = useCallback(
-		(instanceId: string, definitionId: string, dueDate: string, assigneeId?: string) => {
+		(
+			instanceId: string,
+			definitionId: string,
+			dueDate: string,
+			assigneeId?: string,
+		) => {
 			const existing = instances.find((i) => i.id === instanceId);
 			upsertInstance({
 				id: instanceId,
@@ -37,7 +45,12 @@ export function useChoreInstances() {
 	);
 
 	const markIncomplete = useCallback(
-		(instanceId: string, definitionId: string, dueDate: string, assigneeId?: string) => {
+		(
+			instanceId: string,
+			definitionId: string,
+			dueDate: string,
+			assigneeId?: string,
+		) => {
 			const existing = instances.find((i) => i.id === instanceId);
 			if (existing) {
 				upsertInstance({ ...existing, completedAt: undefined });
@@ -49,7 +62,12 @@ export function useChoreInstances() {
 	);
 
 	const reassign = useCallback(
-		(instanceId: string, definitionId: string, dueDate: string, assigneeId: string | undefined) => {
+		(
+			instanceId: string,
+			definitionId: string,
+			dueDate: string,
+			assigneeId: string | undefined,
+		) => {
 			const existing = instances.find((i) => i.id === instanceId);
 			upsertInstance({
 				id: instanceId,
@@ -64,7 +82,9 @@ export function useChoreInstances() {
 
 	const removeInstancesForDefinition = useCallback(
 		(definitionId: string) => {
-			setInstances((prev) => prev.filter((i) => i.definitionId !== definitionId));
+			setInstances((prev) =>
+				prev.filter((i) => i.definitionId !== definitionId),
+			);
 		},
 		[setInstances],
 	);
