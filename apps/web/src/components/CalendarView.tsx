@@ -7,6 +7,7 @@ import { ChoreDetailSheet } from './ChoreDetailSheet'
 import { TeamModal } from './TeamModal'
 import { useCalendarState } from '@/hooks/useCalendarState'
 import { MiniCalendar } from './MiniCalendar'
+import { EmptyState } from './EmptyState'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
 type Sheet =
@@ -93,7 +94,9 @@ export function CalendarView({
         </div>
 
         {/* Main content */}
-        {selectedView === 'month' ? (
+        {definitions.length === 0 ? (
+          <EmptyState onAddChore={() => setSheet({ type: 'addChore' })} />
+        ) : selectedView === 'month' ? (
           <MonthView
             currentMonth={selectedDate}
             definitions={definitions}
