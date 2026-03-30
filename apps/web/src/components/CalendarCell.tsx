@@ -15,6 +15,8 @@ interface CalendarCellProps {
   chores: CellChore[]
   members: TeamMember[]
   onChoreClick: (chore: CellChore) => void
+  onDateSelect?: (date: Date) => void
+  onDateDoubleClick?: (date: Date) => void
 }
 
 export function CalendarCell({
@@ -23,16 +25,22 @@ export function CalendarCell({
   chores,
   members,
   onChoreClick,
+  onDateSelect,
+  onDateDoubleClick,
 }: CalendarCellProps) {
   const today = isToday(date)
   const inMonth = isSameMonth(date, currentMonth)
   const dayNum = format(date, 'd')
+  const dateStr = format(date, 'yyyy-MM-dd')
 
   return (
     <div
-      className={`min-h-24 p-1 border-b border-r border-gray-200 ${
+      data-testid={`cell-${dateStr}`}
+      className={`min-h-24 p-1 border-b border-r border-gray-200 cursor-pointer ${
         inMonth ? 'bg-white' : 'bg-gray-50'
       }`}
+      onClick={() => onDateSelect?.(date)}
+      onDoubleClick={() => onDateDoubleClick?.(date)}
     >
       <div className="flex items-center justify-end mb-1">
         <span
