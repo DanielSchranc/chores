@@ -182,6 +182,7 @@ export function WeekView({
                   return (
                     <div
                       key={hour}
+                      aria-label={`${label}, ${format(day, 'EEEE MMMM d')}`}
                       className="absolute w-full border-b border-gray-100 hover:bg-blue-50/30 transition-colors"
                       style={{ top: `${hour * HOUR_HEIGHT_REM}rem`, height: `${HOUR_HEIGHT_REM}rem` }}
                       onDoubleClick={() => onTimeSlotDoubleClick(day, label)}

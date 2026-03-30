@@ -6,6 +6,7 @@ import { ChoreModal } from './ChoreModal'
 import { ChoreDetailSheet } from './ChoreDetailSheet'
 import { TeamModal } from './TeamModal'
 import { useCalendarState } from '@/hooks/useCalendarState'
+import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
 import { MiniCalendar } from './MiniCalendar'
 import { EmptyState } from './EmptyState'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
@@ -65,6 +66,13 @@ export function CalendarView({
     setSelectedView,
   } = useCalendarState()
   const [sheet, setSheet] = useState<Sheet>({ type: 'none' })
+
+  useKeyboardShortcuts({
+    onMonthView: () => setSelectedView('month'),
+    onWeekView: () => setSelectedView('week'),
+    onWorkWeekView: () => setSelectedView('workWeek'),
+    onToday: goToToday,
+  })
 
   return (
     <div className="flex flex-col h-screen">

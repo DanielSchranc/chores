@@ -29,13 +29,15 @@ describe('MiniCalendar', () => {
   it('highlights today', () => {
     // Use today as selectedDate so today circle is rendered
     const today = new Date()
+    const month = today.toLocaleString('en-US', { month: 'long' })
+    const day = today.getDate()
+    const year = today.getFullYear()
     render(
       <MiniCalendar selectedDate={today} onDateSelect={vi.fn()} />,
     )
-    const todayNum = today.getDate().toString()
-    // The today cell should have a blue bg class
-    const todayBtn = screen.getAllByRole('button', { name: new RegExp(`^${todayNum}$`) })
-    expect(todayBtn.some((b) => b.className.includes('bg-blue-600'))).toBe(true)
+    // The today cell should have a blue bg class — query by full aria-label
+    const todayBtn = screen.getByRole('button', { name: `${month} ${day}, ${year}` })
+    expect(todayBtn.className.includes('bg-blue-600')).toBe(true)
   })
 
   it('calls onDateSelect when a day is clicked', async () => {
@@ -43,8 +45,8 @@ describe('MiniCalendar', () => {
     render(
       <MiniCalendar selectedDate={SELECTED} onDateSelect={onDateSelect} />,
     )
-    // Click day 15
-    const btn = screen.getByRole('button', { name: '15' })
+    // Click day 15 — aria-label is now full date
+    const btn = screen.getByRole('button', { name: 'March 15, 2026' })
     await userEvent.click(btn)
     expect(onDateSelect).toHaveBeenCalledOnce()
     const called = onDateSelect.mock.calls[0]?.[0] as Date

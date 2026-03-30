@@ -27,7 +27,7 @@ export function Header({
         <button
           onClick={onPrev}
           className="p-1.5 rounded-md hover:bg-gray-100 transition-colors"
-          aria-label={selectedView === 'month' ? 'Previous month' : 'Previous week'}
+          aria-label={selectedView === 'month' ? 'Previous month' : selectedView === 'workWeek' ? 'Previous work week' : 'Previous week'}
         >
           <svg className="w-5 h-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -42,7 +42,7 @@ export function Header({
         <button
           onClick={onNext}
           className="p-1.5 rounded-md hover:bg-gray-100 transition-colors"
-          aria-label={selectedView === 'month' ? 'Next month' : 'Next week'}
+          aria-label={selectedView === 'month' ? 'Next month' : selectedView === 'workWeek' ? 'Next work week' : 'Next week'}
         >
           <svg className="w-5 h-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -55,10 +55,12 @@ export function Header({
 
       <div className="flex items-center gap-2">
         {/* View switcher */}
-        <div className="flex rounded-md border border-gray-300 overflow-hidden">
+        <div role="tablist" aria-label="Calendar view" className="flex rounded-md border border-gray-300 overflow-hidden">
           {(['month', 'workWeek', 'week'] as CalendarView[]).map((view) => (
             <button
               key={view}
+              role="tab"
+              aria-selected={selectedView === view}
               onClick={() => onViewChange(view)}
               className={`px-3 py-1.5 text-sm font-medium transition-colors ${
                 selectedView === view
