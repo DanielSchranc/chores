@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
-import { addMonths, subMonths } from 'date-fns'
 import { Header } from '@/components/Header'
+import { useCalendarState } from '@/hooks/useCalendarState'
 import { CalendarView } from '@/components/CalendarView'
 import { ChoreModal } from '@/components/ChoreModal'
 import { ChoreDetailSheet } from '@/components/ChoreDetailSheet'
@@ -29,7 +29,7 @@ type Sheet =
   | { type: 'team' }
 
 function HomePage() {
-  const [currentMonth, setCurrentMonth] = useState(new Date())
+  const { selectedDate, goToPrev, goToNext } = useCalendarState()
   const [sheet, setSheet] = useState<Sheet>({ type: 'none' })
 
   const { members, addMember, removeMember } = useTeamMembers()
@@ -46,9 +46,9 @@ function HomePage() {
   return (
     <div className="flex flex-col h-screen">
       <Header
-        currentMonth={currentMonth}
-        onPrevMonth={() => setCurrentMonth((m) => subMonths(m, 1))}
-        onNextMonth={() => setCurrentMonth((m) => addMonths(m, 1))}
+        currentMonth={selectedDate}
+        onPrevMonth={goToPrev}
+        onNextMonth={goToNext}
         onAddChore={() => setSheet({ type: 'addChore' })}
         onManageTeam={() => setSheet({ type: 'team' })}
       />
@@ -83,7 +83,7 @@ function HomePage() {
         </div>
       ) : (
         <CalendarView
-          currentMonth={currentMonth}
+          currentMonth={selectedDate}
           definitions={definitions}
           instances={instances}
           members={members}
