@@ -3,7 +3,6 @@
   "tasks": {
     "dev": { "cache": false, "persistent": true },
     "build": { "outputs": [".output/**"], "dependsOn": ["^build"] },
-    "lint": { "dependsOn": ["^lint"] },
     "format": { "cache": false },
     "typecheck": { "dependsOn": ["^typecheck"] },
     "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] }

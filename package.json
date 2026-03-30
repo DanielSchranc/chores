@@ -4,13 +4,14 @@
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
-    "lint": "turbo lint",
+    "lint": "oxlint apps/ packages/",
     "format": "oxfmt apps/ packages/",
     "typecheck": "turbo typecheck",
     "test": "turbo test"
   },
   "devDependencies": {
     "oxfmt": "^0.42.0",
+    "oxlint": "^0.16.6",
     "turbo": "^2.3.3"
   },
   "packageManager": "pnpm@10.6.5"
