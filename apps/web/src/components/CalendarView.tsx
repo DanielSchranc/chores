@@ -156,6 +156,7 @@ export function CalendarView({
             </div>
           </div>
         ) : (
+          <div className="flex-1 overflow-hidden">
           <WeekView
             rangeStart={rangeStart}
             rangeEnd={rangeEnd}
@@ -172,6 +173,7 @@ export function CalendarView({
               setSheet({ type: 'addChore' })
             }}
           />
+          </div>
         )}
       </div>
 
