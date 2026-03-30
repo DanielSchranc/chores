@@ -22,6 +22,7 @@ export interface ChoreDefinition {
   id: string
   title: string
   description?: string
+  time?: string // HH:MM 24h, optional
   recurrence: RecurrenceRule
   defaultAssigneeId?: string
 }
