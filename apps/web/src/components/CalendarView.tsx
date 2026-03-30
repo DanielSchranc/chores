@@ -14,6 +14,7 @@ import { ChoreModal } from './ChoreModal'
 import { ChoreDetailSheet } from './ChoreDetailSheet'
 import { TeamModal } from './TeamModal'
 import { useCalendarState } from '@/hooks/useCalendarState'
+import { MiniCalendar } from './MiniCalendar'
 import { generateOccurrences } from '@/lib/recurrence'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
@@ -117,8 +118,18 @@ export function CalendarView({
       />
 
       <div className="flex flex-row flex-1 overflow-hidden">
-        {/* Sidebar placeholder — filled in by feature #6 */}
-        <div className="w-64 flex-shrink-0 border-r border-gray-200" />
+        {/* Sidebar */}
+        <div className="w-56 flex-shrink-0 border-r border-gray-200 flex flex-col">
+          <MiniCalendar selectedDate={selectedDate} onDateSelect={setSelectedDate} />
+          <div className="px-3 pb-3">
+            <button
+              onClick={goToToday}
+              className="w-full py-1.5 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+            >
+              Today
+            </button>
+          </div>
+        </div>
 
         {/* Main content */}
         {selectedView === 'month' ? (
