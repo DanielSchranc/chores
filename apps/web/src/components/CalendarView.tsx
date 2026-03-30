@@ -9,6 +9,7 @@ import {
 } from 'date-fns'
 import { Header } from './Header'
 import { CalendarCell } from './CalendarCell'
+import { WeekView } from './WeekView'
 import { ChoreModal } from './ChoreModal'
 import { ChoreDetailSheet } from './ChoreDetailSheet'
 import { TeamModal } from './TeamModal'
@@ -63,10 +64,13 @@ export function CalendarView({
   const {
     selectedDate,
     selectedView,
+    rangeStart,
+    rangeEnd,
     headerLabel,
     goToPrev,
     goToNext,
     goToToday,
+    setSelectedDate,
     setSelectedView,
   } = useCalendarState()
   const [sheet, setSheet] = useState<Sheet>({ type: 'none' })
@@ -117,39 +121,60 @@ export function CalendarView({
         <div className="w-64 flex-shrink-0 border-r border-gray-200" />
 
         {/* Main content */}
-        <div className="flex-1 overflow-auto">
-          {/* Day headers */}
-          <div className="grid grid-cols-7 border-l border-t border-gray-200 sticky top-0 bg-white z-10">
-            {DAY_NAMES.map((day) => (
-              <div
-                key={day}
-                className="text-center text-xs font-semibold text-gray-500 py-2 border-b border-r border-gray-200 uppercase tracking-wide"
-              >
-                {day}
-              </div>
-            ))}
-          </div>
+        {selectedView === 'month' ? (
+          <div className="flex-1 overflow-auto">
+            {/* Day headers */}
+            <div className="grid grid-cols-7 border-l border-t border-gray-200 sticky top-0 bg-white z-10">
+              {DAY_NAMES.map((day) => (
+                <div
+                  key={day}
+                  className="text-center text-xs font-semibold text-gray-500 py-2 border-b border-r border-gray-200 uppercase tracking-wide"
+                >
+                  {day}
+                </div>
+              ))}
+            </div>
 
-          {/* Calendar grid */}
-          <div className="grid grid-cols-7 border-l border-t border-gray-200">
-            {days.map((day) => {
-              const dateStr = format(day, 'yyyy-MM-dd')
-              const chores = choresByDate.get(dateStr) ?? []
-              return (
-                <CalendarCell
-                  key={dateStr}
-                  date={day}
-                  currentMonth={selectedDate}
-                  chores={chores}
-                  members={members}
-                  onChoreClick={({ definition, instance, dueDate, instanceId }) =>
-                    setSheet({ type: 'choreDetail', definition, instance, dueDate, instanceId })
-                  }
-                />
-              )
-            })}
+            {/* Calendar grid */}
+            <div className="grid grid-cols-7 border-l border-t border-gray-200">
+              {days.map((day) => {
+                const dateStr = format(day, 'yyyy-MM-dd')
+                const chores = choresByDate.get(dateStr) ?? []
+                return (
+                  <CalendarCell
+                    key={dateStr}
+                    date={day}
+                    currentMonth={selectedDate}
+                    chores={chores}
+                    members={members}
+                    onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+                      setSheet({ type: 'choreDetail', definition, instance, dueDate, instanceId })
+                    }
+                  />
+                )
+              })}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex-1 overflow-hidden">
+          <WeekView
+            rangeStart={rangeStart}
+            rangeEnd={rangeEnd}
+            selectedDate={selectedDate}
+            definitions={definitions}
+            instances={instances}
+            members={members}
+            onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+              setSheet({ type: 'choreDetail', definition, instance, dueDate, instanceId })
+            }
+            onDateSelect={setSelectedDate}
+            onTimeSlotDoubleClick={(date, _time) => {
+              setSelectedDate(date)
+              setSheet({ type: 'addChore' })
+            }}
+          />
+          </div>
+        )}
       </div>
 
       {/* Add/Edit Chore Modal */}
