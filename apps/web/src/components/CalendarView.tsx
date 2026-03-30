@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   startOfMonth,
   endOfMonth,
@@ -6,23 +7,45 @@ import {
   eachDayOfInterval,
   format,
 } from 'date-fns'
+import { Header } from './Header'
 import { CalendarCell } from './CalendarCell'
+import { ChoreModal } from './ChoreModal'
+import { ChoreDetailSheet } from './ChoreDetailSheet'
+import { TeamModal } from './TeamModal'
 import { generateOccurrences } from '@/lib/recurrence'
 import type { ChoreDefinition, ChoreInstance, TeamMember } from '@/lib/types'
 
-const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+type Sheet =
+  | { type: 'none' }
+  | { type: 'addChore' }
+  | { type: 'editChore'; definition: ChoreDefinition }
+  | {
+      type: 'choreDetail'
+      definition: ChoreDefinition
+      instance?: ChoreInstance
+      dueDate: string
+      instanceId: string
+    }
+  | { type: 'team' }
 
 interface CalendarViewProps {
   currentMonth: Date
   definitions: ChoreDefinition[]
   instances: ChoreInstance[]
   members: TeamMember[]
-  onChoreClick: (payload: {
-    definition: ChoreDefinition
-    instance?: ChoreInstance
-    dueDate: string
-    instanceId: string
-  }) => void
+  onPrevMonth: () => void
+  onNextMonth: () => void
+  onAddDefinition: (def: Omit<ChoreDefinition, 'id'>) => void
+  onUpdateDefinition: (id: string, def: Omit<ChoreDefinition, 'id'>) => void
+  onRemoveDefinition: (id: string) => void
+  onAddMember: (name: string, color: string) => void
+  onRemoveMember: (id: string) => void
+  onMarkComplete: (instanceId: string, definitionId: string, dueDate: string, assigneeId?: string) => void
+  onMarkIncomplete: (instanceId: string, definitionId: string, dueDate: string, assigneeId?: string) => void
+  onReassign: (instanceId: string, definitionId: string, dueDate: string, assigneeId: string | undefined) => void
+  onRemoveInstancesForDefinition: (definitionId: string) => void
 }
 
 export function CalendarView({
@@ -30,15 +53,26 @@ export function CalendarView({
   definitions,
   instances,
   members,
-  onChoreClick,
+  onPrevMonth,
+  onNextMonth,
+  onAddDefinition,
+  onUpdateDefinition,
+  onRemoveDefinition,
+  onAddMember,
+  onRemoveMember,
+  onMarkComplete,
+  onMarkIncomplete,
+  onReassign,
+  onRemoveInstancesForDefinition,
 }: CalendarViewProps) {
+  const [sheet, setSheet] = useState<Sheet>({ type: 'none' })
+
   const monthStart = startOfMonth(currentMonth)
   const monthEnd = endOfMonth(currentMonth)
-  const calStart = startOfWeek(monthStart)
-  const calEnd = endOfWeek(monthEnd)
+  const calStart = startOfWeek(monthStart, { weekStartsOn: 1 })
+  const calEnd = endOfWeek(monthEnd, { weekStartsOn: 1 })
   const days = eachDayOfInterval({ start: calStart, end: calEnd })
 
-  // Build a map: dateStr -> list of chores
   const choresByDate = new Map<
     string,
     Array<{
@@ -62,35 +96,121 @@ export function CalendarView({
   }
 
   return (
-    <div className="flex-1 overflow-auto">
-      {/* Day headers */}
-      <div className="grid grid-cols-7 border-l border-t border-gray-200 sticky top-0 bg-white z-10">
-        {DAY_NAMES.map((day) => (
-          <div
-            key={day}
-            className="text-center text-xs font-semibold text-gray-500 py-2 border-b border-r border-gray-200 uppercase tracking-wide"
-          >
-            {day}
+    <div className="flex flex-col h-screen">
+      <Header
+        currentMonth={currentMonth}
+        onPrevMonth={onPrevMonth}
+        onNextMonth={onNextMonth}
+        onAddChore={() => setSheet({ type: 'addChore' })}
+        onManageTeam={() => setSheet({ type: 'team' })}
+      />
+
+      <div className="flex flex-row flex-1 overflow-hidden">
+        {/* Sidebar placeholder — filled in by feature #6 */}
+        <div className="w-64 flex-shrink-0 border-r border-gray-200" />
+
+        {/* Main content */}
+        <div className="flex-1 overflow-auto">
+          {/* Day headers */}
+          <div className="grid grid-cols-7 border-l border-t border-gray-200 sticky top-0 bg-white z-10">
+            {DAY_NAMES.map((day) => (
+              <div
+                key={day}
+                className="text-center text-xs font-semibold text-gray-500 py-2 border-b border-r border-gray-200 uppercase tracking-wide"
+              >
+                {day}
+              </div>
+            ))}
           </div>
-        ))}
+
+          {/* Calendar grid */}
+          <div className="grid grid-cols-7 border-l border-t border-gray-200">
+            {days.map((day) => {
+              const dateStr = format(day, 'yyyy-MM-dd')
+              const chores = choresByDate.get(dateStr) ?? []
+              return (
+                <CalendarCell
+                  key={dateStr}
+                  date={day}
+                  currentMonth={currentMonth}
+                  chores={chores}
+                  members={members}
+                  onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+                    setSheet({ type: 'choreDetail', definition, instance, dueDate, instanceId })
+                  }
+                />
+              )
+            })}
+          </div>
+        </div>
       </div>
-      {/* Calendar grid */}
-      <div className="grid grid-cols-7 border-l border-t border-gray-200">
-        {days.map((day) => {
-          const dateStr = format(day, 'yyyy-MM-dd')
-          const chores = choresByDate.get(dateStr) ?? []
-          return (
-            <CalendarCell
-              key={dateStr}
-              date={day}
-              currentMonth={currentMonth}
-              chores={chores}
-              members={members}
-              onChoreClick={onChoreClick}
-            />
-          )
-        })}
-      </div>
+
+      {/* Add/Edit Chore Modal */}
+      {(sheet.type === 'addChore' || sheet.type === 'editChore') && (
+        <ChoreModal
+          members={members}
+          editingDef={sheet.type === 'editChore' ? sheet.definition : undefined}
+          onSave={(def) => {
+            if (sheet.type === 'editChore') {
+              onUpdateDefinition(sheet.definition.id, def)
+            } else {
+              onAddDefinition(def)
+            }
+          }}
+          onClose={() => setSheet({ type: 'none' })}
+          onDelete={
+            sheet.type === 'editChore'
+              ? () => {
+                  if (confirm('Delete this chore and all its data?')) {
+                    onRemoveDefinition(sheet.definition.id)
+                    onRemoveInstancesForDefinition(sheet.definition.id)
+                    setSheet({ type: 'none' })
+                  }
+                }
+              : undefined
+          }
+        />
+      )}
+
+      {/* Chore Detail Sheet */}
+      {sheet.type === 'choreDetail' && (
+        <ChoreDetailSheet
+          definition={sheet.definition}
+          instance={instances.find((i) => i.id === sheet.instanceId)}
+          dueDate={sheet.dueDate}
+          members={members}
+          onMarkDone={() => {
+            const assigneeId =
+              instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
+              sheet.definition.defaultAssigneeId
+            onMarkComplete(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId)
+          }}
+          onMarkUndone={() => {
+            const assigneeId =
+              instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
+              sheet.definition.defaultAssigneeId
+            onMarkIncomplete(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId)
+          }}
+          onReassign={(assigneeId) => {
+            onReassign(sheet.instanceId, sheet.definition.id, sheet.dueDate, assigneeId)
+          }}
+          onEditChore={() =>
+            setSheet({ type: 'editChore', definition: sheet.definition })
+          }
+          onClose={() => setSheet({ type: 'none' })}
+        />
+      )}
+
+      {/* Team Modal */}
+      {sheet.type === 'team' && (
+        <TeamModal
+          members={members}
+          definitions={definitions}
+          onAddMember={onAddMember}
+          onRemoveMember={onRemoveMember}
+          onClose={() => setSheet({ type: 'none' })}
+        />
+      )}
     </div>
   )
 }
