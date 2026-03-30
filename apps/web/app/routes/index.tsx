@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useCalendarState } from '@/hooks/useCalendarState'
 import { useTeamMembers } from '@/hooks/useTeamMembers'
 import { useChoreDefinitions } from '@/hooks/useChoreDefinitions'
 import { useChoreInstances } from '@/hooks/useChoreInstances'
@@ -10,8 +9,6 @@ export const Route = createFileRoute('/')({
 })
 
 function HomePage() {
-  const { selectedDate, goToPrev, goToNext } = useCalendarState()
-
   const { members, addMember, removeMember } = useTeamMembers()
   const { definitions, addDefinition, updateDefinition, removeDefinition } =
     useChoreDefinitions()
@@ -25,12 +22,9 @@ function HomePage() {
 
   return (
     <CalendarView
-      currentMonth={selectedDate}
       definitions={definitions}
       instances={instances}
       members={members}
-      onPrevMonth={goToPrev}
-      onNextMonth={goToNext}
       onAddDefinition={addDefinition}
       onUpdateDefinition={updateDefinition}
       onRemoveDefinition={removeDefinition}
