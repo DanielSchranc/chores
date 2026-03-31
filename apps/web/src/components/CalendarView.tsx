@@ -8,6 +8,8 @@ import { TeamModal } from "./TeamModal";
 import { useCalendarState } from "@/hooks/useCalendarState";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { MiniCalendar } from "./MiniCalendar";
+import { MonthDayList } from "./MonthDayList";
+import { FloatingActionButton } from "./FloatingActionButton";
 import { EmptyState } from "./EmptyState";
 import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
 
@@ -102,9 +104,40 @@ export function CalendarView({
 				onManageTeam={() => setSheet({ type: "team" })}
 			/>
 
-			<div className="flex flex-row flex-1 overflow-hidden">
+			{/* Mobile layout */}
+			<div className="flex flex-col flex-1 overflow-hidden md:hidden">
+				<MiniCalendar
+					selectedDate={selectedDate}
+					onDateSelect={setSelectedDate}
+					size="lg"
+				/>
+				<MonthDayList
+					currentMonth={selectedDate}
+					selectedDate={selectedDate}
+					choreInstances={instances}
+					choreDefinitions={definitions}
+					members={members}
+					onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+						setSheet({
+							type: "choreDetail",
+							definition,
+							instance,
+							dueDate,
+							instanceId,
+						})
+					}
+					onDateSelect={setSelectedDate}
+				/>
+				<FloatingActionButton
+					onAddChore={() => setSheet({ type: "addChore" })}
+					onAddTeamMember={() => setSheet({ type: "team" })}
+				/>
+			</div>
+
+			{/* Desktop layout */}
+			<div className="hidden md:flex flex-row flex-1 overflow-hidden">
 				{/* Sidebar */}
-				<div className="w-56 flex-shrink-0 border-r border-gray-200 flex flex-col">
+				<div className="w-56 shrink-0 border-r border-gray-200 flex flex-col">
 					<MiniCalendar
 						selectedDate={selectedDate}
 						onDateSelect={setSelectedDate}
