@@ -12,7 +12,7 @@ export const COLORS = [
 export function stringToColor(str: string): string {
 	let hash = 0;
 	for (let i = 0; i < str.length; i++) {
-		hash = ((hash * 31) + str.charCodeAt(i)) >>> 0;
+		hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
 	}
 	return COLORS[hash % COLORS.length] ?? "#3b82f6";
 }
