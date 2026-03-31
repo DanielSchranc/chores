@@ -7,6 +7,7 @@ import {
 	isWithinInterval,
 } from "date-fns";
 import { ChoreChip } from "./ChoreChip";
+import { stringToColor } from "@/lib/colors";
 import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
@@ -310,20 +311,3 @@ export function WeekView({
 	);
 }
 
-export function stringToColor(str: string): string {
-	const colors = [
-		"#ef4444",
-		"#f97316",
-		"#eab308",
-		"#22c55e",
-		"#06b6d4",
-		"#3b82f6",
-		"#8b5cf6",
-		"#ec4899",
-	];
-	let hash = 0;
-	for (let i = 0; i < str.length; i++) {
-		hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
-	}
-	return colors[hash % colors.length] ?? "#3b82f6";
-}
