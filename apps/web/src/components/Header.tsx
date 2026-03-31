@@ -86,11 +86,11 @@ export function Header({
 			</div>
 
 			<div className="flex items-center gap-2">
-				{/* View switcher */}
+				{/* View switcher — desktop only */}
 				<div
 					role="tablist"
 					aria-label="Calendar view"
-					className="flex rounded-md border border-gray-300 overflow-hidden"
+					className="hidden md:flex rounded-md border border-gray-300 overflow-hidden"
 				>
 					{(["month", "workWeek", "week"] as CalendarView[]).map((view) => (
 						<button
@@ -115,13 +115,13 @@ export function Header({
 
 				<button
 					onClick={onManageTeam}
-					className="px-3 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+					className="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
 				>
 					Team
 				</button>
 				<button
 					onClick={onAddChore}
-					className="px-3 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+					className="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
 				>
 					+ Add Chore
 				</button>
