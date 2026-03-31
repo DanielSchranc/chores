@@ -1,17 +1,7 @@
 import { useCallback } from "react";
 import { useLocalStorage } from "./useLocalStorage";
+import { COLORS } from "@/lib/colors";
 import type { TeamMember } from "@/lib/types";
-
-const COLORS = [
-	"#ef4444",
-	"#f97316",
-	"#eab308",
-	"#22c55e",
-	"#06b6d4",
-	"#3b82f6",
-	"#8b5cf6",
-	"#ec4899",
-];
 
 export function useTeamMembers() {
 	const [members, setMembers] = useLocalStorage<TeamMember[]>(
@@ -50,5 +40,3 @@ export function useTeamMembers() {
 
 	return { members, addMember, removeMember, updateMember };
 }
-
-export { COLORS };

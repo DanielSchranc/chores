@@ -1,5 +1,6 @@
 import { format, isToday, isSameMonth } from "date-fns";
 import { ChoreChip } from "./ChoreChip";
+import { stringToColor } from "@/lib/colors";
 import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
 
 interface CellChore {
@@ -73,7 +74,6 @@ export function CalendarCell({
 					const assignee = memberId
 						? members.find((m) => m.id === memberId)
 						: undefined;
-					// Use a consistent color per definition based on id hash
 					const color = stringToColor(chore.definition.id);
 					return (
 						<ChoreChip
@@ -92,20 +92,3 @@ export function CalendarCell({
 	);
 }
 
-function stringToColor(str: string): string {
-	const colors = [
-		"#ef4444",
-		"#f97316",
-		"#eab308",
-		"#22c55e",
-		"#06b6d4",
-		"#3b82f6",
-		"#8b5cf6",
-		"#ec4899",
-	];
-	let hash = 0;
-	for (let i = 0; i < str.length; i++) {
-		hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
-	}
-	return colors[hash % colors.length] ?? "#3b82f6";
-}
