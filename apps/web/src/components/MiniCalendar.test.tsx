@@ -64,4 +64,26 @@ describe("MiniCalendar", () => {
 		await userEvent.click(screen.getByRole("button", { name: /next month/i }));
 		expect(screen.getByText("April 2026")).toBeInTheDocument();
 	});
+
+	it("defaults to size sm when no size prop given", () => {
+		render(<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} />);
+		const btn = screen.getByRole("button", { name: "March 11, 2026" });
+		expect(btn).not.toHaveStyle({ minHeight: "44px" });
+	});
+
+	it("renders larger cells when size is lg", () => {
+		render(
+			<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} size="lg" />,
+		);
+		const btn = screen.getByRole("button", { name: "March 11, 2026" });
+		expect(btn).toHaveClass("min-h-11");
+	});
+
+	it("renders larger text when size is lg", () => {
+		render(
+			<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} size="lg" />,
+		);
+		const btn = screen.getByRole("button", { name: "March 11, 2026" });
+		expect(btn).toHaveClass("text-sm");
+	});
 });

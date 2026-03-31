@@ -18,11 +18,13 @@ const DAY_HEADERS = ["M", "T", "W", "T", "F", "S", "S"];
 interface MiniCalendarProps {
 	selectedDate: Date;
 	onDateSelect: (date: Date) => void;
+	size?: "sm" | "lg";
 }
 
 export function MiniCalendar({
 	selectedDate,
 	onDateSelect,
+	size = "sm",
 }: MiniCalendarProps) {
 	const [viewDate, setViewDate] = useState(() => new Date(selectedDate));
 
@@ -108,7 +110,8 @@ export function MiniCalendar({
 								setViewDate(day);
 							}}
 							className={`
-                w-full aspect-square flex items-center justify-center rounded-full text-xs transition-colors
+                w-full flex items-center justify-center rounded-full transition-colors
+                ${size === "lg" ? "min-h-11 text-sm" : "aspect-square text-xs"}
                 ${today ? "bg-blue-600 text-white font-semibold" : ""}
                 ${selected && !today ? "bg-blue-100 text-blue-700 font-semibold" : ""}
                 ${!today && !selected && inMonth ? "text-gray-800 hover:bg-gray-100" : ""}
