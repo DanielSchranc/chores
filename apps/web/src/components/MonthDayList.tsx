@@ -62,7 +62,12 @@ export function MonthDayList({
 							(d) => d.id === inst.definitionId,
 						);
 						if (!definition) return acc;
-						acc.push({ definition, instance: inst, dueDate: dateStr, instanceId: inst.id });
+						acc.push({
+							definition,
+							instance: inst,
+							dueDate: dateStr,
+							instanceId: inst.id,
+						});
 						return acc;
 					}, []);
 
@@ -86,9 +91,7 @@ export function MonthDayList({
 							</span>
 							<span
 								className={`text-sm font-medium w-7 h-7 flex items-center justify-center rounded-full ${
-									isSelected
-										? "bg-blue-600 text-white"
-										: "text-gray-900"
+									isSelected ? "bg-blue-600 text-white" : "text-gray-900"
 								}`}
 							>
 								{format(day, "d")}

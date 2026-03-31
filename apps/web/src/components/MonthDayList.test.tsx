@@ -92,7 +92,9 @@ describe("MonthDayList", () => {
 	});
 
 	it("highlights the selected date row", () => {
-		render(<MonthDayList {...baseProps} selectedDate={new Date("2026-03-15")} />);
+		render(
+			<MonthDayList {...baseProps} selectedDate={new Date("2026-03-15")} />,
+		);
 		const dayRow = screen.getByTestId("day-row-2026-03-15");
 		expect(dayRow).toHaveClass("bg-blue-50");
 	});
