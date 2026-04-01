@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	ChoreRecurrenceSchema,
 	ChoreRecurrenceTypeSchema,
-} from "./chore-recurrence.ts";
+} from "./chore-recurrence";
 
 describe("ChoreRecurrenceTypeSchema", () => {
 	it("accepts valid recurrence types", () => {
