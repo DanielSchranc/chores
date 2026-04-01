@@ -37,23 +37,36 @@ function makeMockBuilder(tableName: string) {
 
 	const db = { schema, selectFrom: vi.fn() };
 
-	return { db, schema, tableBuilder, dropBuilder, execute, columnCalls, colBuilder };
+	return {
+		db,
+		schema,
+		tableBuilder,
+		dropBuilder,
+		execute,
+		columnCalls,
+		colBuilder,
+	};
 }
 
 describe("migration 001_team_members", () => {
 	it("up: creates team_members table with correct columns", async () => {
-		const { db, schema, tableBuilder, execute } = makeMockBuilder("team_members");
+		const { db, schema, tableBuilder, execute } =
+			makeMockBuilder("team_members");
 
-		const { up } = await import(
-			"../migrations/001_team_members.ts"
-		);
+		const { up } = await import("../migrations/001_team_members.ts");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
 		expect(schema.createTable).toHaveBeenCalledWith("team_members");
 		const columns = tableBuilder.addColumn.mock.calls.map((c) => c[0]);
 		expect(columns).toEqual(
-			expect.arrayContaining(["id", "name", "color", "created_at", "updated_at"]),
+			expect.arrayContaining([
+				"id",
+				"name",
+				"color",
+				"created_at",
+				"updated_at",
+			]),
 		);
 		expect(execute).toHaveBeenCalled();
 	});
@@ -61,9 +74,7 @@ describe("migration 001_team_members", () => {
 	it("down: drops team_members table", async () => {
 		const { db, schema, execute } = makeMockBuilder("team_members");
 
-		const { down } = await import(
-			"../migrations/001_team_members.ts"
-		);
+		const { down } = await import("../migrations/001_team_members.ts");
 
 		await down(db as unknown as Parameters<typeof down>[0]);
 
@@ -74,11 +85,10 @@ describe("migration 001_team_members", () => {
 
 describe("migration 002_chore_definitions", () => {
 	it("up: creates chore_definitions table with correct columns", async () => {
-		const { db, schema, tableBuilder, execute } = makeMockBuilder("chore_definitions");
+		const { db, schema, tableBuilder, execute } =
+			makeMockBuilder("chore_definitions");
 
-		const { up } = await import(
-			"../migrations/002_chore_definitions.ts"
-		);
+		const { up } = await import("../migrations/002_chore_definitions.ts");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
@@ -102,9 +112,7 @@ describe("migration 002_chore_definitions", () => {
 	it("down: drops chore_definitions table", async () => {
 		const { db, schema, execute } = makeMockBuilder("chore_definitions");
 
-		const { down } = await import(
-			"../migrations/002_chore_definitions.ts"
-		);
+		const { down } = await import("../migrations/002_chore_definitions.ts");
 
 		await down(db as unknown as Parameters<typeof down>[0]);
 
@@ -115,11 +123,10 @@ describe("migration 002_chore_definitions", () => {
 
 describe("migration 003_chore_instances", () => {
 	it("up: creates chore_instances table with correct columns", async () => {
-		const { db, schema, tableBuilder, execute } = makeMockBuilder("chore_instances");
+		const { db, schema, tableBuilder, execute } =
+			makeMockBuilder("chore_instances");
 
-		const { up } = await import(
-			"../migrations/003_chore_instances.ts"
-		);
+		const { up } = await import("../migrations/003_chore_instances.ts");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
@@ -142,9 +149,7 @@ describe("migration 003_chore_instances", () => {
 	it("up: adds unique constraint on (definition_id, due_date)", async () => {
 		const { db, tableBuilder, execute } = makeMockBuilder("chore_instances");
 
-		const { up } = await import(
-			"../migrations/003_chore_instances.ts"
-		);
+		const { up } = await import("../migrations/003_chore_instances.ts");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
@@ -157,9 +162,7 @@ describe("migration 003_chore_instances", () => {
 	it("down: drops chore_instances table", async () => {
 		const { db, schema, execute } = makeMockBuilder("chore_instances");
 
-		const { down } = await import(
-			"../migrations/003_chore_instances.ts"
-		);
+		const { down } = await import("../migrations/003_chore_instances.ts");
 
 		await down(db as unknown as Parameters<typeof down>[0]);
 

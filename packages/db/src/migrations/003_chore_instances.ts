@@ -7,10 +7,7 @@ export async function up(db: Kysely<unknown>): Promise<void> {
 			col.primaryKey().defaultTo(sql`gen_random_uuid()`),
 		)
 		.addColumn("definition_id", "uuid", (col) =>
-			col
-				.notNull()
-				.references("chore_definitions.id")
-				.onDelete("cascade"),
+			col.notNull().references("chore_definitions.id").onDelete("cascade"),
 		)
 		.addColumn("due_date", "date", (col) => col.notNull())
 		.addColumn("assignee_id", "uuid", (col) =>
