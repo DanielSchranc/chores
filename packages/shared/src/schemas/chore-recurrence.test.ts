@@ -1,33 +1,33 @@
 import { describe, expect, it } from "vitest";
 import {
-	RecurrenceRuleSchema,
-	RecurrenceTypeSchema,
-} from "./recurrence-rule.ts";
+	ChoreRecurrenceSchema,
+	ChoreRecurrenceTypeSchema,
+} from "./chore-recurrence.ts";
 
-describe("RecurrenceTypeSchema", () => {
+describe("ChoreRecurrenceTypeSchema", () => {
 	it("accepts valid recurrence types", () => {
 		for (const value of ["once", "daily", "weekly", "monthly", "custom"]) {
-			expect(RecurrenceTypeSchema.parse(value)).toBe(value);
+			expect(ChoreRecurrenceTypeSchema.parse(value)).toBe(value);
 		}
 	});
 
 	it("rejects invalid recurrence type", () => {
-		expect(() => RecurrenceTypeSchema.parse("yearly")).toThrow();
-		expect(() => RecurrenceTypeSchema.parse("")).toThrow();
-		expect(() => RecurrenceTypeSchema.parse(null)).toThrow();
-		expect(() => RecurrenceTypeSchema.parse(undefined)).toThrow();
-		expect(() => RecurrenceTypeSchema.parse(42)).toThrow();
+		expect(() => ChoreRecurrenceTypeSchema.parse("yearly")).toThrow();
+		expect(() => ChoreRecurrenceTypeSchema.parse("")).toThrow();
+		expect(() => ChoreRecurrenceTypeSchema.parse(null)).toThrow();
+		expect(() => ChoreRecurrenceTypeSchema.parse(undefined)).toThrow();
+		expect(() => ChoreRecurrenceTypeSchema.parse(42)).toThrow();
 	});
 });
 
-describe("RecurrenceRuleSchema", () => {
+describe("ChoreRecurrenceSchema", () => {
 	const baseOnce = {
 		type: "once",
 		startDate: "2024-01-15",
 	};
 
 	it("accepts minimal valid rule (once)", () => {
-		const result = RecurrenceRuleSchema.parse(baseOnce);
+		const result = ChoreRecurrenceSchema.parse(baseOnce);
 		expect(result.type).toBe("once");
 		expect(result.startDate).toBe("2024-01-15");
 		expect(result.interval).toBeUndefined();
@@ -35,7 +35,7 @@ describe("RecurrenceRuleSchema", () => {
 	});
 
 	it("accepts daily rule with endDate", () => {
-		const result = RecurrenceRuleSchema.parse({
+		const result = ChoreRecurrenceSchema.parse({
 			type: "daily",
 			startDate: "2024-01-01",
 			endDate: "2024-12-31",
@@ -45,7 +45,7 @@ describe("RecurrenceRuleSchema", () => {
 	});
 
 	it("accepts weekly rule with daysOfWeek", () => {
-		const result = RecurrenceRuleSchema.parse({
+		const result = ChoreRecurrenceSchema.parse({
 			type: "weekly",
 			startDate: "2024-01-01",
 			daysOfWeek: [0, 1, 5],
@@ -54,7 +54,7 @@ describe("RecurrenceRuleSchema", () => {
 	});
 
 	it("accepts monthly rule with dayOfMonth", () => {
-		const result = RecurrenceRuleSchema.parse({
+		const result = ChoreRecurrenceSchema.parse({
 			type: "monthly",
 			startDate: "2024-01-01",
 			dayOfMonth: 15,
@@ -63,7 +63,7 @@ describe("RecurrenceRuleSchema", () => {
 	});
 
 	it("accepts custom rule with interval and intervalUnit", () => {
-		const result = RecurrenceRuleSchema.parse({
+		const result = ChoreRecurrenceSchema.parse({
 			type: "custom",
 			startDate: "2024-01-01",
 			interval: 3,
@@ -75,13 +75,13 @@ describe("RecurrenceRuleSchema", () => {
 
 	it("rejects missing startDate", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({ type: "once" }),
+			ChoreRecurrenceSchema.parse({ type: "once" }),
 		).toThrow();
 	});
 
 	it("rejects invalid startDate format", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "once",
 				startDate: "01/15/2024",
 			}),
@@ -90,7 +90,7 @@ describe("RecurrenceRuleSchema", () => {
 
 	it("rejects invalid endDate format", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "once",
 				startDate: "2024-01-01",
 				endDate: "not-a-date",
@@ -100,7 +100,7 @@ describe("RecurrenceRuleSchema", () => {
 
 	it("rejects daysOfWeek values outside 0-6", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "weekly",
 				startDate: "2024-01-01",
 				daysOfWeek: [7],
@@ -108,7 +108,7 @@ describe("RecurrenceRuleSchema", () => {
 		).toThrow();
 
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "weekly",
 				startDate: "2024-01-01",
 				daysOfWeek: [-1],
@@ -118,7 +118,7 @@ describe("RecurrenceRuleSchema", () => {
 
 	it("rejects dayOfMonth outside 1-31", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "monthly",
 				startDate: "2024-01-01",
 				dayOfMonth: 0,
@@ -126,7 +126,7 @@ describe("RecurrenceRuleSchema", () => {
 		).toThrow();
 
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "monthly",
 				startDate: "2024-01-01",
 				dayOfMonth: 32,
@@ -136,7 +136,7 @@ describe("RecurrenceRuleSchema", () => {
 
 	it("rejects invalid intervalUnit", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "custom",
 				startDate: "2024-01-01",
 				interval: 2,
@@ -147,17 +147,17 @@ describe("RecurrenceRuleSchema", () => {
 
 	it("rejects missing type", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({ startDate: "2024-01-01" }),
+			ChoreRecurrenceSchema.parse({ startDate: "2024-01-01" }),
 		).toThrow();
 	});
 
 	it("rejects null input", () => {
-		expect(() => RecurrenceRuleSchema.parse(null)).toThrow();
+		expect(() => ChoreRecurrenceSchema.parse(null)).toThrow();
 	});
 
 	it("rejects interval of 0", () => {
 		expect(() =>
-			RecurrenceRuleSchema.parse({
+			ChoreRecurrenceSchema.parse({
 				type: "custom",
 				startDate: "2024-01-01",
 				interval: 0,

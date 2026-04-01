@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { RecurrenceRuleSchema } from "./recurrence-rule.ts";
+import { ChoreRecurrenceSchema } from "./chore-recurrence.ts";
 
 const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -11,7 +11,7 @@ export const ChoreDefinitionSchema = z.object({
 		.string()
 		.regex(timeRegex, "time must be HH:MM in 24-hour format")
 		.optional(),
-	recurrence: RecurrenceRuleSchema,
+	recurrence: ChoreRecurrenceSchema,
 	defaultAssigneeId: z.string().optional(),
 });
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const RecurrenceTypeSchema = z.enum([
+export const ChoreRecurrenceTypeSchema = z.enum([
 	"once",
 	"daily",
 	"weekly",
@@ -8,12 +8,12 @@ export const RecurrenceTypeSchema = z.enum([
 	"custom",
 ]);
 
-export type RecurrenceType = z.infer<typeof RecurrenceTypeSchema>;
+export type ChoreRecurrenceType = z.infer<typeof ChoreRecurrenceTypeSchema>;
 
 const dateStringRegex = /^\d{4}-\d{2}-\d{2}$/;
 
-export const RecurrenceRuleSchema = z.object({
-	type: RecurrenceTypeSchema,
+export const ChoreRecurrenceSchema = z.object({
+	type: ChoreRecurrenceTypeSchema,
 	interval: z.number().int().min(1).optional(),
 	intervalUnit: z.enum(["days", "weeks"]).optional(),
 	daysOfWeek: z.array(z.number().int().min(0).max(6)).optional(),
@@ -25,4 +25,4 @@ export const RecurrenceRuleSchema = z.object({
 		.optional(),
 });
 
-export type RecurrenceRule = z.infer<typeof RecurrenceRuleSchema>;
+export type ChoreRecurrence = z.infer<typeof ChoreRecurrenceSchema>;
