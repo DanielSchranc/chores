@@ -39,14 +39,20 @@ Before doing anything else:
 
 1. Run `/everything-claude-code:tdd` to drive implementation test-first:
    - Write tests first (RED)
+   - Run **only the new test file** to confirm RED: `npx vitest run <path/to/new.test.ts>`
    - Implement to pass tests (GREEN)
+   - Run **only the new test file** again to confirm GREEN
    - Refactor (IMPROVE)
-   - Verify 80%+ coverage
-2. Commit strategy:
+   - **Do not** run the full test suite during TDD cycles — CI handles that. Lint and format only once before committing or raising a PR.
+2. **Agent invocation rule — one task per agent call:**
+   - Invoke the TDD agent **once per task** (GitHub issue), never bundle multiple tasks into a single agent call.
+   - Bundling tasks inflates the agent’s context window: each RED→GREEN→REFACTOR cycle, file write, and test run accumulates — multiple tasks compound this cost significantly.
+   - If two tasks are trivially small and tightly coupled (e.g. package scaffold + empty index file), they may share one call, but this is the exception not the rule.
+3. Commit strategy:
    - One commit per task (GitHub issue) within the feature branch.
    - Split into multiple commits only when the content is logically distinct — do not create unnecessary commits.
    - Follow the commit message format in [git-workflow.md](./git-workflow.md).
-3. Keep the task’s status label current as work progresses.
+4. Keep the task’s status label current as work progresses.
 
 ## Step 3 — Code Review & Verify
 
