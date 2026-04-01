@@ -39,9 +39,11 @@ Before doing anything else:
 
 1. Run `/everything-claude-code:tdd` to drive implementation test-first:
    - Write tests first (RED)
+   - Run **only the new test file** to confirm RED: `npx vitest run <path/to/new.test.ts>`
    - Implement to pass tests (GREEN)
+   - Run **only the new test file** again to confirm GREEN
    - Refactor (IMPROVE)
-   - Verify 80%+ coverage
+   - **Do not** run the full test suite during TDD cycles — CI handles that. Lint and format only once before committing or raising a PR.
 2. **Agent invocation rule — one task per agent call:**
    - Invoke the TDD agent **once per task** (GitHub issue), never bundle multiple tasks into a single agent call.
    - Bundling tasks inflates the agent’s context window: each RED→GREEN→REFACTOR cycle, file write, and test run accumulates — multiple tasks compound this cost significantly.

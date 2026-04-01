@@ -7,7 +7,7 @@ import {
 	updateTeamMember,
 	removeTeamMember,
 } from "@chores/db";
-import { o } from "../router";
+import { o } from "../builder";
 
 export const teamMembersRouter = {
 	list: o.handler(async ({ context }) => {
