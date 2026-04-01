@@ -4,7 +4,7 @@ import type {
 	CreateTeamMember,
 	UpdateTeamMember,
 } from "@chores/shared";
-import type { Database, TeamMemberRow } from "../types.ts";
+import type { Database, TeamMemberRow } from "../types";
 
 function mapRow(row: TeamMemberRow): TeamMember {
 	return {

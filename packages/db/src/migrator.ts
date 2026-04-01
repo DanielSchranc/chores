@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Kysely } from "kysely";
-import type { Database } from "./types.ts";
+import type { Database } from "./types";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

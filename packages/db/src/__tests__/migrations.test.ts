@@ -53,7 +53,7 @@ describe("migration 001_team_members", () => {
 		const { db, schema, tableBuilder, execute } =
 			makeMockBuilder("team_members");
 
-		const { up } = await import("../migrations/001_team_members.ts");
+		const { up } = await import("../migrations/001_team_members");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
@@ -74,7 +74,7 @@ describe("migration 001_team_members", () => {
 	it("down: drops team_members table", async () => {
 		const { db, schema, execute } = makeMockBuilder("team_members");
 
-		const { down } = await import("../migrations/001_team_members.ts");
+		const { down } = await import("../migrations/001_team_members");
 
 		await down(db as unknown as Parameters<typeof down>[0]);
 
@@ -88,7 +88,7 @@ describe("migration 002_chore_definitions", () => {
 		const { db, schema, tableBuilder, execute } =
 			makeMockBuilder("chore_definitions");
 
-		const { up } = await import("../migrations/002_chore_definitions.ts");
+		const { up } = await import("../migrations/002_chore_definitions");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
@@ -112,7 +112,7 @@ describe("migration 002_chore_definitions", () => {
 	it("down: drops chore_definitions table", async () => {
 		const { db, schema, execute } = makeMockBuilder("chore_definitions");
 
-		const { down } = await import("../migrations/002_chore_definitions.ts");
+		const { down } = await import("../migrations/002_chore_definitions");
 
 		await down(db as unknown as Parameters<typeof down>[0]);
 
@@ -126,7 +126,7 @@ describe("migration 003_chore_instances", () => {
 		const { db, schema, tableBuilder, execute } =
 			makeMockBuilder("chore_instances");
 
-		const { up } = await import("../migrations/003_chore_instances.ts");
+		const { up } = await import("../migrations/003_chore_instances");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
@@ -149,7 +149,7 @@ describe("migration 003_chore_instances", () => {
 	it("up: adds unique constraint on (definition_id, due_date)", async () => {
 		const { db, tableBuilder, execute } = makeMockBuilder("chore_instances");
 
-		const { up } = await import("../migrations/003_chore_instances.ts");
+		const { up } = await import("../migrations/003_chore_instances");
 
 		await up(db as unknown as Parameters<typeof up>[0]);
 
@@ -162,7 +162,7 @@ describe("migration 003_chore_instances", () => {
 	it("down: drops chore_instances table", async () => {
 		const { db, schema, execute } = makeMockBuilder("chore_instances");
 
-		const { down } = await import("../migrations/003_chore_instances.ts");
+		const { down } = await import("../migrations/003_chore_instances");
 
 		await down(db as unknown as Parameters<typeof down>[0]);
 

@@ -3,7 +3,7 @@ import {
 	ChoreDefinitionSchema,
 	CreateChoreDefinitionSchema,
 	UpdateChoreDefinitionSchema,
-} from "./chore-definition.ts";
+} from "./chore-definition";
 
 const validRecurrence = {
 	type: "weekly",

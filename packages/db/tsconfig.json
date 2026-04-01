@@ -8,7 +8,6 @@
 		"noUncheckedIndexedAccess": true,
 		"skipLibCheck": true,
 		"esModuleInterop": true,
-		"allowImportingTsExtensions": true,
 		"noEmit": false,
 		"declaration": true,
 		"outDir": "./dist"

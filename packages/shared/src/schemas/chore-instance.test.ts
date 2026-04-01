@@ -3,7 +3,7 @@ import {
 	ChoreInstanceSchema,
 	CreateChoreInstanceSchema,
 	UpdateChoreInstanceSchema,
-} from "./chore-instance.ts";
+} from "./chore-instance";
 
 const validInstance = {
 	id: "chore-1:2024-01-15",

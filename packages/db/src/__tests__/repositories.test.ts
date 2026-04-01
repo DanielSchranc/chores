@@ -5,7 +5,7 @@ import type {
 	TeamMemberRow,
 	ChoreDefinitionRow,
 	ChoreInstanceRow,
-} from "../types.ts";
+} from "../types";
 import type {
 	TeamMember,
 	CreateTeamMember,
@@ -117,7 +117,7 @@ describe("team-members repository", () => {
 		it("returns mapped domain objects (no timestamps)", async () => {
 			const row = makeTeamMemberRow();
 			const { db } = makeMockDb([row]);
-			const { findAll } = await import("../repositories/team-members.ts");
+			const { findAll } = await import("../repositories/team-members");
 			const result = await findAll(db);
 			expect(result).toHaveLength(1);
 			const member = result[0]!;
@@ -132,7 +132,7 @@ describe("team-members repository", () => {
 
 		it("returns empty array when no rows", async () => {
 			const { db } = makeMockDb([]);
-			const { findAll } = await import("../repositories/team-members.ts");
+			const { findAll } = await import("../repositories/team-members");
 			expect(await findAll(db)).toEqual([]);
 		});
 	});
@@ -145,7 +145,7 @@ describe("team-members repository", () => {
 				color: "#blue",
 			});
 			const { db } = makeMockDb([row]);
-			const { findById } = await import("../repositories/team-members.ts");
+			const { findById } = await import("../repositories/team-members");
 			const result = await findById(db, "tm-42");
 			expect(result).toEqual<TeamMember>({
 				id: "tm-42",
@@ -156,7 +156,7 @@ describe("team-members repository", () => {
 
 		it("returns undefined when not found", async () => {
 			const { db } = makeMockDb([]);
-			const { findById } = await import("../repositories/team-members.ts");
+			const { findById } = await import("../repositories/team-members");
 			expect(await findById(db, "nonexistent")).toBeUndefined();
 		});
 	});
@@ -165,7 +165,7 @@ describe("team-members repository", () => {
 		it("returns the created domain object", async () => {
 			const row = makeTeamMemberRow({ id: "tm-new" });
 			const { db } = makeMockDb([], row);
-			const { create } = await import("../repositories/team-members.ts");
+			const { create } = await import("../repositories/team-members");
 			const input: CreateTeamMember = { name: "Alice", color: "#ff0000" };
 			const result = await create(db, input);
 			expect(result).toEqual<TeamMember>({
@@ -181,7 +181,7 @@ describe("team-members repository", () => {
 		it("returns updated domain object", async () => {
 			const row = makeTeamMemberRow({ name: "Updated" });
 			const { db } = makeMockDb([], row);
-			const { update } = await import("../repositories/team-members.ts");
+			const { update } = await import("../repositories/team-members");
 			const input: UpdateTeamMember = { name: "Updated" };
 			const result = await update(db, "tm-1", input);
 			expect(result?.name).toBe("Updated");
@@ -190,7 +190,7 @@ describe("team-members repository", () => {
 
 		it("returns undefined when row not found", async () => {
 			const { db } = makeMockDb([], undefined);
-			const { update } = await import("../repositories/team-members.ts");
+			const { update } = await import("../repositories/team-members");
 			expect(await update(db, "missing", { name: "X" })).toBeUndefined();
 		});
 	});
@@ -198,7 +198,7 @@ describe("team-members repository", () => {
 	describe("remove", () => {
 		it("resolves without error", async () => {
 			const { db } = makeMockDb();
-			const { remove } = await import("../repositories/team-members.ts");
+			const { remove } = await import("../repositories/team-members");
 			await expect(remove(db, "tm-1")).resolves.toBeUndefined();
 		});
 	});
@@ -216,7 +216,7 @@ describe("chore-definitions repository", () => {
 				default_assignee_id: "tm-1",
 			});
 			const { db } = makeMockDb([row]);
-			const { findAll } = await import("../repositories/chore-definitions.ts");
+			const { findAll } = await import("../repositories/chore-definitions");
 			const result = await findAll(db);
 			expect(result).toHaveLength(1);
 			const def = result[0]!;
@@ -234,7 +234,7 @@ describe("chore-definitions repository", () => {
 		it("omits optional fields when null in DB", async () => {
 			const row = makeChoreDefinitionRow();
 			const { db } = makeMockDb([row]);
-			const { findAll } = await import("../repositories/chore-definitions.ts");
+			const { findAll } = await import("../repositories/chore-definitions");
 			const [def] = await findAll(db);
 			expect(def).not.toHaveProperty("description");
 			expect(def).not.toHaveProperty("time");
@@ -245,7 +245,7 @@ describe("chore-definitions repository", () => {
 	describe("findById", () => {
 		it("returns undefined when not found", async () => {
 			const { db } = makeMockDb([]);
-			const { findById } = await import("../repositories/chore-definitions.ts");
+			const { findById } = await import("../repositories/chore-definitions");
 			expect(await findById(db, "missing")).toBeUndefined();
 		});
 	});
@@ -254,7 +254,7 @@ describe("chore-definitions repository", () => {
 		it("returns created domain object with camelCase", async () => {
 			const row = makeChoreDefinitionRow({ id: "cd-new" });
 			const { db } = makeMockDb([], row);
-			const { create } = await import("../repositories/chore-definitions.ts");
+			const { create } = await import("../repositories/chore-definitions");
 			const input: CreateChoreDefinition = {
 				title: "Dishes",
 				recurrence: { type: "daily", startDate: "2024-01-01" },
@@ -268,7 +268,7 @@ describe("chore-definitions repository", () => {
 	describe("update", () => {
 		it("returns undefined when not found", async () => {
 			const { db } = makeMockDb([], undefined);
-			const { update } = await import("../repositories/chore-definitions.ts");
+			const { update } = await import("../repositories/chore-definitions");
 			expect(await update(db, "missing", { title: "X" })).toBeUndefined();
 		});
 	});
@@ -276,7 +276,7 @@ describe("chore-definitions repository", () => {
 	describe("remove", () => {
 		it("resolves without error", async () => {
 			const { db } = makeMockDb();
-			const { remove } = await import("../repositories/chore-definitions.ts");
+			const { remove } = await import("../repositories/chore-definitions");
 			await expect(remove(db, "cd-1")).resolves.toBeUndefined();
 		});
 	});
@@ -289,7 +289,7 @@ describe("chore-instances repository", () => {
 		it("maps row to domain type", async () => {
 			const row = makeChoreInstanceRow({ assignee_id: "tm-1" });
 			const { db } = makeMockDb([row]);
-			const { findAll } = await import("../repositories/chore-instances.ts");
+			const { findAll } = await import("../repositories/chore-instances");
 			const [instance] = await findAll(db);
 			expect(instance).toMatchObject<Partial<ChoreInstance>>({
 				id: "ci-1",
@@ -306,14 +306,14 @@ describe("chore-instances repository", () => {
 			const completedAt = new Date("2024-06-15T10:30:00.000Z");
 			const row = makeChoreInstanceRow({ completed_at: completedAt });
 			const { db } = makeMockDb([row]);
-			const { findAll } = await import("../repositories/chore-instances.ts");
+			const { findAll } = await import("../repositories/chore-instances");
 			const [instance] = await findAll(db);
 			expect(instance?.completedAt).toBe(completedAt.toISOString());
 		});
 
 		it("omits completedAt when null", async () => {
 			const { db } = makeMockDb([makeChoreInstanceRow()]);
-			const { findAll } = await import("../repositories/chore-instances.ts");
+			const { findAll } = await import("../repositories/chore-instances");
 			const [instance] = await findAll(db);
 			expect(instance).not.toHaveProperty("completedAt");
 		});
@@ -322,7 +322,7 @@ describe("chore-instances repository", () => {
 	describe("findById", () => {
 		it("returns undefined when not found", async () => {
 			const { db } = makeMockDb([]);
-			const { findById } = await import("../repositories/chore-instances.ts");
+			const { findById } = await import("../repositories/chore-instances");
 			expect(await findById(db, "missing")).toBeUndefined();
 		});
 	});
@@ -332,7 +332,7 @@ describe("chore-instances repository", () => {
 			const row = makeChoreInstanceRow({ due_date: "2024-06-15" });
 			const { db } = makeMockDb([row]);
 			const { findByDateRange } =
-				await import("../repositories/chore-instances.ts");
+				await import("../repositories/chore-instances");
 			const result = await findByDateRange(db, "2024-06-01", "2024-06-30");
 			expect(result).toHaveLength(1);
 		});
@@ -342,7 +342,7 @@ describe("chore-instances repository", () => {
 		it("returns the upserted domain object", async () => {
 			const row = makeChoreInstanceRow({ id: "ci-upsert" });
 			const { db } = makeMockDb([], row);
-			const { upsert } = await import("../repositories/chore-instances.ts");
+			const { upsert } = await import("../repositories/chore-instances");
 			const input: CreateChoreInstance = {
 				definitionId: "cd-1",
 				dueDate: "2024-06-15",
@@ -357,7 +357,7 @@ describe("chore-instances repository", () => {
 			const completedAt = new Date("2024-06-15T12:00:00.000Z");
 			const row = makeChoreInstanceRow({ completed_at: completedAt });
 			const { db } = makeMockDb([], row);
-			const { update } = await import("../repositories/chore-instances.ts");
+			const { update } = await import("../repositories/chore-instances");
 			const input: UpdateChoreInstance = {
 				completedAt: completedAt.toISOString(),
 			};
@@ -367,7 +367,7 @@ describe("chore-instances repository", () => {
 
 		it("returns undefined when not found", async () => {
 			const { db } = makeMockDb([], undefined);
-			const { update } = await import("../repositories/chore-instances.ts");
+			const { update } = await import("../repositories/chore-instances");
 			expect(await update(db, "missing", {})).toBeUndefined();
 		});
 	});
@@ -375,7 +375,7 @@ describe("chore-instances repository", () => {
 	describe("remove", () => {
 		it("resolves without error", async () => {
 			const { db } = makeMockDb();
-			const { remove } = await import("../repositories/chore-instances.ts");
+			const { remove } = await import("../repositories/chore-instances");
 			await expect(remove(db, "ci-1")).resolves.toBeUndefined();
 		});
 	});
@@ -384,7 +384,7 @@ describe("chore-instances repository", () => {
 		it("resolves without error", async () => {
 			const { db } = makeMockDb();
 			const { removeByDefinitionId } =
-				await import("../repositories/chore-instances.ts");
+				await import("../repositories/chore-instances");
 			await expect(removeByDefinitionId(db, "cd-1")).resolves.toBeUndefined();
 		});
 	});

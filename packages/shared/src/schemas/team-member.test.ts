@@ -3,7 +3,7 @@ import {
 	CreateTeamMemberSchema,
 	TeamMemberSchema,
 	UpdateTeamMemberSchema,
-} from "./team-member.ts";
+} from "./team-member";
 
 describe("TeamMemberSchema", () => {
 	const validMember = { id: "user-1", name: "Alice", color: "#ff5733" };

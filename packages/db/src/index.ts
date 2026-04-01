@@ -1,11 +1,11 @@
-export { createDb } from "./client.ts";
+export { createDb } from "./client";
 export type {
 	Database,
 	TeamMemberRow,
 	ChoreDefinitionRow,
 	ChoreInstanceRow,
-} from "./types.ts";
-export { createMigrator, runMigrations } from "./migrator.ts";
+} from "./types";
+export { createMigrator, runMigrations } from "./migrator";
 
 export {
 	findAll as findAllTeamMembers,
@@ -13,7 +13,7 @@ export {
 	create as createTeamMember,
 	update as updateTeamMember,
 	remove as removeTeamMember,
-} from "./repositories/team-members.ts";
+} from "./repositories/team-members";
 
 export {
 	findAll as findAllChoreDefinitions,
@@ -21,7 +21,7 @@ export {
 	create as createChoreDefinition,
 	update as updateChoreDefinition,
 	remove as removeChoreDefinition,
-} from "./repositories/chore-definitions.ts";
+} from "./repositories/chore-definitions";
 
 export {
 	findAll as findAllChoreInstances,
@@ -31,4 +31,4 @@ export {
 	update as updateChoreInstance,
 	remove as removeChoreInstance,
 	removeByDefinitionId as removeChoreInstancesByDefinitionId,
-} from "./repositories/chore-instances.ts";
+} from "./repositories/chore-instances";

@@ -4,7 +4,7 @@ import type {
 	CreateChoreInstance,
 	UpdateChoreInstance,
 } from "@chores/shared";
-import type { Database, ChoreInstanceRow } from "../types.ts";
+import type { Database, ChoreInstanceRow } from "../types";
 
 function mapRow(row: ChoreInstanceRow): ChoreInstance {
 	const result: ChoreInstance = {
