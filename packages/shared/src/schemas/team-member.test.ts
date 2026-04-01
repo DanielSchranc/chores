@@ -79,15 +79,11 @@ describe("CreateTeamMemberSchema", () => {
 	});
 
 	it("rejects missing name", () => {
-		expect(() =>
-			CreateTeamMemberSchema.parse({ color: "#aabbcc" }),
-		).toThrow();
+		expect(() => CreateTeamMemberSchema.parse({ color: "#aabbcc" })).toThrow();
 	});
 
 	it("rejects missing color", () => {
-		expect(() =>
-			CreateTeamMemberSchema.parse({ name: "Bob" }),
-		).toThrow();
+		expect(() => CreateTeamMemberSchema.parse({ name: "Bob" })).toThrow();
 	});
 });
 
@@ -116,14 +112,10 @@ describe("UpdateTeamMemberSchema", () => {
 	});
 
 	it("rejects empty name string", () => {
-		expect(() =>
-			UpdateTeamMemberSchema.parse({ name: "" }),
-		).toThrow();
+		expect(() => UpdateTeamMemberSchema.parse({ name: "" })).toThrow();
 	});
 
 	it("rejects empty color string", () => {
-		expect(() =>
-			UpdateTeamMemberSchema.parse({ color: "" }),
-		).toThrow();
+		expect(() => UpdateTeamMemberSchema.parse({ color: "" })).toThrow();
 	});
 });

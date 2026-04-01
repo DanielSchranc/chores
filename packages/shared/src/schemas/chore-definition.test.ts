@@ -131,9 +131,7 @@ describe("UpdateChoreDefinitionSchema", () => {
 	});
 
 	it("rejects empty title string", () => {
-		expect(() =>
-			UpdateChoreDefinitionSchema.parse({ title: "" }),
-		).toThrow();
+		expect(() => UpdateChoreDefinitionSchema.parse({ title: "" })).toThrow();
 	});
 
 	it("rejects invalid time in partial update", () => {

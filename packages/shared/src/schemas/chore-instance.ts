@@ -7,9 +7,7 @@ const isoTimestampRegex =
 export const ChoreInstanceSchema = z.object({
 	id: z.string().min(1),
 	definitionId: z.string().min(1),
-	dueDate: z
-		.string()
-		.regex(dateStringRegex, "dueDate must be YYYY-MM-DD"),
+	dueDate: z.string().regex(dateStringRegex, "dueDate must be YYYY-MM-DD"),
 	assigneeId: z.string().optional(),
 	completedAt: z
 		.string()

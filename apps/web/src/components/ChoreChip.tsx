@@ -1,4 +1,4 @@
-import type { TeamMember } from "@/lib/types";
+import type { TeamMember } from "@chores/shared";
 
 interface ChoreChipProps {
 	title: string;

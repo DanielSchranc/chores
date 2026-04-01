@@ -12,6 +12,8 @@ export const CreateTeamMemberSchema = TeamMemberSchema.omit({ id: true });
 
 export type CreateTeamMember = z.infer<typeof CreateTeamMemberSchema>;
 
-export const UpdateTeamMemberSchema = TeamMemberSchema.omit({ id: true }).partial();
+export const UpdateTeamMemberSchema = TeamMemberSchema.omit({
+	id: true,
+}).partial();
 
 export type UpdateTeamMember = z.infer<typeof UpdateTeamMemberSchema>;

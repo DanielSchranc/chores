@@ -2,10 +2,10 @@ import { useState } from "react";
 import { format } from "date-fns";
 import type {
 	ChoreDefinition,
-	RecurrenceRule,
-	RecurrenceType,
+	ChoreRecurrence,
+	ChoreRecurrenceType,
 	TeamMember,
-} from "@/lib/types";
+} from "@chores/shared";
 
 interface ChoreModalProps {
 	members: TeamMember[];
@@ -17,7 +17,7 @@ interface ChoreModalProps {
 
 const today = format(new Date(), "yyyy-MM-dd");
 
-const DEFAULT_RECURRENCE: RecurrenceRule = {
+const DEFAULT_RECURRENCE: ChoreRecurrence = {
 	type: "weekly",
 	daysOfWeek: [1],
 	startDate: today,
@@ -36,12 +36,12 @@ export function ChoreModal({
 		editingDef?.defaultAssigneeId ?? "",
 	);
 	const [time, setTime] = useState(editingDef?.time ?? "");
-	const [recurrence, setRecurrence] = useState<RecurrenceRule>(
+	const [recurrence, setRecurrence] = useState<ChoreRecurrence>(
 		editingDef?.recurrence ?? DEFAULT_RECURRENCE,
 	);
 
-	function handleRecurrenceType(type: RecurrenceType) {
-		const base: RecurrenceRule = { type, startDate: recurrence.startDate };
+	function handleRecurrenceType(type: ChoreRecurrenceType) {
+		const base: ChoreRecurrence = { type, startDate: recurrence.startDate };
 		if (type === "weekly") base.daysOfWeek = [1];
 		if (type === "monthly") base.dayOfMonth = 1;
 		if (type === "custom") {
@@ -164,7 +164,7 @@ export function ChoreModal({
 									"weekly",
 									"monthly",
 									"custom",
-								] as RecurrenceType[]
+								] as ChoreRecurrenceType[]
 							).map((type) => (
 								<button
 									key={type}

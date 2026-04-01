@@ -74,9 +74,7 @@ describe("ChoreRecurrenceSchema", () => {
 	});
 
 	it("rejects missing startDate", () => {
-		expect(() =>
-			ChoreRecurrenceSchema.parse({ type: "once" }),
-		).toThrow();
+		expect(() => ChoreRecurrenceSchema.parse({ type: "once" })).toThrow();
 	});
 
 	it("rejects invalid startDate format", () => {

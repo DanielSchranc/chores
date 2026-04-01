@@ -1,7 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CalendarView } from "./CalendarView";
-import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
+import type {
+	ChoreDefinition,
+	ChoreInstance,
+	TeamMember,
+} from "@chores/shared";
 
 const noop = vi.fn();
 

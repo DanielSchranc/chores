@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useLocalStorage } from "./useLocalStorage";
-import type { ChoreInstance } from "@/lib/types";
+import type { ChoreInstance } from "@chores/shared";
 
 export function useChoreInstances() {
 	const [instances, setInstances] = useLocalStorage<ChoreInstance[]>(

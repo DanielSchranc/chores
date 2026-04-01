@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ChoreDefinition, TeamMember } from "@/lib/types";
+import type { ChoreDefinition, TeamMember } from "@chores/shared";
 import { COLORS } from "@/lib/colors";
 
 interface TeamModalProps {
