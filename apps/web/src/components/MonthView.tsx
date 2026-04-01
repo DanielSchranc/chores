@@ -8,7 +8,11 @@ import {
 } from "date-fns";
 import { CalendarCell } from "./CalendarCell";
 import { generateOccurrences } from "@/lib/recurrence";
-import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
+import type {
+	ChoreDefinition,
+	ChoreInstance,
+	TeamMember,
+} from "@chores/shared";
 
 const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 

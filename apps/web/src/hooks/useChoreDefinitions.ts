@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useLocalStorage } from "./useLocalStorage";
-import type { ChoreDefinition } from "@/lib/types";
+import type { ChoreDefinition } from "@chores/shared";
 
 export function useChoreDefinitions() {
 	const [definitions, setDefinitions] = useLocalStorage<ChoreDefinition[]>(

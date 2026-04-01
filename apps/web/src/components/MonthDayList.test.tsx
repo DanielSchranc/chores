@@ -3,7 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { format } from "date-fns";
 import { describe, expect, it, vi } from "vitest";
 import { MonthDayList } from "./MonthDayList";
-import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
+import type {
+	ChoreDefinition,
+	ChoreInstance,
+	TeamMember,
+} from "@chores/shared";
 
 const members: TeamMember[] = [
 	{ id: "m1", name: "Alice Brown", color: "#f97316" },

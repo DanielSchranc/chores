@@ -11,7 +11,7 @@ import {
 	isBefore,
 	isEqual,
 } from "date-fns";
-import type { ChoreDefinition } from "./types";
+import type { ChoreDefinition } from "@chores/shared";
 
 function inRange(date: Date, from: Date, to: Date): boolean {
 	return (

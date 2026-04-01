@@ -8,7 +8,11 @@ import {
 } from "date-fns";
 import { ChoreChip } from "./ChoreChip";
 import { stringToColor } from "@/lib/colors";
-import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
+import type {
+	ChoreDefinition,
+	ChoreInstance,
+	TeamMember,
+} from "@chores/shared";
 
 interface ChoreClickPayload {
 	definition: ChoreDefinition;

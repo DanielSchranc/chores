@@ -11,7 +11,11 @@ import { MiniCalendar } from "./MiniCalendar";
 import { MonthDayList } from "./MonthDayList";
 import { FloatingActionButton } from "./FloatingActionButton";
 import { EmptyState } from "./EmptyState";
-import type { ChoreDefinition, ChoreInstance, TeamMember } from "@/lib/types";
+import type {
+	ChoreDefinition,
+	ChoreInstance,
+	TeamMember,
+} from "@chores/shared";
 
 type Sheet =
 	| { type: "none" }
