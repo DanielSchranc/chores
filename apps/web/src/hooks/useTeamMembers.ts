@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { COLORS } from "@/lib/colors";
-import { orpc } from "@/lib/orpc";
+import { getOrpcClient } from "@/lib/orpc";
 import type { TeamMember } from "@chores/shared";
 
 const QUERY_KEY = ["teamMembers", "list"] as const;
@@ -10,12 +10,12 @@ export function useTeamMembers() {
 
 	const { data: members = [] } = useQuery({
 		queryKey: QUERY_KEY,
-		queryFn: () => orpc.teamMembers.list(),
+		queryFn: () => getOrpcClient().teamMembers.list(),
 	});
 
 	const createMutation = useMutation({
 		mutationFn: (input: { name: string; color: string }) =>
-			orpc.teamMembers.create(input),
+			getOrpcClient().teamMembers.create(input),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
@@ -23,14 +23,14 @@ export function useTeamMembers() {
 
 	const updateMutation = useMutation({
 		mutationFn: (input: { id: string } & Partial<Omit<TeamMember, "id">>) =>
-			orpc.teamMembers.update(input),
+			getOrpcClient().teamMembers.update(input),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
 	});
 
 	const removeMutation = useMutation({
-		mutationFn: (id: string) => orpc.teamMembers.remove({ id }),
+		mutationFn: (id: string) => getOrpcClient().teamMembers.remove({ id }),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},

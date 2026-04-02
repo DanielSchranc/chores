@@ -4,18 +4,17 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import type { ChoreDefinition } from "@chores/shared";
 
+const mockChoreDefinitions = {
+	list: vi.fn(),
+	create: vi.fn(),
+	update: vi.fn(),
+	remove: vi.fn(),
+};
+
 vi.mock("@/lib/orpc", () => ({
-	orpc: {
-		choreDefinitions: {
-			list: vi.fn(),
-			create: vi.fn(),
-			update: vi.fn(),
-			remove: vi.fn(),
-		},
-	},
+	getOrpcClient: () => ({ choreDefinitions: mockChoreDefinitions }),
 }));
 
-import * as orpcModule from "@/lib/orpc";
 import { useChoreDefinitions } from "../useChoreDefinitions";
 
 const mockDefinition: ChoreDefinition = {
@@ -38,9 +37,7 @@ describe("useChoreDefinitions", () => {
 	});
 
 	it("returns definitions from the list query", async () => {
-		vi.mocked(orpcModule.orpc.choreDefinitions.list).mockResolvedValue([
-			mockDefinition,
-		]);
+		mockChoreDefinitions.list.mockResolvedValue([mockDefinition]);
 
 		const { result } = renderHook(() => useChoreDefinitions(), {
 			wrapper: makeWrapper(),
@@ -52,10 +49,8 @@ describe("useChoreDefinitions", () => {
 	});
 
 	it("addDefinition calls create and invalidates list", async () => {
-		vi.mocked(orpcModule.orpc.choreDefinitions.list).mockResolvedValue([]);
-		vi.mocked(orpcModule.orpc.choreDefinitions.create).mockResolvedValue(
-			mockDefinition,
-		);
+		mockChoreDefinitions.list.mockResolvedValue([]);
+		mockChoreDefinitions.create.mockResolvedValue(mockDefinition);
 
 		const { result } = renderHook(() => useChoreDefinitions(), {
 			wrapper: makeWrapper(),
@@ -74,14 +69,12 @@ describe("useChoreDefinitions", () => {
 			await result.current.addDefinition(input);
 		});
 
-		expect(orpcModule.orpc.choreDefinitions.create).toHaveBeenCalledWith(input);
+		expect(mockChoreDefinitions.create).toHaveBeenCalledWith(input);
 	});
 
 	it("removeDefinition calls remove with id", async () => {
-		vi.mocked(orpcModule.orpc.choreDefinitions.list).mockResolvedValue([]);
-		vi.mocked(orpcModule.orpc.choreDefinitions.remove).mockResolvedValue({
-			success: true,
-		});
+		mockChoreDefinitions.list.mockResolvedValue([]);
+		mockChoreDefinitions.remove.mockResolvedValue({ success: true });
 
 		const { result } = renderHook(() => useChoreDefinitions(), {
 			wrapper: makeWrapper(),
@@ -91,8 +84,6 @@ describe("useChoreDefinitions", () => {
 			await result.current.removeDefinition("def-1");
 		});
 
-		expect(orpcModule.orpc.choreDefinitions.remove).toHaveBeenCalledWith({
-			id: "def-1",
-		});
+		expect(mockChoreDefinitions.remove).toHaveBeenCalledWith({ id: "def-1" });
 	});
 });

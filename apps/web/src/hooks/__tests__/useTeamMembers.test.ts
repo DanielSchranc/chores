@@ -4,18 +4,17 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import type { TeamMember } from "@chores/shared";
 
+const mockTeamMembers = {
+	list: vi.fn(),
+	create: vi.fn(),
+	update: vi.fn(),
+	remove: vi.fn(),
+};
+
 vi.mock("@/lib/orpc", () => ({
-	orpc: {
-		teamMembers: {
-			list: vi.fn(),
-			create: vi.fn(),
-			update: vi.fn(),
-			remove: vi.fn(),
-		},
-	},
+	getOrpcClient: () => ({ teamMembers: mockTeamMembers }),
 }));
 
-import * as orpcModule from "@/lib/orpc";
 import { useTeamMembers } from "../useTeamMembers";
 
 const mockMembers: TeamMember[] = [
@@ -37,7 +36,7 @@ describe("useTeamMembers", () => {
 	});
 
 	it("returns members from the list query", async () => {
-		vi.mocked(orpcModule.orpc.teamMembers.list).mockResolvedValue(mockMembers);
+		mockTeamMembers.list.mockResolvedValue(mockMembers);
 
 		const { result } = renderHook(() => useTeamMembers(), {
 			wrapper: makeWrapper(),
@@ -47,8 +46,8 @@ describe("useTeamMembers", () => {
 	});
 
 	it("addMember calls create and invalidates list", async () => {
-		vi.mocked(orpcModule.orpc.teamMembers.list).mockResolvedValue([]);
-		vi.mocked(orpcModule.orpc.teamMembers.create).mockResolvedValue({
+		mockTeamMembers.list.mockResolvedValue([]);
+		mockTeamMembers.create.mockResolvedValue({
 			id: "new",
 			name: "Carol",
 			color: "#0000ff",
@@ -62,17 +61,15 @@ describe("useTeamMembers", () => {
 			await result.current.addMember("Carol", "#0000ff");
 		});
 
-		expect(orpcModule.orpc.teamMembers.create).toHaveBeenCalledWith({
+		expect(mockTeamMembers.create).toHaveBeenCalledWith({
 			name: "Carol",
 			color: "#0000ff",
 		});
 	});
 
 	it("removeMember calls remove with id", async () => {
-		vi.mocked(orpcModule.orpc.teamMembers.list).mockResolvedValue(mockMembers);
-		vi.mocked(orpcModule.orpc.teamMembers.remove).mockResolvedValue({
-			success: true,
-		});
+		mockTeamMembers.list.mockResolvedValue(mockMembers);
+		mockTeamMembers.remove.mockResolvedValue({ success: true });
 
 		const { result } = renderHook(() => useTeamMembers(), {
 			wrapper: makeWrapper(),
@@ -82,12 +79,12 @@ describe("useTeamMembers", () => {
 			await result.current.removeMember("1");
 		});
 
-		expect(orpcModule.orpc.teamMembers.remove).toHaveBeenCalledWith({ id: "1" });
+		expect(mockTeamMembers.remove).toHaveBeenCalledWith({ id: "1" });
 	});
 
 	it("updateMember calls update with id and partial fields", async () => {
-		vi.mocked(orpcModule.orpc.teamMembers.list).mockResolvedValue(mockMembers);
-		vi.mocked(orpcModule.orpc.teamMembers.update).mockResolvedValue({
+		mockTeamMembers.list.mockResolvedValue(mockMembers);
+		mockTeamMembers.update.mockResolvedValue({
 			id: "1",
 			name: "Alice Updated",
 			color: "#ff0000",
@@ -101,7 +98,7 @@ describe("useTeamMembers", () => {
 			await result.current.updateMember("1", { name: "Alice Updated" });
 		});
 
-		expect(orpcModule.orpc.teamMembers.update).toHaveBeenCalledWith({
+		expect(mockTeamMembers.update).toHaveBeenCalledWith({
 			id: "1",
 			name: "Alice Updated",
 		});
