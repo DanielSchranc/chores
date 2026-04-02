@@ -1,10 +1,13 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["NODE_ENV"],
   "tasks": {
     "dev": { "cache": false, "persistent": true },
     "build": { "outputs": [".output/**"], "dependsOn": ["^build"] },
     "format": { "cache": false },
     "typecheck": { "dependsOn": ["^typecheck"] },
-    "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] }
+    "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] },
+    "db:migrate": { "cache": false, "env": ["DATABASE_URL"] },
+    "db:seed": { "cache": false, "dependsOn": ["db:migrate"], "env": ["DATABASE_URL"] }
   }
 }
