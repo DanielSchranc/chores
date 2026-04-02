@@ -16,7 +16,7 @@ function createClient(): AppClient {
 	}
 
 	const link = new RPCLink({ url: `${window.location.origin}/api/rpc` });
-	return createORPCClient<typeof router>(link) as unknown as AppClient;
+	return createORPCClient(link) as unknown as AppClient;
 }
 
 export const orpc = createClient();

@@ -21,7 +21,7 @@ import { useChoreDefinitions } from "../useChoreDefinitions";
 const mockDefinition: ChoreDefinition = {
 	id: "def-1",
 	title: "Vacuum",
-	recurrence: { type: "weekly", dayOfWeek: 1 },
+	recurrence: { type: "weekly", startDate: "2026-03-01", daysOfWeek: [1] },
 };
 
 function makeWrapper() {
@@ -61,7 +61,14 @@ describe("useChoreDefinitions", () => {
 			wrapper: makeWrapper(),
 		});
 
-		const input = { title: "Vacuum", recurrence: { type: "weekly" as const, dayOfWeek: 1 } };
+		const input = {
+			title: "Vacuum",
+			recurrence: {
+				type: "weekly" as const,
+				startDate: "2026-03-01",
+				dayOfWeek: [1],
+			},
+		};
 
 		await act(async () => {
 			await result.current.addDefinition(input);
