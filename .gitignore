@@ -1,3 +1,8 @@
+# Environment secrets — never commit actual values
+.env
+.env.local
+.env.*.local
+
 node_modules/
 .output/
 .vinxi/
