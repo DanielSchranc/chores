@@ -1,6 +1,6 @@
 import { renderHook, act } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import { useKeyboardShortcuts } from "./useKeyboardShortcuts";
+import { useKeyboardShortcuts } from "../useKeyboardShortcuts";
 
 function fireKey(key: string, target: EventTarget = document) {
 	act(() => {
