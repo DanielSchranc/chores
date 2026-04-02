@@ -4,15 +4,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import type { TeamMember } from "@chores/shared";
 
-const mockTeamMembers = {
+const mockTeamMembers = vi.hoisted(() => ({
 	list: vi.fn(),
 	create: vi.fn(),
 	update: vi.fn(),
 	remove: vi.fn(),
-};
+}));
 
 vi.mock("@/lib/orpc", () => ({
-	getOrpcClient: () => ({ teamMembers: mockTeamMembers }),
+	orpc: { teamMembers: mockTeamMembers },
 }));
 
 import { useTeamMembers } from "../useTeamMembers";

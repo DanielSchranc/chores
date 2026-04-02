@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getOrpcClient } from "@/lib/orpc";
+import { orpc } from "@/lib/orpc";
 import type { ChoreInstance } from "@chores/shared";
 
 const QUERY_KEY = ["choreInstances", "list"] as const;
@@ -9,7 +9,7 @@ export function useChoreInstances() {
 
 	const { data: instances = [] } = useQuery({
 		queryKey: QUERY_KEY,
-		queryFn: () => getOrpcClient().choreInstances.list({}),
+		queryFn: () => orpc.choreInstances.list({}),
 	});
 
 	const markCompleteMutation = useMutation({
@@ -17,7 +17,7 @@ export function useChoreInstances() {
 			definitionId: string;
 			dueDate: string;
 			assigneeId?: string;
-		}) => getOrpcClient().choreInstances.markComplete(input),
+		}) => orpc.choreInstances.markComplete(input),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
@@ -25,7 +25,7 @@ export function useChoreInstances() {
 
 	const markIncompleteMutation = useMutation({
 		mutationFn: (input: { definitionId: string; dueDate: string }) =>
-			getOrpcClient().choreInstances.markIncomplete(input),
+			orpc.choreInstances.markIncomplete(input),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
@@ -36,7 +36,7 @@ export function useChoreInstances() {
 			definitionId: string;
 			dueDate: string;
 			assigneeId?: string;
-		}) => getOrpcClient().choreInstances.reassign(input),
+		}) => orpc.choreInstances.reassign(input),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
@@ -44,7 +44,7 @@ export function useChoreInstances() {
 
 	const removeForDefinitionMutation = useMutation({
 		mutationFn: (definitionId: string) =>
-			getOrpcClient().choreInstances.removeForDefinition({ definitionId }),
+			orpc.choreInstances.removeForDefinition({ definitionId }),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},

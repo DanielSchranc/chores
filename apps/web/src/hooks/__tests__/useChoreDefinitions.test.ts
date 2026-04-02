@@ -4,15 +4,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import type { ChoreDefinition } from "@chores/shared";
 
-const mockChoreDefinitions = {
+const mockChoreDefinitions = vi.hoisted(() => ({
 	list: vi.fn(),
 	create: vi.fn(),
 	update: vi.fn(),
 	remove: vi.fn(),
-};
+}));
 
 vi.mock("@/lib/orpc", () => ({
-	getOrpcClient: () => ({ choreDefinitions: mockChoreDefinitions }),
+	orpc: { choreDefinitions: mockChoreDefinitions },
 }));
 
 import { useChoreDefinitions } from "../useChoreDefinitions";
