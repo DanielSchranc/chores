@@ -14,7 +14,7 @@ export function useTeamMembers() {
 	});
 
 	const createMutation = useMutation({
-		mutationFn: (input: { name: string; color?: string }) =>
+		mutationFn: (input: { name: string; color: string }) =>
 			orpc.teamMembers.create(input),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
