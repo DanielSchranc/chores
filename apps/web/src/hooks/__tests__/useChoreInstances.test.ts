@@ -80,7 +80,7 @@ describe("useChoreInstances", () => {
 		});
 
 		await act(async () => {
-			await result.current.markComplete("def-1", "2026-04-01", "member-1");
+			await result.current.markComplete("inst-1", "def-1", "2026-04-01", "member-1");
 		});
 
 		expect(orpcModule.orpc.choreInstances.markComplete).toHaveBeenCalledWith({

@@ -12,14 +12,6 @@ export function useChoreInstances() {
 		queryFn: () => orpc.choreInstances.list({}),
 	});
 
-	const upsertMutation = useMutation({
-		mutationFn: (instance: ChoreInstance) =>
-			orpc.choreInstances.upsert(instance),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-		},
-	});
-
 	const markCompleteMutation = useMutation({
 		mutationFn: (input: {
 			definitionId: string;
@@ -63,6 +55,7 @@ export function useChoreInstances() {
 	}
 
 	function markComplete(
+		_instanceId: string,
 		definitionId: string,
 		dueDate: string,
 		assigneeId?: string,
@@ -71,9 +64,9 @@ export function useChoreInstances() {
 	}
 
 	function markIncomplete(
+		_instanceId: string,
 		definitionId: string,
 		dueDate: string,
-		assigneeId?: string,
 	): Promise<ChoreInstance> {
 		return markIncompleteMutation.mutateAsync({ definitionId, dueDate });
 	}
