@@ -1,9 +1,11 @@
+/// <reference types="vite/client" />
 import {
 	createRootRoute,
 	HeadContent,
 	Outlet,
 	Scripts,
 } from "@tanstack/react-router";
+import React from "react";
 import appCss from "../../styles/app.css?url";
 
 export const Route = createRootRoute({
@@ -20,12 +22,24 @@ export const Route = createRootRoute({
 
 function RootComponent() {
 	return (
+		<RootDocument>
+			<Outlet />
+		</RootDocument>
+	);
+}
+
+function Providers({ children }: { children: React.ReactNode }) {
+	return <>{children}</>;
+}
+
+function RootDocument({ children }: { children: React.ReactNode }) {
+	return (
 		<html lang="en">
 			<head>
 				<HeadContent />
 			</head>
 			<body className="bg-gray-50 min-h-screen">
-				<Outlet />
+				<Providers>{children}</Providers>
 				<Scripts />
 			</body>
 		</html>

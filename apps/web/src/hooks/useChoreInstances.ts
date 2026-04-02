@@ -1,93 +1,90 @@
-import { useCallback } from "react";
-import { useLocalStorage } from "./useLocalStorage";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { orpc } from "@/lib/orpc";
 import type { ChoreInstance } from "@chores/shared";
 
+const QUERY_KEY = ["choreInstances", "list"] as const;
+
 export function useChoreInstances() {
-	const [instances, setInstances] = useLocalStorage<ChoreInstance[]>(
-		"chores:choreInstances",
-		[],
-	);
+	const queryClient = useQueryClient();
 
-	const getInstance = useCallback(
-		(instanceId: string) => instances.find((i) => i.id === instanceId),
-		[instances],
-	);
+	const { data: instances = [] } = useQuery({
+		queryKey: QUERY_KEY,
+		queryFn: () => orpc.choreInstances.list({}),
+	});
 
-	const upsertInstance = useCallback(
-		(instance: ChoreInstance) => {
-			setInstances((prev) => {
-				const idx = prev.findIndex((i) => i.id === instance.id);
-				if (idx === -1) return [...prev, instance];
-				return prev.map((i) => (i.id === instance.id ? instance : i));
-			});
+	const markCompleteMutation = useMutation({
+		mutationFn: (input: {
+			definitionId: string;
+			dueDate: string;
+			assigneeId?: string;
+		}) => orpc.choreInstances.markComplete(input),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
-		[setInstances],
-	);
+	});
 
-	const markComplete = useCallback(
-		(
-			instanceId: string,
-			definitionId: string,
-			dueDate: string,
-			assigneeId?: string,
-		) => {
-			const existing = instances.find((i) => i.id === instanceId);
-			upsertInstance({
-				id: instanceId,
-				definitionId,
-				dueDate,
-				assigneeId,
-				...existing,
-				completedAt: new Date().toISOString(),
-			});
+	const markIncompleteMutation = useMutation({
+		mutationFn: (input: { definitionId: string; dueDate: string }) =>
+			orpc.choreInstances.markIncomplete(input),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
-		[instances, upsertInstance],
-	);
+	});
 
-	const markIncomplete = useCallback(
-		(
-			instanceId: string,
-			definitionId: string,
-			dueDate: string,
-			assigneeId?: string,
-		) => {
-			const existing = instances.find((i) => i.id === instanceId);
-			if (existing) {
-				upsertInstance({ ...existing, completedAt: undefined });
-			} else {
-				upsertInstance({ id: instanceId, definitionId, dueDate, assigneeId });
-			}
+	const reassignMutation = useMutation({
+		mutationFn: (input: {
+			definitionId: string;
+			dueDate: string;
+			assigneeId?: string;
+		}) => orpc.choreInstances.reassign(input),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
-		[instances, upsertInstance],
-	);
+	});
 
-	const reassign = useCallback(
-		(
-			instanceId: string,
-			definitionId: string,
-			dueDate: string,
-			assigneeId: string | undefined,
-		) => {
-			const existing = instances.find((i) => i.id === instanceId);
-			upsertInstance({
-				id: instanceId,
-				definitionId,
-				dueDate,
-				...existing,
-				assigneeId,
-			});
+	const removeForDefinitionMutation = useMutation({
+		mutationFn: (definitionId: string) =>
+			orpc.choreInstances.removeForDefinition({ definitionId }),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
-		[instances, upsertInstance],
-	);
+	});
 
-	const removeInstancesForDefinition = useCallback(
-		(definitionId: string) => {
-			setInstances((prev) =>
-				prev.filter((i) => i.definitionId !== definitionId),
-			);
-		},
-		[setInstances],
-	);
+	function getInstance(instanceId: string): ChoreInstance | undefined {
+		return instances.find((i) => i.id === instanceId);
+	}
+
+	function markComplete(
+		_instanceId: string,
+		definitionId: string,
+		dueDate: string,
+		assigneeId?: string,
+	): Promise<ChoreInstance> {
+		return markCompleteMutation.mutateAsync({ definitionId, dueDate, assigneeId });
+	}
+
+	function markIncomplete(
+		_instanceId: string,
+		definitionId: string,
+		dueDate: string,
+	): Promise<ChoreInstance> {
+		return markIncompleteMutation.mutateAsync({ definitionId, dueDate });
+	}
+
+	function reassign(
+		_instanceId: string,
+		definitionId: string,
+		dueDate: string,
+		assigneeId: string | undefined,
+	): Promise<ChoreInstance> {
+		return reassignMutation.mutateAsync({ definitionId, dueDate, assigneeId });
+	}
+
+	function removeInstancesForDefinition(
+		definitionId: string,
+	): Promise<{ success: true }> {
+		return removeForDefinitionMutation.mutateAsync(definitionId);
+	}
 
 	return {
 		instances,

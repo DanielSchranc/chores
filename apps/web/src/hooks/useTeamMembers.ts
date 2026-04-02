@@ -1,42 +1,58 @@
-import { useCallback } from "react";
-import { useLocalStorage } from "./useLocalStorage";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { COLORS } from "@/lib/colors";
+import { orpc } from "@/lib/orpc";
 import type { TeamMember } from "@chores/shared";
 
+const QUERY_KEY = ["teamMembers", "list"] as const;
+
 export function useTeamMembers() {
-	const [members, setMembers] = useLocalStorage<TeamMember[]>(
-		"chores:teamMembers",
-		[],
-	);
+	const queryClient = useQueryClient();
 
-	const addMember = useCallback(
-		(name: string, color?: string) => {
-			const newMember: TeamMember = {
-				id: crypto.randomUUID(),
-				name,
-				color: color ?? COLORS[members.length % COLORS.length] ?? "#3b82f6",
-			};
-			setMembers((prev) => [...prev, newMember]);
-			return newMember;
-		},
-		[members.length, setMembers],
-	);
+	const { data: members = [] } = useQuery({
+		queryKey: QUERY_KEY,
+		queryFn: () => orpc.teamMembers.list(),
+	});
 
-	const removeMember = useCallback(
-		(id: string) => {
-			setMembers((prev) => prev.filter((m) => m.id !== id));
+	const createMutation = useMutation({
+		mutationFn: (input: { name: string; color: string }) =>
+			orpc.teamMembers.create(input),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
-		[setMembers],
-	);
+	});
 
-	const updateMember = useCallback(
-		(id: string, updates: Partial<Omit<TeamMember, "id">>) => {
-			setMembers((prev) =>
-				prev.map((m) => (m.id === id ? { ...m, ...updates } : m)),
-			);
+	const updateMutation = useMutation({
+		mutationFn: (input: { id: string } & Partial<Omit<TeamMember, "id">>) =>
+			orpc.teamMembers.update(input),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 		},
-		[setMembers],
-	);
+	});
+
+	const removeMutation = useMutation({
+		mutationFn: (id: string) => orpc.teamMembers.remove({ id }),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+		},
+	});
+
+	function addMember(name: string, color?: string): Promise<TeamMember> {
+		return createMutation.mutateAsync({
+			name,
+			color: color ?? COLORS[members.length % COLORS.length] ?? "#3b82f6",
+		});
+	}
+
+	function removeMember(id: string): Promise<{ success: true }> {
+		return removeMutation.mutateAsync(id);
+	}
+
+	function updateMember(
+		id: string,
+		updates: Partial<Omit<TeamMember, "id">>,
+	): Promise<TeamMember> {
+		return updateMutation.mutateAsync({ id, ...updates });
+	}
 
 	return { members, addMember, removeMember, updateMember };
 }
