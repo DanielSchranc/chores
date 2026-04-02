@@ -5,6 +5,8 @@
     "build": { "outputs": [".output/**"], "dependsOn": ["^build"] },
     "format": { "cache": false },
     "typecheck": { "dependsOn": ["^typecheck"] },
-    "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] }
+    "test": { "dependsOn": ["^test"], "outputs": ["coverage/**"] },
+    "db:migrate": { "cache": false },
+    "db:seed": { "cache": false, "dependsOn": ["db:migrate"] }
   }
 }
