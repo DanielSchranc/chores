@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import type {
+  ChoreDefinition,
+  ChoreInstance,
+  TeamMember,
+} from "@chores/shared";
 import {
   eachDayOfInterval,
   format,
@@ -6,13 +10,11 @@ import {
   isSameDay,
   isWithinInterval,
 } from "date-fns";
-import { ChoreChip } from "./ChoreChip";
+import { useEffect, useState } from "react";
+
 import { stringToColor } from "@/lib/colors";
-import type {
-  ChoreDefinition,
-  ChoreInstance,
-  TeamMember,
-} from "@chores/shared";
+
+import { ChoreChip } from "./ChoreChip";
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const HOUR_HEIGHT_REM = 3;

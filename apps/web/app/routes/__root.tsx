@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 /// <reference types="vite/client" />
 import {
   createRootRouteWithContext,
@@ -5,8 +6,8 @@ import {
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
-import type { QueryClient } from "@tanstack/react-query";
 import React from "react";
+
 import appCss from "../../styles/app.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(

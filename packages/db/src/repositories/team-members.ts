@@ -1,9 +1,10 @@
-import type { Kysely } from "kysely";
 import type {
   TeamMember,
   CreateTeamMember,
   UpdateTeamMember,
 } from "@chores/shared";
+import type { Kysely } from "kysely";
+
 import type { Database, TeamMemberRow } from "../types";
 
 function mapRow(row: TeamMemberRow): TeamMember {

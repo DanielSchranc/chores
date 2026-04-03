@@ -1,6 +1,7 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { orpc } from "@/lib/orpc";
 import type { ChoreInstance } from "@chores/shared";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
+import { orpc } from "@/lib/orpc";
 
 const QUERY_KEY = ["choreInstances", "list"] as const;
 

@@ -1,8 +1,8 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderHook, waitFor, act } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createElement } from "react";
 import type { ChoreInstance } from "@chores/shared";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { renderHook, waitFor, act } from "@testing-library/react";
+import { createElement } from "react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockChoreInstances = vi.hoisted(() => ({
   list: vi.fn(),

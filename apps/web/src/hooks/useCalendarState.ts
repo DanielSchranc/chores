@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   addMonths,
   addWeeks,
@@ -10,6 +9,8 @@ import {
   endOfWeek,
   format,
 } from "date-fns";
+import { useState } from "react";
+
 import type { CalendarView } from "@/lib/types";
 
 const WEEK_STARTS_ON = 1; // Monday

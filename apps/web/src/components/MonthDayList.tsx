@@ -1,4 +1,8 @@
-import { useEffect, useRef } from "react";
+import type {
+  ChoreDefinition,
+  ChoreInstance,
+  TeamMember,
+} from "@chores/shared";
 import {
   eachDayOfInterval,
   endOfMonth,
@@ -6,13 +10,11 @@ import {
   isSameDay,
   startOfMonth,
 } from "date-fns";
-import { ChoreChip } from "./ChoreChip";
+import { useEffect, useRef } from "react";
+
 import { stringToColor } from "@/lib/colors";
-import type {
-  ChoreDefinition,
-  ChoreInstance,
-  TeamMember,
-} from "@chores/shared";
+
+import { ChoreChip } from "./ChoreChip";
 
 interface ChoreClickPayload {
   definition: ChoreDefinition;

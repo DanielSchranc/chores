@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
 import { ORPCError } from "@orpc/server";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock the @chores/db root exports (repositories are re-exported with aliased names)
 vi.mock("@chores/db", async (importOriginal) => {

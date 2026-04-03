@@ -1,11 +1,13 @@
-import { format, isToday, isSameMonth } from "date-fns";
-import { ChoreChip } from "./ChoreChip";
-import { stringToColor } from "@/lib/colors";
 import type {
   ChoreDefinition,
   ChoreInstance,
   TeamMember,
 } from "@chores/shared";
+import { format, isToday, isSameMonth } from "date-fns";
+
+import { stringToColor } from "@/lib/colors";
+
+import { ChoreChip } from "./ChoreChip";
 
 interface CellChore {
   definition: ChoreDefinition;

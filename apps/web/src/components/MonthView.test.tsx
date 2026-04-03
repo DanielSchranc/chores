@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
+
 import { MonthView } from "./MonthView";
 
 // March 2026 — starts on Sunday, so Mon 2 is first visible Mon

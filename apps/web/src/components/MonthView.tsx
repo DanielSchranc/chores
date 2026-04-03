@@ -1,3 +1,8 @@
+import type {
+  ChoreDefinition,
+  ChoreInstance,
+  TeamMember,
+} from "@chores/shared";
 import {
   startOfMonth,
   endOfMonth,
@@ -6,13 +11,10 @@ import {
   eachDayOfInterval,
   format,
 } from "date-fns";
-import { CalendarCell } from "./CalendarCell";
+
 import { generateOccurrences } from "@/lib/recurrence";
-import type {
-  ChoreDefinition,
-  ChoreInstance,
-  TeamMember,
-} from "@chores/shared";
+
+import { CalendarCell } from "./CalendarCell";
 
 const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 

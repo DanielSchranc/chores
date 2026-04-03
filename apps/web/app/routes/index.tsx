@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useTeamMembers } from "@/hooks/useTeamMembers";
+
+import { CalendarView } from "@/components/CalendarView";
 import { useChoreDefinitions } from "@/hooks/useChoreDefinitions";
 import { useChoreInstances } from "@/hooks/useChoreInstances";
-import { CalendarView } from "@/components/CalendarView";
+import { useTeamMembers } from "@/hooks/useTeamMembers";
 
 export const Route = createFileRoute("/")({
   component: HomePage,

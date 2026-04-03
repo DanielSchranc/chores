@@ -1,9 +1,9 @@
-import { format, parseISO } from "date-fns";
 import type {
   ChoreDefinition,
   ChoreInstance,
   TeamMember,
 } from "@chores/shared";
+import { format, parseISO } from "date-fns";
 
 interface ChoreDetailSheetProps {
   definition: ChoreDefinition;

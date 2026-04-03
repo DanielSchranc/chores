@@ -1,5 +1,5 @@
-import type { Generated, Selectable } from "kysely";
 import type { ChoreRecurrence } from "@chores/shared";
+import type { Generated, Selectable } from "kysely";
 
 export interface TeamMemberTable {
   id: Generated<string>;

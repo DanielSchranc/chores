@@ -1,7 +1,8 @@
+import type { TeamMember } from "@chores/shared";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { COLORS } from "@/lib/colors";
 import { orpc } from "@/lib/orpc";
-import type { TeamMember } from "@chores/shared";
 
 const QUERY_KEY = ["teamMembers", "list"] as const;
 
