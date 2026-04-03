@@ -7,7 +7,7 @@ export { o } from "./builder";
 export type { Context };
 
 export const router = {
-	teamMembers: teamMembersRouter,
-	choreDefinitions: choreDefinitionsRouter,
-	choreInstances: choreInstancesRouter,
+  teamMembers: teamMembersRouter,
+  choreDefinitions: choreDefinitionsRouter,
+  choreInstances: choreInstancesRouter,
 };

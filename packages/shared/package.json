@@ -1,23 +1,23 @@
 {
-	"name": "@chores/shared",
-	"version": "0.0.1",
-	"private": true,
-	"type": "module",
-	"main": "./src/index.ts",
-	"exports": {
-		".": "./src/index.ts"
-	},
-	"scripts": {
-		"typecheck": "tsc --noEmit",
-		"test": "vitest run",
-		"test:watch": "vitest"
-	},
-	"dependencies": {
-		"zod": "^3.24.2"
-	},
-	"devDependencies": {
-		"@vitest/coverage-v8": "^4.1.2",
-		"typescript": "^5.7.3",
-		"vitest": "^4.1.2"
-	}
+  "name": "@chores/shared",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.2",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.2"
+  }
 }

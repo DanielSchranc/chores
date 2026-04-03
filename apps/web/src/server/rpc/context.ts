@@ -3,9 +3,9 @@ import type { Database } from "@chores/db";
 import { db } from "../db";
 
 export interface Context {
-	db: Kysely<Database>;
+  db: Kysely<Database>;
 }
 
 export function createContext(): Context {
-	return { db };
+  return { db };
 }

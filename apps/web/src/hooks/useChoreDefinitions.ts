@@ -5,50 +5,53 @@ import type { ChoreDefinition } from "@chores/shared";
 const QUERY_KEY = ["choreDefinitions", "list"] as const;
 
 export function useChoreDefinitions() {
-	const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-	const { data: definitions = [] } = useQuery({
-		queryKey: QUERY_KEY,
-		queryFn: () => orpc.choreDefinitions.list(),
-	});
+  const { data: definitions = [] } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: () => orpc.choreDefinitions.list(),
+  });
 
-	const createMutation = useMutation({
-		mutationFn: (def: Omit<ChoreDefinition, "id">) =>
-			orpc.choreDefinitions.create(def),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-		},
-	});
+  const createMutation = useMutation({
+    mutationFn: (def: Omit<ChoreDefinition, "id">) =>
+      orpc.choreDefinitions.create(def),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+    },
+  });
 
-	const updateMutation = useMutation({
-		mutationFn: (input: { id: string } & Partial<Omit<ChoreDefinition, "id">>) =>
-			orpc.choreDefinitions.update(input),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-		},
-	});
+  const updateMutation = useMutation({
+    mutationFn: (
+      input: { id: string } & Partial<Omit<ChoreDefinition, "id">>,
+    ) => orpc.choreDefinitions.update(input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+    },
+  });
 
-	const removeMutation = useMutation({
-		mutationFn: (id: string) => orpc.choreDefinitions.remove({ id }),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: QUERY_KEY });
-		},
-	});
+  const removeMutation = useMutation({
+    mutationFn: (id: string) => orpc.choreDefinitions.remove({ id }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+    },
+  });
 
-	function addDefinition(def: Omit<ChoreDefinition, "id">): Promise<ChoreDefinition> {
-		return createMutation.mutateAsync(def);
-	}
+  function addDefinition(
+    def: Omit<ChoreDefinition, "id">,
+  ): Promise<ChoreDefinition> {
+    return createMutation.mutateAsync(def);
+  }
 
-	function updateDefinition(
-		id: string,
-		updates: Partial<Omit<ChoreDefinition, "id">>,
-	): Promise<ChoreDefinition> {
-		return updateMutation.mutateAsync({ id, ...updates });
-	}
+  function updateDefinition(
+    id: string,
+    updates: Partial<Omit<ChoreDefinition, "id">>,
+  ): Promise<ChoreDefinition> {
+    return updateMutation.mutateAsync({ id, ...updates });
+  }
 
-	function removeDefinition(id: string): Promise<{ success: true }> {
-		return removeMutation.mutateAsync(id);
-	}
+  function removeDefinition(id: string): Promise<{ success: true }> {
+    return removeMutation.mutateAsync(id);
+  }
 
-	return { definitions, addDefinition, updateDefinition, removeDefinition };
+  return { definitions, addDefinition, updateDefinition, removeDefinition };
 }
