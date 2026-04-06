@@ -1,3 +1,6 @@
+import type { Kysely } from "kysely";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
 import type {
   TeamMember,
   CreateTeamMember,
@@ -9,8 +12,6 @@ import type {
   CreateChoreInstance,
   UpdateChoreInstance,
 } from "@chores/shared";
-import type { Kysely } from "kysely";
-import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import type {
   Database,

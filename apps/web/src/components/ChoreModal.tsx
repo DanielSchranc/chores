@@ -1,11 +1,12 @@
+import { format } from "date-fns";
+import { useState } from "react";
+
 import type {
   ChoreDefinition,
   ChoreRecurrence,
   ChoreRecurrenceType,
   TeamMember,
 } from "@chores/shared";
-import { format } from "date-fns";
-import { useState } from "react";
 
 interface ChoreModalProps {
   members: TeamMember[];

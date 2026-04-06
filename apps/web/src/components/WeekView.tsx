@@ -1,8 +1,3 @@
-import type {
-  ChoreDefinition,
-  ChoreInstance,
-  TeamMember,
-} from "@chores/shared";
 import {
   eachDayOfInterval,
   format,
@@ -11,6 +6,12 @@ import {
   isWithinInterval,
 } from "date-fns";
 import { useEffect, useState } from "react";
+
+import type {
+  ChoreDefinition,
+  ChoreInstance,
+  TeamMember,
+} from "@chores/shared";
 
 import { stringToColor } from "@/lib/colors";
 

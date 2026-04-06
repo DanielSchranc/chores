@@ -1,9 +1,10 @@
+import type { Kysely } from "kysely";
+
 import type {
   ChoreInstance,
   CreateChoreInstance,
   UpdateChoreInstance,
 } from "@chores/shared";
-import type { Kysely } from "kysely";
 
 import type { Database, ChoreInstanceRow } from "../types";
 

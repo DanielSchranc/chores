@@ -3,6 +3,13 @@
   "printWidth": 80,
   "useTabs": false,
   "sortImports": {
-    "newlinesBetween": true
+    "newlinesBetween": true,
+    "customGroups": [
+      {
+        "groupName": "mono-packages",
+        "elementNamePattern": ["@chores/*"]
+      }
+    ],
+    "groups": ["external", "builtin", "mono-packages", "internal"]
   }
 }

@@ -1,9 +1,10 @@
+import { useState } from "react";
+
 import type {
   ChoreDefinition,
   ChoreInstance,
   TeamMember,
 } from "@chores/shared";
-import { useState } from "react";
 
 import { useCalendarState } from "@/hooks/useCalendarState";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";

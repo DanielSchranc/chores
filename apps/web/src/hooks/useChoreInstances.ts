@@ -1,5 +1,6 @@
-import type { ChoreInstance } from "@chores/shared";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
+import type { ChoreInstance } from "@chores/shared";
 
 import { orpc } from "@/lib/orpc";
 

@@ -1,8 +1,3 @@
-import type {
-  ChoreDefinition,
-  ChoreInstance,
-  TeamMember,
-} from "@chores/shared";
 import {
   startOfMonth,
   endOfMonth,
@@ -11,6 +6,12 @@ import {
   eachDayOfInterval,
   format,
 } from "date-fns";
+
+import type {
+  ChoreDefinition,
+  ChoreInstance,
+  TeamMember,
+} from "@chores/shared";
 
 import { generateOccurrences } from "@/lib/recurrence";
 

@@ -24,8 +24,9 @@ vi.mock("../../env", () => ({
   },
 }));
 
-import * as dbExports from "@chores/db";
 import { call } from "@orpc/server";
+
+import * as dbExports from "@chores/db";
 
 const mockDb = { mock: true };
 const mockContext = { db: mockDb as never };

@@ -1,8 +1,3 @@
-import type {
-  ChoreDefinition,
-  ChoreInstance,
-  TeamMember,
-} from "@chores/shared";
 import {
   eachDayOfInterval,
   endOfMonth,
@@ -11,6 +6,12 @@ import {
   startOfMonth,
 } from "date-fns";
 import { useEffect, useRef } from "react";
+
+import type {
+  ChoreDefinition,
+  ChoreInstance,
+  TeamMember,
+} from "@chores/shared";
 
 import { stringToColor } from "@/lib/colors";
 

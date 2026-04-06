@@ -1,9 +1,11 @@
+import type { Kysely } from "kysely";
+import { Migrator, FileMigrationProvider } from "kysely";
+
 import { promises as fs } from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { Migrator, FileMigrationProvider } from "kysely";
-import type { Kysely } from "kysely";
+import { CreateChoreInstanceSchema } from "@chores/shared";
 
 import type { Database } from "./types";
 

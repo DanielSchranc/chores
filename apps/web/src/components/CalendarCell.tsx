@@ -1,9 +1,10 @@
+import { format, isToday, isSameMonth } from "date-fns";
+
 import type {
   ChoreDefinition,
   ChoreInstance,
   TeamMember,
 } from "@chores/shared";
-import { format, isToday, isSameMonth } from "date-fns";
 
 import { stringToColor } from "@/lib/colors";
 

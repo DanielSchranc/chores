@@ -1,5 +1,6 @@
-import type { ChoreDefinition, TeamMember } from "@chores/shared";
 import { useState } from "react";
+
+import type { ChoreDefinition, TeamMember } from "@chores/shared";
 
 import { COLORS } from "@/lib/colors";
 

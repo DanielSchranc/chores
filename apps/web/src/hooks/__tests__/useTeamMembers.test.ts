@@ -1,8 +1,9 @@
-import type { TeamMember } from "@chores/shared";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor, act } from "@testing-library/react";
 import { createElement } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+
+import type { TeamMember } from "@chores/shared";
 
 const mockTeamMembers = vi.hoisted(() => ({
   list: vi.fn(),

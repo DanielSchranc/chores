@@ -25,8 +25,9 @@ vi.mock("../../env", () => ({
   },
 }));
 
-import * as dbExports from "@chores/db";
 import { call } from "@orpc/server";
+
+import * as dbExports from "@chores/db";
 
 describe("teamMembersRouter", () => {
   const mockDb = { mock: true };

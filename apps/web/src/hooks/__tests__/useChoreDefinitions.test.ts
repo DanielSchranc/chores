@@ -1,8 +1,9 @@
-import type { ChoreDefinition } from "@chores/shared";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor, act } from "@testing-library/react";
 import { createElement } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+
+import type { ChoreDefinition } from "@chores/shared";
 
 const mockChoreDefinitions = vi.hoisted(() => ({
   list: vi.fn(),
