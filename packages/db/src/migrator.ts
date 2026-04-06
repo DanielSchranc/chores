@@ -5,8 +5,6 @@ import { promises as fs } from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { CreateChoreInstanceSchema } from "@chores/shared";
-
 import type { Database } from "./types";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

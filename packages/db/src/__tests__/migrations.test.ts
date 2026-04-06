@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 // We test migrations using a mock Kysely builder so no live DB is needed.
 // The important invariants are:
@@ -31,8 +31,12 @@ function makeMockBuilder(tableName: string) {
   const dropBuilder = { execute };
 
   const schema = {
-    createTable: vi.fn((_name: string) => tableBuilder),
-    dropTable: vi.fn((_name: string) => dropBuilder),
+    createTable: vi.fn((name: string) =>
+      name === tableName ? tableBuilder : { execute: vi.fn() },
+    ),
+    dropTable: vi.fn((name: string) =>
+      name === tableName ? dropBuilder : { execute: vi.fn() },
+    ),
   };
 
   const db = { schema, selectFrom: vi.fn() };
@@ -157,6 +161,10 @@ describe("migration 003_chore_instances", () => {
     const [constraintName, cols] =
       tableBuilder.addUniqueConstraint.mock.calls[0] ?? [];
     expect(cols).toEqual(expect.arrayContaining(["definition_id", "due_date"]));
+    expect(constraintName).toEqual(
+      "chore_instances_definition_id_due_date_unique",
+    );
+    expect(execute).toHaveBeenCalled();
   });
 
   it("down: drops chore_instances table", async () => {
