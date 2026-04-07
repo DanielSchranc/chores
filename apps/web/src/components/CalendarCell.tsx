@@ -1,4 +1,4 @@
-import { format, isToday, isSameMonth } from "date-fns";
+import { format, isToday, isSameMonth, isSameDay } from "date-fns";
 
 import type {
   ChoreDefinition,
@@ -38,6 +38,7 @@ export function CalendarCell({
 }: CalendarCellProps) {
   const today = isToday(date);
   const inMonth = isSameMonth(date, currentMonth);
+  const selected = isSameDay(date, currentMonth);
   const dayNum = format(date, "d");
   const dateStr = format(date, "yyyy-MM-dd");
 
@@ -48,9 +49,13 @@ export function CalendarCell({
       aria-label={format(date, "MMMM d, yyyy")}
       aria-current={isToday(date) ? "date" : undefined}
       data-testid={`cell-${dateStr}`}
-      className={`min-h-24 p-1 border-b border-r border-gray-200 cursor-pointer ${
-        inMonth ? "bg-white" : "bg-gray-50"
-      }`}
+      className={`h-full p-1 border-b border-r  cursor-pointer transition-all
+        ${today ? "border-blue-500 border-t border-l" : ""}
+        ${today && selected && inMonth ? "bg-blue-100" : ""}
+        ${!today && selected && inMonth ? "border-gray-200 bg-blue-100" : ""}
+        ${!today && !selected && inMonth ? "border-gray-200 bg-white hover:bg-gray-100" : ""}
+        ${!today && !selected && !inMonth ? "border-gray-200 bg-gray-50 hover:bg-gray-100" : ""}
+      `}
       onClick={() => onDateSelect?.(date)}
       onDoubleClick={() => onDateDoubleClick?.(date)}
       onKeyDown={(e) => {
@@ -63,12 +68,14 @@ export function CalendarCell({
     >
       <div className="flex items-center justify-end mb-1">
         <span
-          className={`text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full ${
+          className={`text-xs w-6 h-6 flex items-center justify-center rounded-full ${
             today
-              ? "bg-blue-600 text-white"
-              : inMonth
-                ? "text-gray-900"
-                : "text-gray-400"
+              ? "bg-blue-600 text-white font-bold"
+              : inMonth && selected
+                ? "text-blue-700 font-bold"
+                : inMonth
+                  ? "text-gray-800 font-medium"
+                  : "text-gray-400 font-medium"
           }`}
         >
           {dayNum}

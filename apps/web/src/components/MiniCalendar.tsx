@@ -110,11 +110,11 @@ export function MiniCalendar({
                 setViewDate(day);
               }}
               className={`
-                w-full flex items-center justify-center rounded-full transition-colors
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
                 ${size === "lg" ? "min-h-11 text-sm" : "aspect-square text-xs"}
                 ${today ? "bg-blue-600 text-white font-semibold" : ""}
                 ${selected && !today ? "bg-blue-100 text-blue-700 font-semibold" : ""}
-                ${!today && !selected && inMonth ? "text-gray-800 hover:bg-gray-100" : ""}
+                ${!today && !selected && inMonth ? "text-gray-800 hover:bg-gray-200" : ""}
                 ${!inMonth ? "text-gray-300" : ""}
               `}
             >
