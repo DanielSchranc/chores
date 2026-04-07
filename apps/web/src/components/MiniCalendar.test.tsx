@@ -9,12 +9,22 @@ const SELECTED = new Date(2026, 2, 11); // March 11 2026
 
 describe("MiniCalendar", () => {
   it("renders the month/year label", () => {
-    render(<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} />);
+    render(
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={vi.fn()}
+      />,
+    );
     expect(screen.getByText("March 2026")).toBeInTheDocument();
   });
 
   it("renders Mon–Sun day headers", () => {
-    render(<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} />);
+    render(
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={vi.fn()}
+      />,
+    );
     const headers = ["M", "T", "W", "T", "F", "S", "S"];
     headers.forEach((h, i) => {
       const cells = screen.getAllByText(h);
@@ -29,7 +39,12 @@ describe("MiniCalendar", () => {
     const month = today.toLocaleString("en-US", { month: "long" });
     const day = today.getDate();
     const year = today.getFullYear();
-    render(<MiniCalendar selectedDate={today} onDateSelect={vi.fn()} />);
+    render(
+      <MiniCalendar
+        selectedDate={today}
+        onDateSelect={vi.fn()}
+      />,
+    );
     // The today cell should have a blue bg class — query by full aria-label
     const todayBtn = screen.getByRole("button", {
       name: `${month} ${day}, ${year}`,
@@ -40,7 +55,10 @@ describe("MiniCalendar", () => {
   it("calls onDateSelect when a day is clicked", async () => {
     const onDateSelect = vi.fn();
     render(
-      <MiniCalendar selectedDate={SELECTED} onDateSelect={onDateSelect} />,
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={onDateSelect}
+      />,
     );
     // Click day 15 — aria-label is now full date
     const btn = screen.getByRole("button", { name: "March 15, 2026" });
@@ -53,7 +71,12 @@ describe("MiniCalendar", () => {
   });
 
   it("navigates to the previous month", async () => {
-    render(<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} />);
+    render(
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={vi.fn()}
+      />,
+    );
     await userEvent.click(
       screen.getByRole("button", { name: /previous month/i }),
     );
@@ -61,20 +84,34 @@ describe("MiniCalendar", () => {
   });
 
   it("navigates to the next month", async () => {
-    render(<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} />);
+    render(
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={vi.fn()}
+      />,
+    );
     await userEvent.click(screen.getByRole("button", { name: /next month/i }));
     expect(screen.getByText("April 2026")).toBeInTheDocument();
   });
 
   it("defaults to size sm when no size prop given", () => {
-    render(<MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} />);
+    render(
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={vi.fn()}
+      />,
+    );
     const btn = screen.getByRole("button", { name: "March 11, 2026" });
     expect(btn).not.toHaveStyle({ minHeight: "44px" });
   });
 
   it("renders larger cells when size is lg", () => {
     render(
-      <MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} size="lg" />,
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={vi.fn()}
+        size="lg"
+      />,
     );
     const btn = screen.getByRole("button", { name: "March 11, 2026" });
     expect(btn).toHaveClass("min-h-11");
@@ -82,7 +119,11 @@ describe("MiniCalendar", () => {
 
   it("renders larger text when size is lg", () => {
     render(
-      <MiniCalendar selectedDate={SELECTED} onDateSelect={vi.fn()} size="lg" />,
+      <MiniCalendar
+        selectedDate={SELECTED}
+        onDateSelect={vi.fn()}
+        size="lg"
+      />,
     );
     const btn = screen.getByRole("button", { name: "March 11, 2026" });
     expect(btn).toHaveClass("text-sm");

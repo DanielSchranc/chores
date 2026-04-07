@@ -82,7 +82,12 @@ describe("MonthDayList", () => {
 
   it("calls onDateSelect with the date when a day header is clicked", async () => {
     const onDateSelect = vi.fn();
-    render(<MonthDayList {...baseProps} onDateSelect={onDateSelect} />);
+    render(
+      <MonthDayList
+        {...baseProps}
+        onDateSelect={onDateSelect}
+      />,
+    );
     await userEvent.click(screen.getByTestId("day-header-2026-03-10"));
     expect(onDateSelect).toHaveBeenCalledOnce();
     const calledWith = onDateSelect.mock.calls[0]?.[0] as Date;
@@ -91,7 +96,12 @@ describe("MonthDayList", () => {
 
   it("calls onChoreClick when a chore chip is clicked", async () => {
     const onChoreClick = vi.fn();
-    render(<MonthDayList {...baseProps} onChoreClick={onChoreClick} />);
+    render(
+      <MonthDayList
+        {...baseProps}
+        onChoreClick={onChoreClick}
+      />,
+    );
     const chip = screen.getByText("Vacuum living room");
     await userEvent.click(chip);
     expect(onChoreClick).toHaveBeenCalledOnce();
@@ -99,7 +109,10 @@ describe("MonthDayList", () => {
 
   it("highlights the selected date row", () => {
     render(
-      <MonthDayList {...baseProps} selectedDate={new Date("2026-03-15")} />,
+      <MonthDayList
+        {...baseProps}
+        selectedDate={new Date("2026-03-15")}
+      />,
     );
     const dayRow = screen.getByTestId("day-row-2026-03-15");
     expect(dayRow).toHaveClass("bg-blue-50");

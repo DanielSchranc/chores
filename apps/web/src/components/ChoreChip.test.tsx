@@ -19,13 +19,23 @@ describe("ChoreChip", () => {
 
   it("calls onClick when clicked", async () => {
     const onClick = vi.fn();
-    render(<ChoreChip {...baseProps} onClick={onClick} />);
+    render(
+      <ChoreChip
+        {...baseProps}
+        onClick={onClick}
+      />,
+    );
     await userEvent.click(screen.getByRole("button"));
     expect(onClick).toHaveBeenCalledOnce();
   });
 
   it("applies line-through style when completed", () => {
-    render(<ChoreChip {...baseProps} completed={true} />);
+    render(
+      <ChoreChip
+        {...baseProps}
+        completed={true}
+      />,
+    );
     expect(screen.getByText("Clean kitchen")).toHaveClass("line-through");
   });
 

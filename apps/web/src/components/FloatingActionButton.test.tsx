@@ -54,7 +54,12 @@ describe("FloatingActionButton", () => {
 
   it("calls onAddChore when Add Chore is clicked", async () => {
     const onAddChore = vi.fn();
-    render(<FloatingActionButton {...baseProps} onAddChore={onAddChore} />);
+    render(
+      <FloatingActionButton
+        {...baseProps}
+        onAddChore={onAddChore}
+      />,
+    );
     await userEvent.click(
       screen.getByRole("button", { name: /open actions/i }),
     );
@@ -65,7 +70,10 @@ describe("FloatingActionButton", () => {
   it("calls onAddTeamMember when Add Team Member is clicked", async () => {
     const onAddTeamMember = vi.fn();
     render(
-      <FloatingActionButton {...baseProps} onAddTeamMember={onAddTeamMember} />,
+      <FloatingActionButton
+        {...baseProps}
+        onAddTeamMember={onAddTeamMember}
+      />,
     );
     await userEvent.click(
       screen.getByRole("button", { name: /open actions/i }),

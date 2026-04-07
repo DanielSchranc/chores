@@ -113,7 +113,10 @@ export function TeamModal({
           )}
 
           {/* Add member form */}
-          <form onSubmit={handleAdd} className="border-t border-gray-200 pt-4">
+          <form
+            onSubmit={handleAdd}
+            className="border-t border-gray-200 pt-4"
+          >
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Add Member
             </label>

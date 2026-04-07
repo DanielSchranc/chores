@@ -220,7 +220,10 @@ export function WeekView({
               });
 
             return (
-              <div key={dateStr} className="border-r border-gray-200 relative">
+              <div
+                key={dateStr}
+                className="border-r border-gray-200 relative"
+              >
                 {/* Hour boundary lines + double-click targets */}
                 {HOURS.map((hour) => {
                   const label = `${String(hour).padStart(2, "0")}:00`;

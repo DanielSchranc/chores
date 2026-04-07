@@ -103,7 +103,10 @@ export function ChoreModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="p-4 space-y-4"
+        >
           {/* Title */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -145,7 +148,10 @@ export function ChoreModal({
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
-                <option key={m.id} value={m.id}>
+                <option
+                  key={m.id}
+                  value={m.id}
+                >
                   {m.name}
                 </option>
               ))}

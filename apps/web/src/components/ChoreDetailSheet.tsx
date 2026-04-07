@@ -38,7 +38,10 @@ export function ChoreDetailSheet({
   return (
     <>
       {/* Backdrop */}
-      <div className="fixed inset-0 bg-black/20 z-40" onClick={onClose} />
+      <div
+        className="fixed inset-0 bg-black/20 z-40"
+        onClick={onClose}
+      />
       {/* Sheet */}
       <div className="fixed right-0 top-0 h-full w-full max-w-sm bg-white shadow-xl z-50 flex flex-col">
         <div className="flex items-center justify-between p-4 border-b border-gray-200">
@@ -137,7 +140,10 @@ export function ChoreDetailSheet({
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
-                <option key={m.id} value={m.id}>
+                <option
+                  key={m.id}
+                  value={m.id}
+                >
                   {m.name}
                 </option>
               ))}
