@@ -11,7 +11,7 @@ import {
   addMonths,
   subMonths,
 } from "date-fns";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const DAY_HEADERS = ["M", "T", "W", "T", "F", "S", "S"];
 
@@ -33,6 +33,8 @@ export function MiniCalendar({
   const calStart = startOfWeek(monthStart, { weekStartsOn: 1 });
   const calEnd = endOfWeek(monthEnd, { weekStartsOn: 1 });
   const days = eachDayOfInterval({ start: calStart, end: calEnd });
+
+  useEffect(() => setViewDate(selectedDate), [selectedDate]);
 
   return (
     <div className="p-3 select-none">
