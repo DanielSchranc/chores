@@ -71,9 +71,9 @@ export function MonthView({
   }
 
   return (
-    <div className="flex-1 overflow-auto">
+    <div className="flex flex-col flex-1 overflow-hidden">
       {/* Day headers */}
-      <div className="grid grid-cols-7 border-l border-t border-gray-200 sticky top-0 bg-white z-10">
+      <div className="grid grid-cols-7 border-l border-t border-gray-200 shrink-0 bg-white z-10">
         {DAY_NAMES.map((day) => (
           <div
             key={day}
@@ -85,7 +85,7 @@ export function MonthView({
       </div>
 
       {/* Calendar grid */}
-      <div className="grid grid-cols-7 border-l border-t border-gray-200">
+      <div className="grid grid-cols-7 auto-rows-fr flex-1 border-l border-t border-gray-200">
         {days.map((day) => {
           const dateStr = format(day, "yyyy-MM-dd");
           const chores = choresByDate.get(dateStr) ?? [];
