@@ -9,7 +9,10 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+const isBrowser = typeof window !== "undefined";
+
 function getInitialTheme(): boolean {
+  if (!isBrowser) return false;
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === "dark") return true;
   if (stored === "light") return false;
@@ -17,6 +20,7 @@ function getInitialTheme(): boolean {
 }
 
 function applyTheme(isDark: boolean): void {
+  if (!isBrowser) return;
   if (isDark) {
     document.documentElement.classList.add("dark");
   } else {
@@ -37,7 +41,9 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   useEffect(() => {
     applyTheme(isDark);
-    localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
+    if (isBrowser) {
+      localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
+    }
   }, [isDark]);
 
   function toggleTheme() {
