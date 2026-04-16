@@ -1,4 +1,5 @@
 import type { CalendarView } from "@/lib/types";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
   headerLabel: string;
@@ -113,6 +114,7 @@ export function Header({
           ))}
         </div>
 
+        <ThemeToggle />
         <button
           onClick={onManageTeam}
           className="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
