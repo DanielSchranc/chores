@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, beforeEach } from "vitest";
 
 import type {
   ChoreDefinition,
@@ -7,7 +7,13 @@ import type {
   TeamMember,
 } from "@chores/shared";
 
+import { ThemeProvider } from "@/context/ThemeContext";
 import { CalendarView } from "./CalendarView";
+
+function renderWithTheme(ui: React.ReactElement) {
+  window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() });
+  return render(<ThemeProvider>{ui}</ThemeProvider>);
+}
 
 const noop = vi.fn();
 
@@ -27,8 +33,13 @@ const baseProps = {
 };
 
 describe("CalendarView", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.classList.remove("dark");
+  });
+
   it("renders the mobile MiniCalendar with size lg", () => {
-    render(<CalendarView {...baseProps} />);
+    renderWithTheme(<CalendarView {...baseProps} />);
     // The mobile layout uses size="lg" on MiniCalendar — cells have min-h-11
     const dayButtons = screen.getAllByRole("button", {
       name: /january|february|march|april|may|june|july|august|september|october|november|december/i,
@@ -41,7 +52,7 @@ describe("CalendarView", () => {
   });
 
   it("renders the MonthDayList in the mobile layout", () => {
-    render(<CalendarView {...baseProps} />);
+    renderWithTheme(<CalendarView {...baseProps} />);
     // MonthDayList renders day rows with data-testid day-row-YYYY-MM-DD
     // There should be at least one such element
     const today = new Date();
@@ -54,14 +65,14 @@ describe("CalendarView", () => {
   });
 
   it("renders the FloatingActionButton in the mobile layout", () => {
-    render(<CalendarView {...baseProps} />);
+    renderWithTheme(<CalendarView {...baseProps} />);
     expect(
       screen.getByRole("button", { name: /open actions/i }),
     ).toBeInTheDocument();
   });
 
   it("renders the desktop sidebar MiniCalendar with size sm", () => {
-    render(<CalendarView {...baseProps} />);
+    renderWithTheme(<CalendarView {...baseProps} />);
     // The desktop sidebar uses size="sm" — cells have aspect-square not min-h-11
     const dayButtons = screen.getAllByRole("button", {
       name: /january|february|march|april|may|june|july|august|september|october|november|december/i,

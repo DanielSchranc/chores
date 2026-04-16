@@ -144,7 +144,7 @@ export function CalendarView({
       {/* Desktop layout */}
       <div className="hidden md:flex flex-row flex-1 overflow-hidden">
         {/* Sidebar */}
-        <div className="w-56 shrink-0 border-r border-gray-200 flex flex-col">
+        <div className="w-56 shrink-0 border-r border-gray-200 dark:border-gray-700 flex flex-col">
           <MiniCalendar
             selectedDate={selectedDate}
             onDateSelect={setSelectedDate}
@@ -152,7 +152,7 @@ export function CalendarView({
           <div className="px-3 pb-3">
             <button
               onClick={goToToday}
-              className="w-full py-1.5 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+              className="w-full py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md transition-colors"
             >
               Today
             </button>
