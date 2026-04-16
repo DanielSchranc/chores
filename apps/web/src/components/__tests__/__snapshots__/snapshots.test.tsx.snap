@@ -1,0 +1,1473 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Visual snapshots — FloatingActionButton > dark mode (closed) 1`] = `
+<DocumentFragment>
+  <div
+    class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 md:hidden"
+  >
+    <button
+      aria-label="Open actions"
+      class="w-14 h-14 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center transition-transform hover:bg-blue-700 "
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M12 4v16m8-8H4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+      </svg>
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Visual snapshots — FloatingActionButton > light mode (closed) 1`] = `
+<DocumentFragment>
+  <div
+    class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 md:hidden"
+  >
+    <button
+      aria-label="Open actions"
+      class="w-14 h-14 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center transition-transform hover:bg-blue-700 "
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M12 4v16m8-8H4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+      </svg>
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Visual snapshots — Header > dark mode 1`] = `
+<DocumentFragment>
+  <header
+    class="bg-white dark:bg-dark-surface border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between"
+  >
+    <div
+      class="flex items-center gap-3"
+    >
+      <button
+        aria-label="Previous month"
+        class="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+      >
+        <svg
+          class="w-5 h-5 text-gray-600 dark:text-gray-300"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M15 19l-7-7 7-7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <button
+        class="px-2.5 py-1 text-sm font-medium text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+      >
+        Today
+      </button>
+      <button
+        aria-label="Next month"
+        class="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+      >
+        <svg
+          class="w-5 h-5 text-gray-600 dark:text-gray-300"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M9 5l7 7-7 7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <h1
+        class="text-xl font-semibold text-gray-900 dark:text-gray-100 min-w-[180px] text-center"
+      >
+        April 2026
+      </h1>
+    </div>
+    <div
+      class="flex items-center gap-2"
+    >
+      <div
+        aria-label="Calendar view"
+        class="hidden md:flex rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="px-3 py-1.5 text-sm font-medium transition-colors bg-blue-600 text-white"
+          role="tab"
+        >
+          Month
+        </button>
+        <button
+          aria-selected="false"
+          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+          role="tab"
+        >
+          Work Week
+        </button>
+        <button
+          aria-selected="false"
+          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+          role="tab"
+        >
+          Week
+        </button>
+      </div>
+      <button
+        aria-label="Switch to light mode"
+        aria-pressed="true"
+        class="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="w-5 h-5 text-yellow-400"
+          data-testid="icon-sun"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <button
+        class="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md transition-colors"
+      >
+        Team
+      </button>
+      <button
+        class="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+      >
+        + Add Chore
+      </button>
+    </div>
+  </header>
+</DocumentFragment>
+`;
+
+exports[`Visual snapshots — Header > light mode 1`] = `
+<DocumentFragment>
+  <header
+    class="bg-white dark:bg-dark-surface border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between"
+  >
+    <div
+      class="flex items-center gap-3"
+    >
+      <button
+        aria-label="Previous month"
+        class="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+      >
+        <svg
+          class="w-5 h-5 text-gray-600 dark:text-gray-300"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M15 19l-7-7 7-7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <button
+        class="px-2.5 py-1 text-sm font-medium text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+      >
+        Today
+      </button>
+      <button
+        aria-label="Next month"
+        class="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+      >
+        <svg
+          class="w-5 h-5 text-gray-600 dark:text-gray-300"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M9 5l7 7-7 7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <h1
+        class="text-xl font-semibold text-gray-900 dark:text-gray-100 min-w-[180px] text-center"
+      >
+        April 2026
+      </h1>
+    </div>
+    <div
+      class="flex items-center gap-2"
+    >
+      <div
+        aria-label="Calendar view"
+        class="hidden md:flex rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden"
+        role="tablist"
+      >
+        <button
+          aria-selected="true"
+          class="px-3 py-1.5 text-sm font-medium transition-colors bg-blue-600 text-white"
+          role="tab"
+        >
+          Month
+        </button>
+        <button
+          aria-selected="false"
+          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+          role="tab"
+        >
+          Work Week
+        </button>
+        <button
+          aria-selected="false"
+          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+          role="tab"
+        >
+          Week
+        </button>
+      </div>
+      <button
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+        class="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="w-5 h-5 text-gray-600"
+          data-testid="icon-moon"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <button
+        class="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md transition-colors"
+      >
+        Team
+      </button>
+      <button
+        class="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+      >
+        + Add Chore
+      </button>
+    </div>
+  </header>
+</DocumentFragment>
+`;
+
+exports[`Visual snapshots — MiniCalendar > dark mode 1`] = `
+<DocumentFragment>
+  <div
+    class="p-3 select-none"
+  >
+    <div
+      class="flex items-center justify-between mb-2"
+    >
+      <button
+        aria-label="Previous month"
+        class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M15 19l-7-7 7-7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <span
+        class="text-sm font-semibold text-gray-800 dark:text-gray-100"
+      >
+        April 2026
+      </span>
+      <button
+        aria-label="Next month"
+        class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M9 5l7 7-7 7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+    </div>
+    <div
+      class="grid grid-cols-7 mb-1"
+    >
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        M
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        T
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        W
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        T
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        F
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        S
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        S
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-7"
+    >
+      <button
+        aria-label="March 30, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        30
+      </button>
+      <button
+        aria-label="March 31, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        31
+      </button>
+      <button
+        aria-label="April 1, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        1
+      </button>
+      <button
+        aria-label="April 2, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        2
+      </button>
+      <button
+        aria-label="April 3, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        3
+      </button>
+      <button
+        aria-label="April 4, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        4
+      </button>
+      <button
+        aria-label="April 5, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        5
+      </button>
+      <button
+        aria-label="April 6, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        6
+      </button>
+      <button
+        aria-label="April 7, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        7
+      </button>
+      <button
+        aria-label="April 8, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        8
+      </button>
+      <button
+        aria-label="April 9, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        9
+      </button>
+      <button
+        aria-label="April 10, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        10
+      </button>
+      <button
+        aria-label="April 11, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        11
+      </button>
+      <button
+        aria-label="April 12, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        12
+      </button>
+      <button
+        aria-label="April 13, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        13
+      </button>
+      <button
+        aria-label="April 14, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        14
+      </button>
+      <button
+        aria-label="April 15, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        15
+      </button>
+      <button
+        aria-label="April 16, 2026"
+        aria-pressed="true"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                bg-blue-600 text-white font-semibold
+                
+                
+                
+              "
+      >
+        16
+      </button>
+      <button
+        aria-label="April 17, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        17
+      </button>
+      <button
+        aria-label="April 18, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        18
+      </button>
+      <button
+        aria-label="April 19, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        19
+      </button>
+      <button
+        aria-label="April 20, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        20
+      </button>
+      <button
+        aria-label="April 21, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        21
+      </button>
+      <button
+        aria-label="April 22, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        22
+      </button>
+      <button
+        aria-label="April 23, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        23
+      </button>
+      <button
+        aria-label="April 24, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        24
+      </button>
+      <button
+        aria-label="April 25, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        25
+      </button>
+      <button
+        aria-label="April 26, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        26
+      </button>
+      <button
+        aria-label="April 27, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        27
+      </button>
+      <button
+        aria-label="April 28, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        28
+      </button>
+      <button
+        aria-label="April 29, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        29
+      </button>
+      <button
+        aria-label="April 30, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        30
+      </button>
+      <button
+        aria-label="May 1, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        1
+      </button>
+      <button
+        aria-label="May 2, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        2
+      </button>
+      <button
+        aria-label="May 3, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        3
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Visual snapshots — MiniCalendar > light mode 1`] = `
+<DocumentFragment>
+  <div
+    class="p-3 select-none"
+  >
+    <div
+      class="flex items-center justify-between mb-2"
+    >
+      <button
+        aria-label="Previous month"
+        class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M15 19l-7-7 7-7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+      <span
+        class="text-sm font-semibold text-gray-800 dark:text-gray-100"
+      >
+        April 2026
+      </span>
+      <button
+        aria-label="Next month"
+        class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M9 5l7 7-7 7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </button>
+    </div>
+    <div
+      class="grid grid-cols-7 mb-1"
+    >
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        M
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        T
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        W
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        T
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        F
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        S
+      </div>
+      <div
+        class="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
+      >
+        S
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-7"
+    >
+      <button
+        aria-label="March 30, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        30
+      </button>
+      <button
+        aria-label="March 31, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        31
+      </button>
+      <button
+        aria-label="April 1, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        1
+      </button>
+      <button
+        aria-label="April 2, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        2
+      </button>
+      <button
+        aria-label="April 3, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        3
+      </button>
+      <button
+        aria-label="April 4, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        4
+      </button>
+      <button
+        aria-label="April 5, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        5
+      </button>
+      <button
+        aria-label="April 6, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        6
+      </button>
+      <button
+        aria-label="April 7, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        7
+      </button>
+      <button
+        aria-label="April 8, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        8
+      </button>
+      <button
+        aria-label="April 9, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        9
+      </button>
+      <button
+        aria-label="April 10, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        10
+      </button>
+      <button
+        aria-label="April 11, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        11
+      </button>
+      <button
+        aria-label="April 12, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        12
+      </button>
+      <button
+        aria-label="April 13, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        13
+      </button>
+      <button
+        aria-label="April 14, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        14
+      </button>
+      <button
+        aria-label="April 15, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        15
+      </button>
+      <button
+        aria-label="April 16, 2026"
+        aria-pressed="true"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                bg-blue-600 text-white font-semibold
+                
+                
+                
+              "
+      >
+        16
+      </button>
+      <button
+        aria-label="April 17, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        17
+      </button>
+      <button
+        aria-label="April 18, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        18
+      </button>
+      <button
+        aria-label="April 19, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        19
+      </button>
+      <button
+        aria-label="April 20, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        20
+      </button>
+      <button
+        aria-label="April 21, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        21
+      </button>
+      <button
+        aria-label="April 22, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        22
+      </button>
+      <button
+        aria-label="April 23, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        23
+      </button>
+      <button
+        aria-label="April 24, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        24
+      </button>
+      <button
+        aria-label="April 25, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        25
+      </button>
+      <button
+        aria-label="April 26, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        26
+      </button>
+      <button
+        aria-label="April 27, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        27
+      </button>
+      <button
+        aria-label="April 28, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        28
+      </button>
+      <button
+        aria-label="April 29, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        29
+      </button>
+      <button
+        aria-label="April 30, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700
+                
+              "
+      >
+        30
+      </button>
+      <button
+        aria-label="May 1, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        1
+      </button>
+      <button
+        aria-label="May 2, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        2
+      </button>
+      <button
+        aria-label="May 3, 2026"
+        aria-pressed="false"
+        class="
+                w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
+                aspect-square text-xs
+                
+                
+                
+                text-gray-300 dark:text-gray-600
+              "
+      >
+        3
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
+`;
