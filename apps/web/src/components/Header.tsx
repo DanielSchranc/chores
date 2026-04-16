@@ -23,11 +23,11 @@ export function Header({
   onManageTeam,
 }: HeaderProps) {
   return (
-    <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+    <header className="bg-white dark:bg-dark-surface border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <button
           onClick={onPrev}
-          className="p-1.5 rounded-md hover:bg-gray-100 transition-colors"
+          className="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
           aria-label={
             selectedView === "month"
               ? "Previous month"
@@ -37,7 +37,7 @@ export function Header({
           }
         >
           <svg
-            className="w-5 h-5 text-gray-600"
+            className="w-5 h-5 text-gray-600 dark:text-gray-300"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -52,13 +52,13 @@ export function Header({
         </button>
         <button
           onClick={onToday}
-          className="px-2.5 py-1 text-sm font-medium text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+          className="px-2.5 py-1 text-sm font-medium text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
         >
           Today
         </button>
         <button
           onClick={onNext}
-          className="p-1.5 rounded-md hover:bg-gray-100 transition-colors"
+          className="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
           aria-label={
             selectedView === "month"
               ? "Next month"
@@ -68,7 +68,7 @@ export function Header({
           }
         >
           <svg
-            className="w-5 h-5 text-gray-600"
+            className="w-5 h-5 text-gray-600 dark:text-gray-300"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -81,7 +81,7 @@ export function Header({
             />
           </svg>
         </button>
-        <h1 className="text-xl font-semibold text-gray-900 min-w-[180px] text-center">
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 min-w-[180px] text-center">
           {headerLabel}
         </h1>
       </div>
@@ -91,7 +91,7 @@ export function Header({
         <div
           role="tablist"
           aria-label="Calendar view"
-          className="hidden md:flex rounded-md border border-gray-300 overflow-hidden"
+          className="hidden md:flex rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden"
         >
           {(["month", "workWeek", "week"] as CalendarView[]).map((view) => (
             <button
@@ -102,7 +102,7 @@ export function Header({
               className={`px-3 py-1.5 text-sm font-medium transition-colors ${
                 selectedView === view
                   ? "bg-blue-600 text-white"
-                  : "bg-white text-gray-700 hover:bg-gray-50"
+                  : "bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
               }`}
             >
               {view === "month"
@@ -117,7 +117,7 @@ export function Header({
         <ThemeToggle />
         <button
           onClick={onManageTeam}
-          className="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+          className="hidden md:inline-flex px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md transition-colors"
         >
           Team
         </button>

@@ -43,7 +43,7 @@ export function MiniCalendar({
         <button
           aria-label="Previous month"
           onClick={() => setViewDate((d) => subMonths(d, 1))}
-          className="p-1 rounded hover:bg-gray-100 text-gray-500"
+          className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
         >
           <svg
             className="w-4 h-4"
@@ -59,13 +59,13 @@ export function MiniCalendar({
             />
           </svg>
         </button>
-        <span className="text-sm font-semibold text-gray-800">
+        <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">
           {format(viewDate, "MMMM yyyy")}
         </span>
         <button
           aria-label="Next month"
           onClick={() => setViewDate((d) => addMonths(d, 1))}
-          className="p-1 rounded hover:bg-gray-100 text-gray-500"
+          className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
         >
           <svg
             className="w-4 h-4"
@@ -88,7 +88,7 @@ export function MiniCalendar({
         {DAY_HEADERS.map((h, i) => (
           <div
             key={i}
-            className="text-center text-[10px] font-medium text-gray-400 py-0.5"
+            className="text-center text-[10px] font-medium text-gray-400 dark:text-gray-500 py-0.5"
           >
             {h}
           </div>
@@ -115,9 +115,9 @@ export function MiniCalendar({
                 w-full flex items-center justify-center rounded-full transition-colors cursor-pointer
                 ${size === "lg" ? "min-h-11 text-sm" : "aspect-square text-xs"}
                 ${today ? "bg-blue-600 text-white font-semibold" : ""}
-                ${selected && !today ? "bg-blue-100 text-blue-700 font-semibold" : ""}
-                ${!today && !selected && inMonth ? "text-gray-800 hover:bg-gray-200" : ""}
-                ${!inMonth ? "text-gray-300" : ""}
+                ${selected && !today ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 font-semibold" : ""}
+                ${!today && !selected && inMonth ? "text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700" : ""}
+                ${!inMonth ? "text-gray-300 dark:text-gray-600" : ""}
               `}
             >
               {format(day, "d")}
