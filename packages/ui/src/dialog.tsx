@@ -1,5 +1,5 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { X } from 'lucide-react'
+import { XIcon } from 'lucide-react'
 import * as React from 'react'
 import { cn } from './cn'
 
@@ -43,7 +43,7 @@ export function DialogContent({
       >
         {children}
         <DialogClose className="absolute right-4 top-4 rounded-md p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <X size={16} />
+          <XIcon size={16} />
           <span className="sr-only">Close</span>
         </DialogClose>
       </DialogPrimitive.Content>

@@ -1,3 +1,4 @@
+import { PlusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 interface FloatingActionButtonProps {
@@ -63,19 +64,7 @@ export function FloatingActionButton({
           open ? "rotate-45" : ""
         }`}
       >
-        <svg
-          className="w-6 h-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M12 4v16m8-8H4"
-          />
-        </svg>
+        <PlusIcon size={24} />
       </button>
     </div>
   );

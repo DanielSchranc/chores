@@ -1,5 +1,5 @@
 import * as SelectPrimitive from '@radix-ui/react-select'
-import { Check, ChevronDown, ChevronUp } from 'lucide-react'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import * as React from 'react'
 import { cn } from './cn'
 
@@ -22,7 +22,7 @@ export function SelectTrigger({ className, children, ...props }: React.Component
     >
       {children}
       <SelectPrimitive.Icon>
-        <ChevronDown size={14} className="shrink-0 text-gray-400" />
+        <ChevronDownIcon size={14} className="shrink-0 text-gray-400" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -34,7 +34,7 @@ export function SelectScrollUpButton({ className, ...props }: React.ComponentPro
       className={cn('flex cursor-default items-center justify-center py-1', className)}
       {...props}
     >
-      <ChevronUp size={14} />
+      <ChevronUpIcon size={14} />
     </SelectPrimitive.ScrollUpButton>
   )
 }
@@ -45,7 +45,7 @@ export function SelectScrollDownButton({ className, ...props }: React.ComponentP
       className={cn('flex cursor-default items-center justify-center py-1', className)}
       {...props}
     >
-      <ChevronDown size={14} />
+      <ChevronDownIcon size={14} />
     </SelectPrimitive.ScrollDownButton>
   )
 }
@@ -105,7 +105,7 @@ export function SelectItem({ className, children, ...props }: React.ComponentPro
     >
       <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <Check size={12} />
+          <CheckIcon size={12} />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

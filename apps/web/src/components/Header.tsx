@@ -1,4 +1,5 @@
 import type { CalendarView } from "@/lib/types";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
@@ -36,19 +37,7 @@ export function Header({
                 : "Previous week"
           }
         >
-          <svg
-            className="w-5 h-5 text-gray-600 dark:text-gray-300"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
+          <ChevronLeftIcon size={20} className="text-gray-600 dark:text-gray-300" />
         </button>
         <button
           onClick={onToday}
@@ -67,19 +56,7 @@ export function Header({
                 : "Next week"
           }
         >
-          <svg
-            className="w-5 h-5 text-gray-600 dark:text-gray-300"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
+          <ChevronRightIcon size={20} className="text-gray-600 dark:text-gray-300" />
         </button>
         <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 min-w-[180px] text-center">
           {headerLabel}
