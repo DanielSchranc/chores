@@ -87,7 +87,7 @@ export function ChoreModal({
 
   return (
     <Dialog
-      open
+      defaultOpen
       onOpenChange={(open) => {
         if (!open) onClose();
       }}

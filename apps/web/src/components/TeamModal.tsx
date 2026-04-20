@@ -56,7 +56,7 @@ export function TeamModal({
 
   return (
     <Dialog
-      open
+      defaultOpen
       onOpenChange={(open) => {
         if (!open) onClose();
       }}

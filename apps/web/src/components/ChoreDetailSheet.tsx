@@ -44,7 +44,7 @@ export function ChoreDetailSheet({
 
   return (
     <Sheet
-      open
+      defaultOpen
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
