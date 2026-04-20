@@ -1,17 +1,11 @@
 import { format, parseISO } from "date-fns";
-import { CheckCircleIcon } from "lucide-react";
+import { CheckCircleIcon, XIcon } from "lucide-react";
 
 import type {
   ChoreDefinition,
   ChoreInstance,
   TeamMember,
 } from "@chores/shared";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@chores/ui";
 
 interface ChoreDetailSheetProps {
   definition: ChoreDefinition;
@@ -43,22 +37,25 @@ export function ChoreDetailSheet({
   const dueDateFormatted = format(parseISO(dueDate), "EEEE, MMMM d, yyyy");
 
   return (
-    <Sheet
-      defaultOpen
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <SheetContent
-        side="right"
-        className="flex flex-col p-0"
-      >
-        <SheetHeader className="border-b border-gray-200 dark:border-gray-700">
-          <SheetTitle className="truncate pr-8">{definition.title}</SheetTitle>
-        </SheetHeader>
+    <>
+      <div
+        className="fixed inset-0 bg-black/20 z-40"
+        onClick={onClose}
+      />
+      <div className="fixed right-0 top-0 h-full w-full max-w-sm bg-white dark:bg-dark-surface shadow-xl z-50 flex flex-col">
+        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white truncate">
+            {definition.title}
+          </h2>
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 flex-shrink-0"
+          >
+            <XIcon size={20} />
+          </button>
+        </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {/* Due date */}
           <div>
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
               Due
@@ -66,7 +63,6 @@ export function ChoreDetailSheet({
             <p className="text-sm text-gray-900 dark:text-gray-100">{dueDateFormatted}</p>
           </div>
 
-          {/* Recurrence */}
           <div>
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
               Recurrence
@@ -74,7 +70,6 @@ export function ChoreDetailSheet({
             <p className="text-sm text-gray-900 dark:text-gray-100">{recurrenceLabel}</p>
           </div>
 
-          {/* Description */}
           {definition.description && (
             <div>
               <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
@@ -84,7 +79,6 @@ export function ChoreDetailSheet({
             </div>
           )}
 
-          {/* Status */}
           <div>
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
               Status
@@ -96,8 +90,7 @@ export function ChoreDetailSheet({
                   Done
                   {instance?.completedAt && (
                     <span className="text-gray-500 ml-1">
-                      ({format(new Date(instance.completedAt), "MMM d, h:mm a")}
-                      )
+                      ({format(new Date(instance.completedAt), "MMM d, h:mm a")})
                     </span>
                   )}
                 </span>
@@ -107,7 +100,6 @@ export function ChoreDetailSheet({
             )}
           </div>
 
-          {/* Assignee */}
           <div>
             <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
               Assignee
@@ -119,10 +111,7 @@ export function ChoreDetailSheet({
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
-                <option
-                  key={m.id}
-                  value={m.id}
-                >
+                <option key={m.id} value={m.id}>
                   {m.name}
                 </option>
               ))}
@@ -153,8 +142,8 @@ export function ChoreDetailSheet({
             Edit Chore
           </button>
         </div>
-      </SheetContent>
-    </Sheet>
+      </div>
+    </>
   );
 }
 
