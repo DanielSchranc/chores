@@ -12,6 +12,7 @@
   "dependencies": {
     "@chores/db": "workspace:^",
     "@chores/shared": "workspace:*",
+    "@chores/ui": "workspace:^",
     "@orpc/client": "^1.13.13",
     "@orpc/server": "^1.13.13",
     "@tanstack/react-query": "^5.96.1",
