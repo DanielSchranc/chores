@@ -7,7 +7,7 @@
  */
 import { render } from "@testing-library/react";
 import React from "react";
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 import { ThemeProvider } from "@/context/ThemeContext";
 import { Header } from "../Header";
@@ -63,6 +63,12 @@ describe("Visual snapshots — MiniCalendar", () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.classList.remove("dark");
+    vi.useFakeTimers();
+    vi.setSystemTime(FIXED_DATE);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("light mode", () => {
