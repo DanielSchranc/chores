@@ -11,6 +11,7 @@ import {
   addMonths,
   subMonths,
 } from "date-fns";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const DAY_HEADERS = ["M", "T", "W", "T", "F", "S", "S"];
@@ -45,19 +46,7 @@ export function MiniCalendar({
           onClick={() => setViewDate((d) => subMonths(d, 1))}
           className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
         >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
+          <ChevronLeftIcon size={16} />
         </button>
         <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">
           {format(viewDate, "MMMM yyyy")}
@@ -67,19 +56,7 @@ export function MiniCalendar({
           onClick={() => setViewDate((d) => addMonths(d, 1))}
           className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400"
         >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
+          <ChevronRightIcon size={16} />
         </button>
       </div>
 
