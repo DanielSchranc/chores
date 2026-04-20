@@ -1,4 +1,5 @@
 import type { CalendarView } from "@/lib/types";
+import { ButtonGroup } from "@chores/ui";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -65,31 +66,17 @@ export function Header({
 
       <div className="flex items-center gap-2">
         {/* View switcher — desktop only */}
-        <div
-          role="tablist"
+        <ButtonGroup
           aria-label="Calendar view"
-          className="hidden md:flex rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden"
-        >
-          {(["month", "workWeek", "week"] as CalendarView[]).map((view) => (
-            <button
-              key={view}
-              role="tab"
-              aria-selected={selectedView === view}
-              onClick={() => onViewChange(view)}
-              className={`px-3 py-1.5 text-sm font-medium transition-colors ${
-                selectedView === view
-                  ? "bg-blue-600 text-white"
-                  : "bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-              }`}
-            >
-              {view === "month"
-                ? "Month"
-                : view === "workWeek"
-                  ? "Work Week"
-                  : "Week"}
-            </button>
-          ))}
-        </div>
+          className="hidden md:flex"
+          options={[
+            { value: "month", label: "Month" },
+            { value: "workWeek", label: "Work Week" },
+            { value: "week", label: "Week" },
+          ]}
+          value={selectedView}
+          onChange={onViewChange}
+        />
 
         <ThemeToggle />
         <button

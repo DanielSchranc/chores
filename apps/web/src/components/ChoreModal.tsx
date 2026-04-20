@@ -7,6 +7,15 @@ import type {
   ChoreRecurrenceType,
   TeamMember,
 } from "@chores/shared";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  Textarea,
+} from "@chores/ui";
 
 interface ChoreModalProps {
   members: TeamMember[];
@@ -77,46 +86,30 @@ export function ChoreModal({
   const DOW_FULL = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-4 border-b border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-900">
-            {editingDef ? "Edit Chore" : "Add Chore"}
-          </h2>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-md hover:bg-gray-100 text-gray-500"
-          >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{editingDef ? "Edit Chore" : "Add Chore"}</DialogTitle>
+        </DialogHeader>
 
         <form
           onSubmit={handleSubmit}
-          className="p-4 space-y-4"
+          className="space-y-4"
         >
           {/* Title */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Title <span className="text-red-500">*</span>
             </label>
-            <input
+            <Input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="e.g. Take out trash"
               required
             />
@@ -124,13 +117,12 @@ export function ChoreModal({
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Description
             </label>
-            <textarea
+            <Textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               rows={2}
               placeholder="Optional details..."
             />
@@ -138,13 +130,13 @@ export function ChoreModal({
 
           {/* Assignee */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Default Assignee
             </label>
             <select
               value={defaultAssigneeId}
               onChange={(e) => setDefaultAssigneeId(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
@@ -160,7 +152,7 @@ export function ChoreModal({
 
           {/* Recurrence type */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Recurrence
             </label>
             <div className="flex flex-wrap gap-1">
@@ -180,7 +172,7 @@ export function ChoreModal({
                   className={`px-3 py-1 rounded-full text-xs font-medium capitalize transition-colors ${
                     recurrence.type === type
                       ? "bg-blue-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      : "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
                   }`}
                 >
                   {type}
@@ -192,7 +184,7 @@ export function ChoreModal({
           {/* Weekly: days of week */}
           {recurrence.type === "weekly" && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Days of Week
               </label>
               <div className="flex gap-1">
@@ -205,7 +197,7 @@ export function ChoreModal({
                     className={`w-8 h-8 rounded-full text-xs font-medium transition-colors ${
                       (recurrence.daysOfWeek ?? []).includes(i)
                         ? "bg-blue-600 text-white"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        : "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
                     }`}
                   >
                     {label}
@@ -213,10 +205,10 @@ export function ChoreModal({
                 ))}
               </div>
               <div className="mt-2">
-                <label className="block text-xs text-gray-500 mb-1">
+                <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">
                   Every N weeks
                 </label>
-                <input
+                <Input
                   type="number"
                   min={1}
                   value={recurrence.interval ?? 1}
@@ -226,7 +218,7 @@ export function ChoreModal({
                       interval: parseInt(e.target.value) || 1,
                     }))
                   }
-                  className="w-20 border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-20"
                 />
               </div>
             </div>
@@ -235,10 +227,10 @@ export function ChoreModal({
           {/* Monthly: day of month */}
           {recurrence.type === "monthly" && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Day of Month
               </label>
-              <input
+              <Input
                 type="number"
                 min={1}
                 max={31}
@@ -249,7 +241,7 @@ export function ChoreModal({
                     dayOfMonth: parseInt(e.target.value) || 1,
                   }))
                 }
-                className="w-24 border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-24"
               />
             </div>
           )}
@@ -257,11 +249,11 @@ export function ChoreModal({
           {/* Custom interval */}
           {recurrence.type === "custom" && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Repeat every
               </label>
               <div className="flex items-center gap-2">
-                <input
+                <Input
                   type="number"
                   min={1}
                   value={recurrence.interval ?? 1}
@@ -271,7 +263,7 @@ export function ChoreModal({
                       interval: parseInt(e.target.value) || 1,
                     }))
                   }
-                  className="w-20 border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-20"
                 />
                 <select
                   value={recurrence.intervalUnit ?? "days"}
@@ -281,7 +273,7 @@ export function ChoreModal({
                       intervalUnit: e.target.value as "days" | "weeks",
                     }))
                   }
-                  className="border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="border border-gray-300 dark:border-gray-600 rounded-lg px-2 py-2 text-sm bg-white dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="days">days</option>
                   <option value="weeks">weeks</option>
@@ -290,27 +282,26 @@ export function ChoreModal({
             </div>
           )}
 
-          {/* Start date */}
+          {/* Start / End date */}
           <div className="flex gap-3">
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Start Date
               </label>
-              <input
+              <Input
                 type="date"
                 value={recurrence.startDate}
                 onChange={(e) =>
                   setRecurrence((r) => ({ ...r, startDate: e.target.value }))
                 }
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
             {recurrence.type !== "once" && (
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   End Date (optional)
                 </label>
-                <input
+                <Input
                   type="date"
                   value={recurrence.endDate ?? ""}
                   onChange={(e) =>
@@ -319,7 +310,6 @@ export function ChoreModal({
                       endDate: e.target.value || undefined,
                     }))
                   }
-                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             )}
@@ -327,22 +317,21 @@ export function ChoreModal({
 
           {/* Time of day */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
               Time (optional)
             </label>
-            <input
+            <Input
               type="time"
               value={time}
               onChange={(e) => setTime(e.target.value)}
-              className="w-36 border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-36"
             />
             <p className="mt-1 text-xs text-gray-400">
               Without a time the chore appears in the all-day row on week views.
             </p>
           </div>
 
-          {/* Actions */}
-          <div className="flex items-center justify-between pt-2">
+          <DialogFooter className="flex items-center justify-between">
             {onDelete && (
               <button
                 type="button"
@@ -356,7 +345,7 @@ export function ChoreModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 rounded-md transition-colors"
               >
                 Cancel
               </button>
@@ -367,9 +356,9 @@ export function ChoreModal({
                 {editingDef ? "Save Changes" : "Add Chore"}
               </button>
             </div>
-          </div>
+          </DialogFooter>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

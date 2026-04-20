@@ -132,27 +132,24 @@ exports[`Visual snapshots — Header > dark mode 1`] = `
     >
       <div
         aria-label="Calendar view"
-        class="hidden md:flex rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden"
-        role="tablist"
+        class="hidden md:flex"
+        role="group"
       >
         <button
-          aria-selected="true"
-          class="px-3 py-1.5 text-sm font-medium transition-colors bg-blue-600 text-white"
-          role="tab"
+          class="px-3 py-1.5 text-sm border focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 rounded-l-md bg-blue-600 text-white border-blue-600 dark:border-blue-600"
+          type="button"
         >
           Month
         </button>
         <button
-          aria-selected="false"
-          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-          role="tab"
+          class="px-3 py-1.5 text-sm border border-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 -ml-px bg-white text-gray-600 hover:bg-gray-100 dark:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
+          type="button"
         >
           Work Week
         </button>
         <button
-          aria-selected="false"
-          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-          role="tab"
+          class="px-3 py-1.5 text-sm border border-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 rounded-r-md -ml-px bg-white text-gray-600 hover:bg-gray-100 dark:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
+          type="button"
         >
           Week
         </button>
@@ -289,27 +286,24 @@ exports[`Visual snapshots — Header > light mode 1`] = `
     >
       <div
         aria-label="Calendar view"
-        class="hidden md:flex rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden"
-        role="tablist"
+        class="hidden md:flex"
+        role="group"
       >
         <button
-          aria-selected="true"
-          class="px-3 py-1.5 text-sm font-medium transition-colors bg-blue-600 text-white"
-          role="tab"
+          class="px-3 py-1.5 text-sm border focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 rounded-l-md bg-blue-600 text-white border-blue-600 dark:border-blue-600"
+          type="button"
         >
           Month
         </button>
         <button
-          aria-selected="false"
-          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-          role="tab"
+          class="px-3 py-1.5 text-sm border border-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 -ml-px bg-white text-gray-600 hover:bg-gray-100 dark:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
+          type="button"
         >
           Work Week
         </button>
         <button
-          aria-selected="false"
-          class="px-3 py-1.5 text-sm font-medium transition-colors bg-white dark:bg-dark-surface text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
-          role="tab"
+          class="px-3 py-1.5 text-sm border border-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:z-10 rounded-r-md -ml-px bg-white text-gray-600 hover:bg-gray-100 dark:bg-transparent dark:text-gray-300 dark:hover:bg-gray-700"
+          type="button"
         >
           Week
         </button>
