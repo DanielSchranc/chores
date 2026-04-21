@@ -5,6 +5,8 @@ import {
   isSameDay,
   isWithinInterval,
 } from "date-fns";
+
+import { generateOccurrences } from "@/lib/recurrence";
 import { useEffect, useState } from "react";
 
 import type {
@@ -19,6 +21,13 @@ import { ChoreChip } from "./ChoreChip";
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const HOUR_HEIGHT_REM = 3;
+
+interface WeekChore {
+  definition: ChoreDefinition;
+  instance?: ChoreInstance;
+  dueDate: string;
+  instanceId: string;
+}
 
 function useNow(intervalMs = 60_000): Date {
   const [now, setNow] = useState(() => new Date());
@@ -65,36 +74,19 @@ export function WeekView({
   });
   const nowTopRem = (now.getHours() + now.getMinutes() / 60) * HOUR_HEIGHT_REM;
 
-  // All-day chores: definitions without a time, keyed by date string
-  const allDayByDate = new Map<
-    string,
-    Array<{
-      definition: ChoreDefinition;
-      instance?: ChoreInstance;
-      dueDate: string;
-      instanceId: string;
-    }>
-  >();
+  const choresByDate = new Map<string, WeekChore[]>();
   for (const day of days) {
-    const dateStr = format(day, "yyyy-MM-dd");
-    allDayByDate.set(dateStr, []);
+    choresByDate.set(format(day, "yyyy-MM-dd"), []);
   }
   for (const def of definitions) {
-    if (def.time) continue;
-    for (const day of days) {
-      const dateStr = format(day, "yyyy-MM-dd");
+    const occurrences = generateOccurrences(def, rangeStart, rangeEnd);
+    for (const date of occurrences) {
+      const dateStr = format(date, "yyyy-MM-dd");
       const instanceId = `${def.id}:${dateStr}`;
       const instance = instances.find((i) => i.id === instanceId);
-      if (instance !== undefined || def.recurrence.startDate <= dateStr) {
-        const existing = allDayByDate.get(dateStr) ?? [];
-        existing.push({
-          definition: def,
-          instance,
-          dueDate: dateStr,
-          instanceId,
-        });
-        allDayByDate.set(dateStr, existing);
-      }
+      const existing = choresByDate.get(dateStr) ?? [];
+      existing.push({ definition: def, instance, dueDate: dateStr, instanceId });
+      choresByDate.set(dateStr, existing);
     }
   }
 
@@ -147,7 +139,7 @@ export function WeekView({
         </div>
         {days.map((day) => {
           const dateStr = format(day, "yyyy-MM-dd");
-          const chores = allDayByDate.get(dateStr) ?? [];
+          const chores = (choresByDate.get(dateStr) ?? []).filter(c => !c.definition.time);
           return (
             <div
               key={dateStr}
@@ -206,18 +198,7 @@ export function WeekView({
           {/* Day columns */}
           {days.map((day) => {
             const dateStr = format(day, "yyyy-MM-dd");
-            const timedChores = definitions
-              .filter((def) => !!def.time)
-              .map((def) => {
-                const instanceId = `${def.id}:${dateStr}`;
-                const instance = instances.find((i) => i.id === instanceId);
-                return {
-                  definition: def,
-                  instance,
-                  dueDate: dateStr,
-                  instanceId,
-                };
-              });
+            const timedChores = (choresByDate.get(dateStr) ?? []).filter(c => !!c.definition.time);
 
             return (
               <div
