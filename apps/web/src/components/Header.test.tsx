@@ -45,7 +45,7 @@ describe("Header", () => {
 
   it("view switcher is hidden on mobile", () => {
     renderWithTheme(<Header {...baseProps} />);
-    const switcher = screen.getByRole("tablist", { name: /calendar view/i });
+    const switcher = screen.getByRole("group", { name: /calendar view/i });
     expect(switcher).toHaveClass("hidden");
     expect(switcher).toHaveClass("md:flex");
   });
