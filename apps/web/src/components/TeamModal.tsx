@@ -159,7 +159,7 @@ export function TeamModal({
         <div className="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
           <button
             onClick={onClose}
-            className="w-full py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md transition-colors"
+            className="w-full py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md transition-colors"
           >
             Done
           </button>
