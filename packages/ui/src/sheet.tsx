@@ -1,23 +1,26 @@
-import * as DialogPrimitive from '@radix-ui/react-dialog'
+import { Dialog } from '@base-ui-components/react/dialog'
 import { XIcon } from 'lucide-react'
 import * as React from 'react'
 import { cn } from './cn'
 
-export const Sheet = DialogPrimitive.Root
-export const SheetTrigger = DialogPrimitive.Trigger
-export const SheetPortal = DialogPrimitive.Portal
-export const SheetClose = DialogPrimitive.Close
+export const Sheet = Dialog.Root
+export const SheetTrigger = Dialog.Trigger
+export const SheetPortal = Dialog.Portal
+export const SheetClose = Dialog.Close
 
-export function SheetOverlay({ className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>) {
+export function SheetBackdrop({
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof Dialog.Backdrop>) {
   return (
-    <DialogPrimitive.Overlay
+    <Dialog.Backdrop
       className={cn('fixed inset-0 z-50 bg-black/40', className)}
       {...props}
     />
   )
 }
 
-interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof Dialog.Popup> {
   side?: 'right' | 'left' | 'top' | 'bottom'
 }
 
@@ -28,13 +31,18 @@ const sideClasses: Record<NonNullable<SheetContentProps['side']>, string> = {
   bottom: 'inset-x-0 bottom-0',
 }
 
-export function SheetContent({ side = 'right', className, children, ...props }: SheetContentProps) {
+export function SheetContent({
+  side = 'right',
+  className,
+  children,
+  ...props
+}: SheetContentProps) {
   return (
     <SheetPortal>
-      <SheetOverlay />
-      <DialogPrimitive.Content
+      <SheetBackdrop />
+      <Dialog.Popup
         className={cn(
-          'fixed z-50 bg-white shadow-xl dark:bg-[var(--color-dark-surface)]',
+          'fixed z-50 bg-white shadow-xl dark:bg-dark-surface',
           sideClasses[side],
           className,
         )}
@@ -45,18 +53,24 @@ export function SheetContent({ side = 'right', className, children, ...props }: 
           <XIcon size={16} />
           <span className="sr-only">Close</span>
         </SheetClose>
-      </DialogPrimitive.Content>
+      </Dialog.Popup>
     </SheetPortal>
   )
 }
 
-export function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function SheetHeader({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('mb-4 flex flex-col gap-1 px-4 pt-4', className)} {...props} />
 }
 
-export function SheetTitle({ className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
+export function SheetTitle({
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof Dialog.Title>) {
   return (
-    <DialogPrimitive.Title
+    <Dialog.Title
       className={cn('text-base font-semibold text-gray-900 dark:text-white', className)}
       {...props}
     />
