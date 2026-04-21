@@ -1,13 +1,8 @@
-import { useState } from "react";
+import { XIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import type { ChoreDefinition, TeamMember } from "@chores/shared";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  Input,
-} from "@chores/ui";
+import { Input } from "@chores/ui";
 
 import { COLORS } from "@/lib/colors";
 
@@ -28,6 +23,14 @@ export function TeamModal({
 }: TeamModalProps) {
   const [name, setName] = useState("");
   const [color, setColor] = useState(COLORS[0] ?? "#3b82f6");
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   function handleAdd(e: React.FormEvent) {
     e.preventDefault();
@@ -55,16 +58,28 @@ export function TeamModal({
   }
 
   return (
-    <Dialog
-      defaultOpen
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <DialogContent className="max-w-sm">
-        <DialogHeader>
-          <DialogTitle>Team Members</DialogTitle>
-        </DialogHeader>
+    <>
+      <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Team Members"
+        className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-sm bg-white dark:bg-dark-surface rounded-xl p-6 shadow-xl"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-base font-semibold text-gray-900 dark:text-white">
+            Team Members
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          >
+            <XIcon size={16} />
+            <span className="sr-only">Close</span>
+          </button>
+        </div>
 
         <div className="space-y-4">
           {/* Member list */}
@@ -81,7 +96,7 @@ export function TeamModal({
                 >
                   <div className="flex items-center gap-2">
                     <div
-                      className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
+                      className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
                       style={{ backgroundColor: member.color }}
                     >
                       {member.name
@@ -164,7 +179,7 @@ export function TeamModal({
             Done
           </button>
         </div>
-      </DialogContent>
-    </Dialog>
+      </div>
+    </>
   );
 }

@@ -11,12 +11,7 @@ export const SheetClose = DialogPrimitive.Close
 export function SheetOverlay({ className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
-      className={cn(
-        'fixed inset-0 z-50 bg-black/40',
-        'data-[state=open]:animate-in data-[state=closed]:animate-out',
-        'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-        className,
-      )}
+      className={cn('fixed inset-0 z-50 bg-black/40', className)}
       {...props}
     />
   )
@@ -27,10 +22,10 @@ interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof Dialog
 }
 
 const sideClasses: Record<NonNullable<SheetContentProps['side']>, string> = {
-  right: 'inset-y-0 right-0 w-80 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
-  left: 'inset-y-0 left-0 w-80 data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left',
-  top: 'inset-x-0 top-0 data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top',
-  bottom: 'inset-x-0 bottom-0 data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
+  right: 'inset-y-0 right-0 w-80',
+  left: 'inset-y-0 left-0 w-80',
+  top: 'inset-x-0 top-0',
+  bottom: 'inset-x-0 bottom-0',
 }
 
 export function SheetContent({ side = 'right', className, children, ...props }: SheetContentProps) {
@@ -40,7 +35,6 @@ export function SheetContent({ side = 'right', className, children, ...props }: 
       <DialogPrimitive.Content
         className={cn(
           'fixed z-50 bg-white shadow-xl dark:bg-[var(--color-dark-surface)]',
-          'duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out',
           sideClasses[side],
           className,
         )}

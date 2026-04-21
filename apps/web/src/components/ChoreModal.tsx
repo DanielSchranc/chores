@@ -1,5 +1,6 @@
 import { format } from "date-fns";
-import { useState } from "react";
+import { XIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import type {
   ChoreDefinition,
@@ -7,15 +8,7 @@ import type {
   ChoreRecurrenceType,
   TeamMember,
 } from "@chores/shared";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Input,
-  Textarea,
-} from "@chores/ui";
+import { Input, Textarea } from "@chores/ui";
 
 interface ChoreModalProps {
   members: TeamMember[];
@@ -49,6 +42,14 @@ export function ChoreModal({
   const [recurrence, setRecurrence] = useState<ChoreRecurrence>(
     editingDef?.recurrence ?? DEFAULT_RECURRENCE,
   );
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   function handleRecurrenceType(type: ChoreRecurrenceType) {
     const base: ChoreRecurrence = { type, startDate: recurrence.startDate };
@@ -86,21 +87,30 @@ export function ChoreModal({
   const DOW_FULL = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <Dialog
-      defaultOpen
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>{editingDef ? "Edit Chore" : "Add Chore"}</DialogTitle>
-        </DialogHeader>
+    <>
+      <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={editingDef ? "Edit Chore" : "Add Chore"}
+        className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-dark-surface rounded-xl p-6 shadow-xl"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-base font-semibold text-gray-900 dark:text-white">
+            {editingDef ? "Edit Chore" : "Add Chore"}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          >
+            <XIcon size={16} />
+            <span className="sr-only">Close</span>
+          </button>
+        </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-4"
-        >
+        <form onSubmit={handleSubmit} className="space-y-4">
           {/* Title */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
@@ -140,10 +150,7 @@ export function ChoreModal({
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
-                <option
-                  key={m.id}
-                  value={m.id}
-                >
+                <option key={m.id} value={m.id}>
                   {m.name}
                 </option>
               ))}
@@ -157,13 +164,7 @@ export function ChoreModal({
             </label>
             <div className="flex flex-wrap gap-1">
               {(
-                [
-                  "once",
-                  "daily",
-                  "weekly",
-                  "monthly",
-                  "custom",
-                ] as ChoreRecurrenceType[]
+                ["once", "daily", "weekly", "monthly", "custom"] as ChoreRecurrenceType[]
               ).map((type) => (
                 <button
                   key={type}
@@ -331,7 +332,8 @@ export function ChoreModal({
             </p>
           </div>
 
-          <DialogFooter className="flex items-center justify-between">
+          {/* Footer */}
+          <div className="mt-6 flex items-center justify-between">
             {onDelete && (
               <button
                 type="button"
@@ -356,9 +358,9 @@ export function ChoreModal({
                 {editingDef ? "Save Changes" : "Add Chore"}
               </button>
             </div>
-          </DialogFooter>
+          </div>
         </form>
-      </DialogContent>
-    </Dialog>
+      </div>
+    </>
   );
 }
