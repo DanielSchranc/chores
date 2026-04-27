@@ -1,4 +1,4 @@
-import { format, isToday, isSameMonth, isSameDay } from "date-fns";
+import { format, isToday, isSameMonth, isSameDay, isWeekend } from "date-fns";
 
 import type {
   ChoreDefinition,
@@ -39,6 +39,7 @@ export function CalendarCell({
   const today = isToday(date);
   const inMonth = isSameMonth(date, currentMonth);
   const selected = isSameDay(date, currentMonth);
+  const weekend = isWeekend(date);
   const dayNum = format(date, "d");
   const dateStr = format(date, "yyyy-MM-dd");
 
@@ -53,8 +54,10 @@ export function CalendarCell({
         ${today ? "border-blue-500 border-t border-l" : ""}
         ${today && selected && inMonth ? "bg-blue-100" : ""}
         ${!today && selected && inMonth ? "border-gray-200 bg-blue-100" : ""}
-        ${!today && !selected && inMonth ? "border-gray-200 bg-white hover:bg-gray-100" : ""}
-        ${!today && !selected && !inMonth ? "border-gray-200 bg-gray-50 hover:bg-gray-100" : ""}
+        ${!today && !selected && inMonth && weekend ? "border-gray-200 bg-orange-50 hover:bg-orange-100" : ""}
+        ${!today && !selected && inMonth && !weekend ? "border-gray-200 bg-white hover:bg-gray-100" : ""}
+        ${!today && !selected && !inMonth && weekend ? "border-gray-200 bg-orange-50/60 hover:bg-orange-100/60" : ""}
+        ${!today && !selected && !inMonth && !weekend ? "border-gray-200 bg-gray-50 hover:bg-gray-100" : ""}
       `}
       onClick={() => onDateSelect?.(date)}
       onDoubleClick={() => onDateDoubleClick?.(date)}

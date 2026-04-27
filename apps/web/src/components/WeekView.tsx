@@ -3,6 +3,7 @@ import {
   format,
   isToday,
   isSameDay,
+  isWeekend,
   isWithinInterval,
 } from "date-fns";
 
@@ -104,11 +105,12 @@ export function WeekView({
         {days.map((day) => {
           const today = isToday(day);
           const selected = isSameDay(day, selectedDate);
+          const weekend = isWeekend(day);
           return (
             <button
               key={day.toISOString()}
               onClick={() => onDateSelect(day)}
-              className="flex flex-col items-center py-2 border-r border-gray-200 hover:bg-gray-50 transition-colors"
+              className={`flex flex-col items-center py-2 border-r border-gray-200 transition-colors ${weekend ? "bg-orange-50 hover:bg-orange-100" : "hover:bg-gray-50"}`}
             >
               <span className="text-xs font-medium text-gray-500 uppercase">
                 {format(day, "EEE")}
@@ -140,10 +142,11 @@ export function WeekView({
         {days.map((day) => {
           const dateStr = format(day, "yyyy-MM-dd");
           const chores = (choresByDate.get(dateStr) ?? []).filter(c => !c.definition.time);
+          const weekend = isWeekend(day);
           return (
             <div
               key={dateStr}
-              className="border-r border-gray-200 p-1 space-y-0.5 min-h-8"
+              className={`border-r border-gray-200 p-1 space-y-0.5 min-h-8 ${weekend ? "bg-orange-50" : ""}`}
             >
               {chores.map((chore) => {
                 const memberId =
@@ -199,11 +202,12 @@ export function WeekView({
           {days.map((day) => {
             const dateStr = format(day, "yyyy-MM-dd");
             const timedChores = (choresByDate.get(dateStr) ?? []).filter(c => !!c.definition.time);
+            const weekend = isWeekend(day);
 
             return (
               <div
                 key={dateStr}
-                className="border-r border-gray-200 relative"
+                className={`border-r border-gray-200 relative ${weekend ? "bg-orange-50/40" : ""}`}
               >
                 {/* Hour boundary lines + double-click targets */}
                 {HOURS.map((hour) => {
