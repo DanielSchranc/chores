@@ -1,11 +1,18 @@
 import { useState } from "react";
 
 import type { ChoreDefinition, TeamMember } from "@chores/shared";
-import { DialogContent, DialogHeader, DialogRoot, DialogTitle, Input } from "@chores/ui";
+import {
+  DialogContent,
+  DialogHeader,
+  DialogRoot,
+  DialogTitle,
+  Input,
+} from "@chores/ui";
 
 import { COLORS } from "@/lib/colors";
 
 interface TeamModalProps {
+  open: boolean;
   members: TeamMember[];
   definitions: ChoreDefinition[];
   onAddMember: (name: string, color: string) => void;
@@ -14,6 +21,7 @@ interface TeamModalProps {
 }
 
 export function TeamModal({
+  open,
   members,
   definitions,
   onAddMember,
@@ -50,8 +58,12 @@ export function TeamModal({
 
   return (
     <DialogRoot
-      open
-      onOpenChange={(open) => { if (!open) onClose(); }}
+      open={open}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) {
+          onClose();
+        }
+      }}
     >
       <DialogContent className="max-w-sm">
         <DialogHeader>

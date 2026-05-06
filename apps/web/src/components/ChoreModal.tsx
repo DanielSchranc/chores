@@ -1,5 +1,5 @@
 import { format } from "date-fns";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type {
   ChoreDefinition,
@@ -18,6 +18,7 @@ import {
 } from "@chores/ui";
 
 interface ChoreModalProps {
+  open: boolean;
   members: TeamMember[];
   editingDef?: ChoreDefinition;
   onSave: (def: Omit<ChoreDefinition, "id">) => void;
@@ -34,6 +35,7 @@ const DEFAULT_RECURRENCE: ChoreRecurrence = {
 };
 
 export function ChoreModal({
+  open,
   members,
   editingDef,
   onSave,
@@ -49,6 +51,16 @@ export function ChoreModal({
   const [recurrence, setRecurrence] = useState<ChoreRecurrence>(
     editingDef?.recurrence ?? DEFAULT_RECURRENCE,
   );
+
+  useEffect(() => {
+    if (open) {
+      setTitle(editingDef?.title ?? "");
+      setDescription(editingDef?.description ?? "");
+      setDefaultAssigneeId(editingDef?.defaultAssigneeId ?? "");
+      setTime(editingDef?.time ?? "");
+      setRecurrence(editingDef?.recurrence ?? DEFAULT_RECURRENCE);
+    }
+  }, [open, editingDef]);
 
   function handleRecurrenceType(type: ChoreRecurrenceType) {
     const base: ChoreRecurrence = { type, startDate: recurrence.startDate };
@@ -87,15 +99,22 @@ export function ChoreModal({
 
   return (
     <DialogRoot
-      open
-      onOpenChange={(open) => { if (!open) onClose(); }}
+      open={open}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) {
+          onClose();
+        }
+      }}
     >
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{editingDef ? "Edit Chore" : "Add Chore"}</DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4"
+        >
           {/* Title */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
@@ -135,7 +154,10 @@ export function ChoreModal({
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
-                <option key={m.id} value={m.id}>
+                <option
+                  key={m.id}
+                  value={m.id}
+                >
                   {m.name}
                 </option>
               ))}
@@ -149,7 +171,13 @@ export function ChoreModal({
             </label>
             <div className="flex flex-wrap gap-1">
               {(
-                ["once", "daily", "weekly", "monthly", "custom"] as ChoreRecurrenceType[]
+                [
+                  "once",
+                  "daily",
+                  "weekly",
+                  "monthly",
+                  "custom",
+                ] as ChoreRecurrenceType[]
               ).map((type) => (
                 <button
                   key={type}
