@@ -4,6 +4,7 @@ import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import { ThemeProvider } from "@/context/ThemeContext";
+
 import { ThemeToggle } from "./ThemeToggle";
 
 function renderWithTheme(isDarkStored: boolean | null = null) {
@@ -30,7 +31,9 @@ describe("ThemeToggle", () => {
 
   it("renders a button with aria-label", () => {
     renderWithTheme(false);
-    expect(screen.getByRole("button", { name: /switch to dark mode/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /switch to dark mode/i }),
+    ).toBeInTheDocument();
   });
 
   it("has aria-pressed=false in light mode", () => {

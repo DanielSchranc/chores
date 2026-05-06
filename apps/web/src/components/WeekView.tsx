@@ -6,8 +6,6 @@ import {
   isWeekend,
   isWithinInterval,
 } from "date-fns";
-
-import { generateOccurrences } from "@/lib/recurrence";
 import { useEffect, useState } from "react";
 
 import type {
@@ -17,6 +15,7 @@ import type {
 } from "@chores/shared";
 
 import { stringToColor } from "@/lib/colors";
+import { generateOccurrences } from "@/lib/recurrence";
 
 import { ChoreChip } from "./ChoreChip";
 
@@ -86,7 +85,12 @@ export function WeekView({
       const instanceId = `${def.id}:${dateStr}`;
       const instance = instances.find((i) => i.id === instanceId);
       const existing = choresByDate.get(dateStr) ?? [];
-      existing.push({ definition: def, instance, dueDate: dateStr, instanceId });
+      existing.push({
+        definition: def,
+        instance,
+        dueDate: dateStr,
+        instanceId,
+      });
       choresByDate.set(dateStr, existing);
     }
   }
@@ -141,7 +145,9 @@ export function WeekView({
         </div>
         {days.map((day) => {
           const dateStr = format(day, "yyyy-MM-dd");
-          const chores = (choresByDate.get(dateStr) ?? []).filter(c => !c.definition.time);
+          const chores = (choresByDate.get(dateStr) ?? []).filter(
+            (c) => !c.definition.time,
+          );
           const weekend = isWeekend(day);
           return (
             <div
@@ -201,7 +207,9 @@ export function WeekView({
           {/* Day columns */}
           {days.map((day) => {
             const dateStr = format(day, "yyyy-MM-dd");
-            const timedChores = (choresByDate.get(dateStr) ?? []).filter(c => !!c.definition.time);
+            const timedChores = (choresByDate.get(dateStr) ?? []).filter(
+              (c) => !!c.definition.time,
+            );
             const weekend = isWeekend(day);
 
             return (

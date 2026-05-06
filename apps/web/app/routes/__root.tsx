@@ -9,7 +9,6 @@ import {
 import React from "react";
 
 import { ThemeProvider } from "../../src/context/ThemeContext";
-
 import appCss from "../../styles/app.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(

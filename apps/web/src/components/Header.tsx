@@ -1,6 +1,9 @@
-import type { CalendarView } from "@/lib/types";
-import { ButtonGroup } from "@chores/ui";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+
+import { ButtonGroup } from "@chores/ui";
+
+import type { CalendarView } from "@/lib/types";
+
 import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
@@ -38,7 +41,10 @@ export function Header({
                 : "Previous week"
           }
         >
-          <ChevronLeftIcon size={20} className="text-gray-600 dark:text-gray-300" />
+          <ChevronLeftIcon
+            size={20}
+            className="text-gray-600 dark:text-gray-300"
+          />
         </button>
         <button
           onClick={onToday}
@@ -57,7 +63,10 @@ export function Header({
                 : "Next week"
           }
         >
-          <ChevronRightIcon size={20} className="text-gray-600 dark:text-gray-300" />
+          <ChevronRightIcon
+            size={20}
+            className="text-gray-600 dark:text-gray-300"
+          />
         </button>
         <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 min-w-[180px] text-center">
           {headerLabel}

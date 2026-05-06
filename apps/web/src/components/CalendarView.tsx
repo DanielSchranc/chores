@@ -212,31 +212,30 @@ export function CalendarView({
       </div>
 
       {/* Add/Edit Chore Modal */}
-      {(sheet.type === "addChore" || sheet.type === "editChore") && (
-        <ChoreModal
-          members={members}
-          editingDef={sheet.type === "editChore" ? sheet.definition : undefined}
-          onSave={(def) => {
-            if (sheet.type === "editChore") {
-              onUpdateDefinition(sheet.definition.id, def);
-            } else {
-              onAddDefinition(def);
-            }
-          }}
-          onClose={() => setSheet({ type: "none" })}
-          onDelete={
-            sheet.type === "editChore"
-              ? () => {
-                  if (confirm("Delete this chore and all its data?")) {
-                    onRemoveDefinition(sheet.definition.id);
-                    onRemoveInstancesForDefinition(sheet.definition.id);
-                    setSheet({ type: "none" });
-                  }
-                }
-              : undefined
+      <ChoreModal
+        open={sheet.type === "addChore" || sheet.type === "editChore"}
+        members={members}
+        editingDef={sheet.type === "editChore" ? sheet.definition : undefined}
+        onSave={(def) => {
+          if (sheet.type === "editChore") {
+            onUpdateDefinition(sheet.definition.id, def);
+          } else {
+            onAddDefinition(def);
           }
-        />
-      )}
+        }}
+        onClose={() => setSheet({ type: "none" })}
+        onDelete={
+          sheet.type === "editChore"
+            ? () => {
+                if (confirm("Delete this chore and all its data?")) {
+                  onRemoveDefinition(sheet.definition.id);
+                  onRemoveInstancesForDefinition(sheet.definition.id);
+                  setSheet({ type: "none" });
+                }
+              }
+            : undefined
+        }
+      />
 
       {/* Chore Detail Sheet */}
       {sheet.type === "choreDetail" && (
@@ -283,15 +282,14 @@ export function CalendarView({
       )}
 
       {/* Team Modal */}
-      {sheet.type === "team" && (
-        <TeamModal
-          members={members}
-          definitions={definitions}
-          onAddMember={onAddMember}
-          onRemoveMember={onRemoveMember}
-          onClose={() => setSheet({ type: "none" })}
-        />
-      )}
+      <TeamModal
+        open={sheet.type === "team"}
+        members={members}
+        definitions={definitions}
+        onAddMember={onAddMember}
+        onRemoveMember={onRemoveMember}
+        onClose={() => setSheet({ type: "none" })}
+      />
     </div>
   );
 }

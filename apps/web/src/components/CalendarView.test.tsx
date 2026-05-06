@@ -8,10 +8,17 @@ import type {
 } from "@chores/shared";
 
 import { ThemeProvider } from "@/context/ThemeContext";
+
 import { CalendarView } from "./CalendarView";
 
 function renderWithTheme(ui: React.ReactElement) {
-  window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() });
+  window.matchMedia = vi
+    .fn()
+    .mockReturnValue({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
   return render(<ThemeProvider>{ui}</ThemeProvider>);
 }
 

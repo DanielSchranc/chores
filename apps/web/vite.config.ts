@@ -8,7 +8,7 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   ssr: {
-    noExternal: ['@chores/ui'],
+    noExternal: ["@chores/ui"],
   },
   plugins: [
     tailwindcss(),

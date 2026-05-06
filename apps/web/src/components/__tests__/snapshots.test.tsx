@@ -10,9 +10,10 @@ import React from "react";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 import { ThemeProvider } from "@/context/ThemeContext";
+
+import { FloatingActionButton } from "../FloatingActionButton";
 import { Header } from "../Header";
 import { MiniCalendar } from "../MiniCalendar";
-import { FloatingActionButton } from "../FloatingActionButton";
 
 const FIXED_DATE = new Date("2026-04-16");
 
@@ -74,7 +75,10 @@ describe("Visual snapshots — MiniCalendar", () => {
   it("light mode", () => {
     expect(
       renderInTheme(
-        <MiniCalendar selectedDate={FIXED_DATE} onDateSelect={vi.fn()} />,
+        <MiniCalendar
+          selectedDate={FIXED_DATE}
+          onDateSelect={vi.fn()}
+        />,
         false,
       ),
     ).toMatchSnapshot();
@@ -83,7 +87,10 @@ describe("Visual snapshots — MiniCalendar", () => {
   it("dark mode", () => {
     expect(
       renderInTheme(
-        <MiniCalendar selectedDate={FIXED_DATE} onDateSelect={vi.fn()} />,
+        <MiniCalendar
+          selectedDate={FIXED_DATE}
+          onDateSelect={vi.fn()}
+        />,
         true,
       ),
     ).toMatchSnapshot();
@@ -99,7 +106,10 @@ describe("Visual snapshots — FloatingActionButton", () => {
   it("light mode (closed)", () => {
     expect(
       renderInTheme(
-        <FloatingActionButton onAddChore={vi.fn()} onAddTeamMember={vi.fn()} />,
+        <FloatingActionButton
+          onAddChore={vi.fn()}
+          onAddTeamMember={vi.fn()}
+        />,
         false,
       ),
     ).toMatchSnapshot();
@@ -108,7 +118,10 @@ describe("Visual snapshots — FloatingActionButton", () => {
   it("dark mode (closed)", () => {
     expect(
       renderInTheme(
-        <FloatingActionButton onAddChore={vi.fn()} onAddTeamMember={vi.fn()} />,
+        <FloatingActionButton
+          onAddChore={vi.fn()}
+          onAddTeamMember={vi.fn()}
+        />,
         true,
       ),
     ).toMatchSnapshot();

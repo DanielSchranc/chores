@@ -60,14 +60,18 @@ export function ChoreDetailSheet({
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
               Due
             </p>
-            <p className="text-sm text-gray-900 dark:text-gray-100">{dueDateFormatted}</p>
+            <p className="text-sm text-gray-900 dark:text-gray-100">
+              {dueDateFormatted}
+            </p>
           </div>
 
           <div>
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
               Recurrence
             </p>
-            <p className="text-sm text-gray-900 dark:text-gray-100">{recurrenceLabel}</p>
+            <p className="text-sm text-gray-900 dark:text-gray-100">
+              {recurrenceLabel}
+            </p>
           </div>
 
           {definition.description && (
@@ -75,7 +79,9 @@ export function ChoreDetailSheet({
               <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
                 Notes
               </p>
-              <p className="text-sm text-gray-700 dark:text-gray-300">{definition.description}</p>
+              <p className="text-sm text-gray-700 dark:text-gray-300">
+                {definition.description}
+              </p>
             </div>
           )}
 
@@ -90,7 +96,8 @@ export function ChoreDetailSheet({
                   Done
                   {instance?.completedAt && (
                     <span className="text-gray-500 ml-1">
-                      ({format(new Date(instance.completedAt), "MMM d, h:mm a")})
+                      ({format(new Date(instance.completedAt), "MMM d, h:mm a")}
+                      )
                     </span>
                   )}
                 </span>
@@ -111,7 +118,10 @@ export function ChoreDetailSheet({
             >
               <option value="">Unassigned</option>
               {members.map((m) => (
-                <option key={m.id} value={m.id}>
+                <option
+                  key={m.id}
+                  value={m.id}
+                >
                   {m.name}
                 </option>
               ))}

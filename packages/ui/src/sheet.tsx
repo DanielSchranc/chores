@@ -1,12 +1,13 @@
-import { Dialog } from '@base-ui-components/react/dialog'
-import { XIcon } from 'lucide-react'
-import * as React from 'react'
-import { cn } from './cn'
+import { Dialog } from "@base-ui-components/react/dialog";
+import { XIcon } from "lucide-react";
+import * as React from "react";
 
-export const Sheet = Dialog.Root
-export const SheetTrigger = Dialog.Trigger
-export const SheetPortal = Dialog.Portal
-export const SheetClose = Dialog.Close
+import { cn } from "./cn";
+
+export const Sheet = Dialog.Root;
+export const SheetTrigger = Dialog.Trigger;
+export const SheetPortal = Dialog.Portal;
+export const SheetClose = Dialog.Close;
 
 export function SheetBackdrop({
   className,
@@ -14,25 +15,27 @@ export function SheetBackdrop({
 }: React.ComponentPropsWithoutRef<typeof Dialog.Backdrop>) {
   return (
     <Dialog.Backdrop
-      className={cn('fixed inset-0 z-50 bg-black/40', className)}
+      className={cn("fixed inset-0 z-50 bg-black/40", className)}
       {...props}
     />
-  )
+  );
 }
 
-interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof Dialog.Popup> {
-  side?: 'right' | 'left' | 'top' | 'bottom'
+interface SheetContentProps extends React.ComponentPropsWithoutRef<
+  typeof Dialog.Popup
+> {
+  side?: "right" | "left" | "top" | "bottom";
 }
 
-const sideClasses: Record<NonNullable<SheetContentProps['side']>, string> = {
-  right: 'inset-y-0 right-0 w-80',
-  left: 'inset-y-0 left-0 w-80',
-  top: 'inset-x-0 top-0',
-  bottom: 'inset-x-0 bottom-0',
-}
+const sideClasses: Record<NonNullable<SheetContentProps["side"]>, string> = {
+  right: "inset-y-0 right-0 w-80",
+  left: "inset-y-0 left-0 w-80",
+  top: "inset-x-0 top-0",
+  bottom: "inset-x-0 bottom-0",
+};
 
 export function SheetContent({
-  side = 'right',
+  side = "right",
   className,
   children,
   ...props
@@ -42,7 +45,7 @@ export function SheetContent({
       <SheetBackdrop />
       <Dialog.Popup
         className={cn(
-          'fixed z-50 bg-white shadow-xl dark:bg-dark-surface',
+          "fixed z-50 bg-white shadow-xl dark:bg-dark-surface",
           sideClasses[side],
           className,
         )}
@@ -55,14 +58,19 @@ export function SheetContent({
         </SheetClose>
       </Dialog.Popup>
     </SheetPortal>
-  )
+  );
 }
 
 export function SheetHeader({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('mb-4 flex flex-col gap-1 px-4 pt-4', className)} {...props} />
+  return (
+    <div
+      className={cn("mb-4 flex flex-col gap-1 px-4 pt-4", className)}
+      {...props}
+    />
+  );
 }
 
 export function SheetTitle({
@@ -71,8 +79,11 @@ export function SheetTitle({
 }: React.ComponentPropsWithoutRef<typeof Dialog.Title>) {
   return (
     <Dialog.Title
-      className={cn('text-base font-semibold text-gray-900 dark:text-white', className)}
+      className={cn(
+        "text-base font-semibold text-gray-900 dark:text-white",
+        className,
+      )}
       {...props}
     />
-  )
+  );
 }
