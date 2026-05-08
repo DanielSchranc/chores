@@ -10,6 +10,7 @@
     "esModuleInterop": true,
     "noEmit": false,
     "declaration": true,
+    "rootDir": "./src",
     "outDir": "./dist"
   },
   "include": ["src"]
