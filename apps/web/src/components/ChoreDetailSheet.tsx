@@ -1,11 +1,17 @@
 import { format, parseISO } from "date-fns";
-import { CheckCircleIcon, ClockFadingIcon, XIcon } from "lucide-react";
+import {
+  CheckCircleIcon,
+  ClockFadingIcon,
+  LoaderCircleIcon,
+  XIcon,
+} from "lucide-react";
 
 import type {
   ChoreDefinition,
   ChoreInstance,
   TeamMember,
 } from "@chores/shared";
+import { cn } from "@chores/ui";
 
 interface ChoreDetailSheetProps {
   definition: ChoreDefinition;
@@ -35,6 +41,7 @@ export function ChoreDetailSheet({
   onClose,
 }: ChoreDetailSheetProps) {
   const isCompleted = !!instance?.completedAt;
+  const isLoadingState = isMarkingDone || isMarkingUndone;
   const assigneeId = instance?.assigneeId ?? definition.defaultAssigneeId;
 
   const recurrenceLabel = getRecurrenceLabel(definition);
@@ -95,7 +102,14 @@ export function ChoreDetailSheet({
             </p>
             {isCompleted ? (
               <p className="flex items-center gap-1.5 text-sm text-green-700 dark:text-green-400">
-                <CheckCircleIcon size={16} />
+                {isLoadingState ? (
+                  <LoaderCircleIcon
+                    size={16}
+                    className="animate-spin"
+                  />
+                ) : (
+                  <CheckCircleIcon size={16} />
+                )}
                 <span>
                   Done
                   {instance?.completedAt && (
@@ -108,7 +122,14 @@ export function ChoreDetailSheet({
               </p>
             ) : (
               <p className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-200">
-                <ClockFadingIcon size={16} />
+                {isLoadingState ? (
+                  <LoaderCircleIcon
+                    size={16}
+                    className="animate-spin"
+                  />
+                ) : (
+                  <ClockFadingIcon size={16} />
+                )}
                 <span>Pending</span>
               </p>
             )}
@@ -140,14 +161,20 @@ export function ChoreDetailSheet({
           {isCompleted ? (
             <button
               onClick={onMarkUndone}
-              className="w-full py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-lg transition-colors"
+              className={cn(
+                "w-full py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-lg transition-colors",
+                `${isMarkingUndone ? "opacity-40" : ""}`,
+              )}
             >
               {isMarkingUndone ? "Undoing..." : "Mark as Incomplete"}
             </button>
           ) : (
             <button
               onClick={onMarkDone}
-              className="w-full py-2.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
+              className={cn(
+                "w-full py-2.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors",
+                `${isMarkingDone ? "opacity-40" : ""}`,
+              )}
             >
               {isMarkingDone ? "Completing..." : "Mark as Done"}
             </button>
