@@ -1,3 +1,4 @@
+import { format } from "date-fns";
 import { useState } from "react";
 
 import type {
@@ -14,6 +15,7 @@ import { ChoreModal } from "./ChoreModal";
 import { EmptyState } from "./EmptyState";
 import { FloatingActionButton } from "./FloatingActionButton";
 import { Header } from "./Header";
+import { LoadingState } from "./LoadingState";
 import { MiniCalendar } from "./MiniCalendar";
 import { MonthDayList } from "./MonthDayList";
 import { MonthView } from "./MonthView";
@@ -22,6 +24,7 @@ import { WeekView } from "./WeekView";
 
 type Sheet =
   | { type: "none" }
+  | { type: "team" }
   | { type: "addChore" }
   | { type: "editChore"; definition: ChoreDefinition }
   | {
@@ -29,33 +32,31 @@ type Sheet =
       definition: ChoreDefinition;
       instance?: ChoreInstance;
       dueDate: string;
-      instanceId: string;
-    }
-  | { type: "team" };
+    };
 
 interface CalendarViewProps {
   definitions: ChoreDefinition[];
+  isLoading: boolean;
   instances: ChoreInstance[];
   members: TeamMember[];
+  isMarkCompletePending: boolean;
+  isMarkIncompletePending: boolean;
   onAddDefinition: (def: Omit<ChoreDefinition, "id">) => void;
   onUpdateDefinition: (id: string, def: Omit<ChoreDefinition, "id">) => void;
   onRemoveDefinition: (id: string) => void;
   onAddMember: (name: string, color: string) => void;
   onRemoveMember: (id: string) => void;
   onMarkComplete: (
-    instanceId: string,
     definitionId: string,
     dueDate: string,
     assigneeId?: string,
   ) => void;
   onMarkIncomplete: (
-    instanceId: string,
     definitionId: string,
     dueDate: string,
     assigneeId?: string,
   ) => void;
   onReassign: (
-    instanceId: string,
     definitionId: string,
     dueDate: string,
     assigneeId: string | undefined,
@@ -65,8 +66,11 @@ interface CalendarViewProps {
 
 export function CalendarView({
   definitions,
+  isLoading,
   instances,
   members,
+  isMarkCompletePending,
+  isMarkIncompletePending,
   onAddDefinition,
   onUpdateDefinition,
   onRemoveDefinition,
@@ -124,13 +128,12 @@ export function CalendarView({
           choreInstances={instances}
           choreDefinitions={definitions}
           members={members}
-          onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+          onChoreClick={({ definition, instance, dueDate }) =>
             setSheet({
               type: "choreDetail",
               definition,
               instance,
               dueDate,
-              instanceId,
             })
           }
           onDateSelect={setSelectedDate}
@@ -160,7 +163,9 @@ export function CalendarView({
         </div>
 
         {/* Main content */}
-        {definitions.length === 0 ? (
+        {isLoading && definitions.length === 0 ? (
+          <LoadingState>Loading data...</LoadingState>
+        ) : !isLoading && definitions.length === 0 ? (
           <EmptyState onAddChore={() => setSheet({ type: "addChore" })} />
         ) : selectedView === "month" ? (
           <MonthView
@@ -168,13 +173,12 @@ export function CalendarView({
             definitions={definitions}
             instances={instances}
             members={members}
-            onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+            onChoreClick={({ definition, instance, dueDate }) =>
               setSheet({
                 type: "choreDetail",
                 definition,
                 instance,
                 dueDate,
-                instanceId,
               })
             }
             onDateSelect={setSelectedDate}
@@ -192,13 +196,12 @@ export function CalendarView({
               definitions={definitions}
               instances={instances}
               members={members}
-              onChoreClick={({ definition, instance, dueDate, instanceId }) =>
+              onChoreClick={({ definition, instance, dueDate }) =>
                 setSheet({
                   type: "choreDetail",
                   definition,
                   instance,
                   dueDate,
-                  instanceId,
                 })
               }
               onDateSelect={setSelectedDate}
@@ -237,50 +240,6 @@ export function CalendarView({
         }
       />
 
-      {/* Chore Detail Sheet */}
-      {sheet.type === "choreDetail" && (
-        <ChoreDetailSheet
-          definition={sheet.definition}
-          instance={instances.find((i) => i.id === sheet.instanceId)}
-          dueDate={sheet.dueDate}
-          members={members}
-          onMarkDone={() => {
-            const assigneeId =
-              instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
-              sheet.definition.defaultAssigneeId;
-            onMarkComplete(
-              sheet.instanceId,
-              sheet.definition.id,
-              sheet.dueDate,
-              assigneeId,
-            );
-          }}
-          onMarkUndone={() => {
-            const assigneeId =
-              instances.find((i) => i.id === sheet.instanceId)?.assigneeId ??
-              sheet.definition.defaultAssigneeId;
-            onMarkIncomplete(
-              sheet.instanceId,
-              sheet.definition.id,
-              sheet.dueDate,
-              assigneeId,
-            );
-          }}
-          onReassign={(assigneeId) => {
-            onReassign(
-              sheet.instanceId,
-              sheet.definition.id,
-              sheet.dueDate,
-              assigneeId,
-            );
-          }}
-          onEditChore={() =>
-            setSheet({ type: "editChore", definition: sheet.definition })
-          }
-          onClose={() => setSheet({ type: "none" })}
-        />
-      )}
-
       {/* Team Modal */}
       <TeamModal
         open={sheet.type === "team"}
@@ -290,6 +249,42 @@ export function CalendarView({
         onRemoveMember={onRemoveMember}
         onClose={() => setSheet({ type: "none" })}
       />
+
+      {/* Chore Detail Sheet */}
+      {sheet.type === "choreDetail" && (
+        <ChoreDetailSheet
+          definition={sheet.definition}
+          instance={instances.find((i) => {
+            return (
+              i.definitionId === sheet.definition.id &&
+              format(new Date(i.dueDate), "yyyy-MM-dd") === sheet.dueDate
+            );
+          })}
+          dueDate={sheet.dueDate}
+          members={members}
+          isMarkingDone={isMarkCompletePending}
+          isMarkingUndone={isMarkIncompletePending}
+          onMarkDone={() => {
+            const assigneeId =
+              instances.find((i) => i.id === sheet.instance?.id)?.assigneeId ??
+              sheet.definition.defaultAssigneeId;
+            onMarkComplete(sheet.definition.id, sheet.dueDate, assigneeId!);
+          }}
+          onMarkUndone={() => {
+            const assigneeId =
+              instances.find((i) => i.id === sheet.instance?.id)?.assigneeId ??
+              sheet.definition.defaultAssigneeId;
+            onMarkIncomplete(sheet.definition.id, sheet.dueDate, assigneeId!);
+          }}
+          onReassign={(assigneeId) => {
+            onReassign(sheet.definition.id, sheet.dueDate, assigneeId);
+          }}
+          onEditChore={() =>
+            setSheet({ type: "editChore", definition: sheet.definition })
+          }
+          onClose={() => setSheet({ type: "none" })}
+        />
+      )}
     </div>
   );
 }

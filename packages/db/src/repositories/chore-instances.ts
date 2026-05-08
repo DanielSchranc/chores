@@ -15,11 +15,11 @@ function mapRow(row: ChoreInstanceRow): ChoreInstance {
     dueDate: row.due_date,
   };
 
-  if (row.assignee_id !== null) {
+  if (row.assignee_id != null) {
     result.assigneeId = row.assignee_id;
   }
 
-  if (row.completed_at !== null) {
+  if (row.completed_at != null) {
     result.completedAt = row.completed_at.toISOString();
   }
 
@@ -54,6 +54,7 @@ export async function findByDateRange(
     .where("due_date", ">=", startDate)
     .where("due_date", "<=", endDate)
     .execute();
+
   return rows.map(mapRow);
 }
 
@@ -61,6 +62,22 @@ export async function upsert(
   db: Kysely<Database>,
   input: CreateChoreInstance,
 ): Promise<ChoreInstance> {
+  const conflictUpdate: {
+    updated_at: Date;
+    assignee_id?: string | null;
+    completed_at?: Date | null;
+  } = { updated_at: new Date() };
+
+  if ("assigneeId" in input) {
+    conflictUpdate.assignee_id = input.assigneeId ?? null;
+  }
+
+  if ("completedAt" in input) {
+    conflictUpdate.completed_at = input.completedAt
+      ? new Date(input.completedAt)
+      : null;
+  }
+
   const row = await db
     .insertInto("chore_instances")
     .values({
@@ -70,12 +87,11 @@ export async function upsert(
       completed_at: input.completedAt ? new Date(input.completedAt) : null,
     })
     .onConflict((oc) =>
-      oc.columns(["definition_id", "due_date"]).doUpdateSet({
-        updated_at: new Date(),
-      }),
+      oc.columns(["definition_id", "due_date"]).doUpdateSet(conflictUpdate),
     )
     .returningAll()
     .executeTakeFirstOrThrow();
+
   return mapRow(row);
 }
 
@@ -88,10 +104,18 @@ export async function update(
     updated_at: new Date(),
   };
 
-  if (input.definitionId !== undefined)
+  if (input.definitionId !== undefined) {
     setValues.definition_id = input.definitionId;
-  if (input.dueDate !== undefined) setValues.due_date = input.dueDate;
-  if (input.assigneeId !== undefined) setValues.assignee_id = input.assigneeId;
+  }
+
+  if (input.dueDate !== undefined) {
+    setValues.due_date = input.dueDate;
+  }
+
+  if (input.assigneeId !== undefined) {
+    setValues.assignee_id = input.assigneeId;
+  }
+
   if (input.completedAt !== undefined) {
     setValues.completed_at = input.completedAt
       ? new Date(input.completedAt)
@@ -104,6 +128,7 @@ export async function update(
     .where("id", "=", id)
     .returningAll()
     .executeTakeFirst();
+
   return row ? mapRow(row) : undefined;
 }
 

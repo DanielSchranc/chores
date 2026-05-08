@@ -23,7 +23,6 @@ interface CellChore {
   definition: ChoreDefinition;
   instance?: ChoreInstance;
   dueDate: string;
-  instanceId: string;
 }
 
 interface MonthViewProps {
@@ -53,18 +52,20 @@ export function MonthView({
 
   const choresByDate = new Map<string, CellChore[]>();
 
-  for (const def of definitions) {
-    const occurrences = generateOccurrences(def, calStart, calEnd);
+  for (const definition of definitions) {
+    const occurrences = generateOccurrences(definition, calStart, calEnd);
     for (const date of occurrences) {
       const dateStr = format(date, "yyyy-MM-dd");
-      const instanceId = `${def.id}:${dateStr}`;
-      const instance = instances.find((i) => i.id === instanceId);
+      const instance = instances.find(
+        (i) =>
+          i.definitionId === definition.id &&
+          format(new Date(i.dueDate), "yyyy-MM-dd") === dateStr,
+      );
       const existing = choresByDate.get(dateStr) ?? [];
       existing.push({
-        definition: def,
+        definition: definition,
         instance,
         dueDate: dateStr,
-        instanceId,
       });
       choresByDate.set(dateStr, existing);
     }

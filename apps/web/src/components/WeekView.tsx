@@ -26,7 +26,6 @@ interface WeekChore {
   definition: ChoreDefinition;
   instance?: ChoreInstance;
   dueDate: string;
-  instanceId: string;
 }
 
 function useNow(intervalMs = 60_000): Date {
@@ -49,7 +48,6 @@ interface WeekViewProps {
     definition: ChoreDefinition;
     instance?: ChoreInstance;
     dueDate: string;
-    instanceId: string;
   }) => void;
   onDateSelect: (date: Date) => void;
   onTimeSlotDoubleClick: (date: Date, time: string) => void;
@@ -78,18 +76,20 @@ export function WeekView({
   for (const day of days) {
     choresByDate.set(format(day, "yyyy-MM-dd"), []);
   }
-  for (const def of definitions) {
-    const occurrences = generateOccurrences(def, rangeStart, rangeEnd);
+  for (const definition of definitions) {
+    const occurrences = generateOccurrences(definition, rangeStart, rangeEnd);
     for (const date of occurrences) {
       const dateStr = format(date, "yyyy-MM-dd");
-      const instanceId = `${def.id}:${dateStr}`;
-      const instance = instances.find((i) => i.id === instanceId);
+      const instance = instances.find(
+        (i) =>
+          i.definitionId === definition.id &&
+          format(new Date(i.dueDate), "yyyy-MM-dd") === dateStr,
+      );
       const existing = choresByDate.get(dateStr) ?? [];
       existing.push({
-        definition: def,
+        definition,
         instance,
         dueDate: dateStr,
-        instanceId,
       });
       choresByDate.set(dateStr, existing);
     }
@@ -161,9 +161,11 @@ export function WeekView({
                 const assignee = memberId
                   ? members.find((m) => m.id === memberId)
                   : undefined;
+                const choreChipId = `${chore.definition.id}:${chore.dueDate}`;
+
                 return (
                   <ChoreChip
-                    key={chore.instanceId}
+                    key={choreChipId}
                     title={chore.definition.title}
                     assignee={assignee}
                     completed={!!chore.instance?.completedAt}
@@ -246,65 +248,62 @@ export function WeekView({
                 )}
 
                 {/* Timed chore blocks */}
-                {timedChores.map(
-                  ({ definition: def, instance, dueDate, instanceId }) => {
-                    const [hStr, mStr] = (def.time ?? "00:00").split(":");
-                    const hour = parseInt(hStr ?? "0", 10);
-                    const minute = parseInt(mStr ?? "0", 10);
-                    const topRem =
-                      hour * HOUR_HEIGHT_REM + (minute / 60) * HOUR_HEIGHT_REM;
-                    const color = stringToColor(def.id);
-                    const memberId =
-                      instance?.assigneeId ?? def.defaultAssigneeId;
-                    const assignee = memberId
-                      ? members.find((m) => m.id === memberId)
-                      : undefined;
-                    const initials = assignee
-                      ? assignee.name
-                          .split(" ")
-                          .map((n) => n[0])
-                          .join("")
-                          .toUpperCase()
-                          .slice(0, 2)
-                      : null;
-                    return (
-                      <button
-                        key={instanceId}
-                        onClick={() =>
-                          onChoreClick({
-                            definition: def,
-                            instance,
-                            dueDate,
-                            instanceId,
-                          })
-                        }
-                        className="absolute left-0 right-0 mx-0.5 rounded text-xs overflow-hidden z-10 flex items-center gap-1 px-1"
-                        style={{
-                          top: `${topRem}rem`,
-                          height: `${HOUR_HEIGHT_REM}rem`,
-                          backgroundColor: color + "22",
-                          borderLeft: `3px solid ${color}`,
-                          color,
-                          opacity: instance?.completedAt ? 0.5 : 1,
-                        }}
-                      >
-                        <span className="truncate flex-1 font-medium">
-                          {def.title}
+                {timedChores.map(({ definition, instance, dueDate }) => {
+                  const [hr, min] = (definition.time ?? "00:00").split(":");
+                  const hour = parseInt(hr ?? "0", 10);
+                  const minute = parseInt(min ?? "0", 10);
+                  const topRem =
+                    hour * HOUR_HEIGHT_REM + (minute / 60) * HOUR_HEIGHT_REM;
+                  const color = stringToColor(definition.id);
+                  const memberId =
+                    instance?.assigneeId ?? definition.defaultAssigneeId;
+                  const assignee = memberId
+                    ? members.find((member) => member.id === memberId)
+                    : undefined;
+                  const initials = assignee
+                    ? assignee.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")
+                        .toUpperCase()
+                        .slice(0, 2)
+                    : null;
+                  return (
+                    <button
+                      key={`${definition.id}:${dueDate}`}
+                      onClick={() =>
+                        onChoreClick({
+                          definition,
+                          instance,
+                          dueDate,
+                        })
+                      }
+                      className="absolute left-0 right-0 mx-0.5 rounded text-xs overflow-hidden z-10 flex items-center gap-1 px-1"
+                      style={{
+                        color,
+                        top: `${topRem}rem`,
+                        height: `${HOUR_HEIGHT_REM}rem`,
+                        backgroundColor: color + "22",
+                        borderLeft: `3px solid ${color}`,
+                        opacity: instance?.completedAt ? 0.5 : 1,
+                      }}
+                    >
+                      <span className="truncate flex-1 font-medium">
+                        {definition.title}
+                      </span>
+                      {initials && (
+                        <span
+                          className="flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white"
+                          style={{
+                            backgroundColor: assignee?.color ?? color,
+                          }}
+                        >
+                          {initials}
                         </span>
-                        {initials && (
-                          <span
-                            className="flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white"
-                            style={{
-                              backgroundColor: assignee?.color ?? color,
-                            }}
-                          >
-                            {initials}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  },
-                )}
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             );
           })}

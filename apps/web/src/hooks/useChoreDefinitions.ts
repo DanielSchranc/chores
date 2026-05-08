@@ -9,7 +9,7 @@ const QUERY_KEY = ["choreDefinitions", "list"] as const;
 export function useChoreDefinitions() {
   const queryClient = useQueryClient();
 
-  const { data: definitions = [] } = useQuery({
+  const { data: definitions = [], isLoading: isLoadingDefinitions } = useQuery({
     queryKey: QUERY_KEY,
     queryFn: () => orpc.choreDefinitions.list(),
   });
@@ -18,7 +18,10 @@ export function useChoreDefinitions() {
     mutationFn: (def: Omit<ChoreDefinition, "id">) =>
       orpc.choreDefinitions.create(def),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+      queryClient.invalidateQueries(
+        { queryKey: QUERY_KEY },
+        { throwOnError: true },
+      );
     },
   });
 
@@ -27,14 +30,20 @@ export function useChoreDefinitions() {
       input: { id: string } & Partial<Omit<ChoreDefinition, "id">>,
     ) => orpc.choreDefinitions.update(input),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+      queryClient.invalidateQueries(
+        { queryKey: QUERY_KEY },
+        { throwOnError: true },
+      );
     },
   });
 
   const removeMutation = useMutation({
     mutationFn: (id: string) => orpc.choreDefinitions.remove({ id }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+      queryClient.invalidateQueries(
+        { queryKey: QUERY_KEY },
+        { throwOnError: true },
+      );
     },
   });
 
@@ -55,5 +64,11 @@ export function useChoreDefinitions() {
     return removeMutation.mutateAsync(id);
   }
 
-  return { definitions, addDefinition, updateDefinition, removeDefinition };
+  return {
+    definitions,
+    isLoadingDefinitions,
+    addDefinition,
+    updateDefinition,
+    removeDefinition,
+  };
 }

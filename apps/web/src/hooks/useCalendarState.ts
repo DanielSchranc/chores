@@ -14,6 +14,8 @@ import { useState } from "react";
 import type { CalendarView } from "@/lib/types";
 
 const WEEK_STARTS_ON = 1; // Monday
+const HOUR_IN_MILLIS = 60 * 60 * 1000;
+const DAY_IN_MILLIS = 24 * HOUR_IN_MILLIS;
 
 interface CalendarState {
   selectedDate: Date;
@@ -45,7 +47,7 @@ function deriveRange(
   const rangeStart = startOfWeek(date, { weekStartsOn: WEEK_STARTS_ON });
   const rangeEnd =
     view === "workWeek"
-      ? new Date(rangeStart.getTime() + 4 * 24 * 60 * 60 * 1000) // Mon–Fri
+      ? new Date(rangeStart.getTime() + 4 * DAY_IN_MILLIS) // Mon–Fri
       : endOfWeek(date, { weekStartsOn: WEEK_STARTS_ON }); // Mon–Sun
 
   const headerLabel =

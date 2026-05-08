@@ -1,5 +1,5 @@
 import { format, parseISO } from "date-fns";
-import { CheckCircleIcon, XIcon } from "lucide-react";
+import { CheckCircleIcon, ClockFadingIcon, XIcon } from "lucide-react";
 
 import type {
   ChoreDefinition,
@@ -12,6 +12,8 @@ interface ChoreDetailSheetProps {
   instance?: ChoreInstance;
   dueDate: string;
   members: TeamMember[];
+  isMarkingDone: boolean;
+  isMarkingUndone: boolean;
   onMarkDone: () => void;
   onMarkUndone: () => void;
   onReassign: (assigneeId: string | undefined) => void;
@@ -24,13 +26,15 @@ export function ChoreDetailSheet({
   instance,
   dueDate,
   members,
+  isMarkingDone,
+  isMarkingUndone,
   onMarkDone,
   onMarkUndone,
   onReassign,
   onEditChore,
   onClose,
 }: ChoreDetailSheetProps) {
-  const completed = !!instance?.completedAt;
+  const isCompleted = !!instance?.completedAt;
   const assigneeId = instance?.assigneeId ?? definition.defaultAssigneeId;
 
   const recurrenceLabel = getRecurrenceLabel(definition);
@@ -89,8 +93,8 @@ export function ChoreDetailSheet({
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">
               Status
             </p>
-            {completed ? (
-              <div className="flex items-center gap-1.5 text-sm text-green-700 dark:text-green-400">
+            {isCompleted ? (
+              <p className="flex items-center gap-1.5 text-sm text-green-700 dark:text-green-400">
                 <CheckCircleIcon size={16} />
                 <span>
                   Done
@@ -101,9 +105,12 @@ export function ChoreDetailSheet({
                     </span>
                   )}
                 </span>
-              </div>
+              </p>
             ) : (
-              <p className="text-sm text-gray-500">Pending</p>
+              <p className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-200">
+                <ClockFadingIcon size={16} />
+                <span>Pending</span>
+              </p>
             )}
           </div>
 
@@ -129,20 +136,20 @@ export function ChoreDetailSheet({
           </div>
         </div>
 
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700 space-y-2">
-          {completed ? (
+        <div className="flex items-center gap-1.5 p-4 border-t border-gray-200 dark:border-gray-700">
+          {isCompleted ? (
             <button
               onClick={onMarkUndone}
               className="w-full py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-lg transition-colors"
             >
-              Mark as Incomplete
+              {isMarkingUndone ? "Undoing..." : "Mark as Incomplete"}
             </button>
           ) : (
             <button
               onClick={onMarkDone}
               className="w-full py-2.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors"
             >
-              Mark as Done
+              {isMarkingDone ? "Completing..." : "Mark as Done"}
             </button>
           )}
           <button

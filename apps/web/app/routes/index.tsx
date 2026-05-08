@@ -11,21 +11,31 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { members, addMember, removeMember } = useTeamMembers();
-  const { definitions, addDefinition, updateDefinition, removeDefinition } =
-    useChoreDefinitions();
+  const {
+    definitions,
+    isLoadingDefinitions,
+    addDefinition,
+    updateDefinition,
+    removeDefinition,
+  } = useChoreDefinitions();
   const {
     instances,
     markComplete,
     markIncomplete,
     reassign,
     removeInstancesForDefinition,
+    isMarkCompletePending,
+    isMarkIncompletePending,
   } = useChoreInstances();
 
   return (
     <CalendarView
       definitions={definitions}
+      isLoading={isLoadingDefinitions}
       instances={instances}
       members={members}
+      isMarkCompletePending={isMarkCompletePending}
+      isMarkIncompletePending={isMarkIncompletePending}
       onAddDefinition={addDefinition}
       onUpdateDefinition={updateDefinition}
       onRemoveDefinition={removeDefinition}

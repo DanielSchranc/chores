@@ -57,7 +57,6 @@ export function useChoreInstances() {
   }
 
   function markComplete(
-    _instanceId: string,
     definitionId: string,
     dueDate: string,
     assigneeId?: string,
@@ -70,7 +69,6 @@ export function useChoreInstances() {
   }
 
   function markIncomplete(
-    _instanceId: string,
     definitionId: string,
     dueDate: string,
   ): Promise<ChoreInstance> {
@@ -78,7 +76,6 @@ export function useChoreInstances() {
   }
 
   function reassign(
-    _instanceId: string,
     definitionId: string,
     dueDate: string,
     assigneeId: string | undefined,
@@ -99,5 +96,7 @@ export function useChoreInstances() {
     markIncomplete,
     reassign,
     removeInstancesForDefinition,
+    isMarkCompletePending: markCompleteMutation.isPending,
+    isMarkIncompletePending: markIncompleteMutation.isPending,
   };
 }

@@ -14,7 +14,6 @@ interface CellChore {
   definition: ChoreDefinition;
   instance?: ChoreInstance;
   dueDate: string;
-  instanceId: string;
 }
 
 interface CalendarCellProps {
@@ -92,9 +91,11 @@ export function CalendarCell({
             ? members.find((m) => m.id === memberId)
             : undefined;
           const color = stringToColor(chore.definition.id);
+          const choreChipId = `${chore.definition.id}:${chore.dueDate}`;
+
           return (
             <ChoreChip
-              key={chore.instanceId}
+              key={choreChipId}
               title={chore.definition.title}
               time={chore.definition.time}
               assignee={assignee}

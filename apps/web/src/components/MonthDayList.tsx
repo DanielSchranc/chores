@@ -21,7 +21,6 @@ interface ChoreClickPayload {
   definition: ChoreDefinition;
   instance?: ChoreInstance;
   dueDate: string;
-  instanceId: string;
 }
 
 interface MonthDayListProps {
@@ -73,7 +72,6 @@ export function MonthDayList({
               definition,
               instance: inst,
               dueDate: dateStr,
-              instanceId: inst.id,
             });
             return acc;
           }, []);
@@ -115,9 +113,11 @@ export function MonthDayList({
                     ? members.find((m) => m.id === assigneeId)
                     : undefined;
                   const color = stringToColor(chore.definition.id);
+                  const choreChipId = `${chore.definition.id}:${chore.dueDate}`;
+
                   return (
                     <ChoreChip
-                      key={chore.instanceId}
+                      key={choreChipId}
                       title={chore.definition.title}
                       time={chore.definition.time}
                       assignee={assignee}

@@ -26,8 +26,11 @@ const noop = vi.fn();
 
 const baseProps = {
   definitions: [] as ChoreDefinition[],
+  isLoading: false,
   instances: [] as ChoreInstance[],
   members: [] as TeamMember[],
+  isMarkCompletePending: false,
+  isMarkIncompletePending: false,
   onAddDefinition: noop,
   onUpdateDefinition: noop,
   onRemoveDefinition: noop,
