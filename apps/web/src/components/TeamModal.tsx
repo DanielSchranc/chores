@@ -9,7 +9,7 @@ import {
   Input,
 } from "@chores/ui";
 
-import { COLORS } from "@/lib/colors";
+import { Color, COLORS } from "@/lib/colors";
 
 interface TeamModalProps {
   open: boolean;
@@ -29,14 +29,14 @@ export function TeamModal({
   onClose,
 }: TeamModalProps) {
   const [name, setName] = useState("");
-  const [color, setColor] = useState(COLORS[0] ?? "#3b82f6");
+  const [color, setColor] = useState(COLORS[0] ?? Color.Blue);
 
   function handleAdd(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!name.trim()) return;
     onAddMember(name.trim(), color);
     setName("");
-    setColor(COLORS[members.length % COLORS.length] ?? "#3b82f6");
+    setColor(COLORS[members.length % COLORS.length] ?? Color.Blue);
   }
 
   function handleRemove(member: TeamMember) {

@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import type { TeamMember } from "@chores/shared";
 
-import { COLORS } from "@/lib/colors";
+import { Color, COLORS } from "@/lib/colors";
 import { orpc } from "@/lib/orpc";
 
 const QUERY_KEY = ["teamMembers", "list"] as const;
@@ -41,7 +41,7 @@ export function useTeamMembers() {
   function addMember(name: string, color?: string): Promise<TeamMember> {
     return createMutation.mutateAsync({
       name,
-      color: color ?? COLORS[members.length % COLORS.length] ?? "#3b82f6",
+      color: color ?? COLORS[members.length % COLORS.length] ?? Color.Blue,
     });
   }
 
