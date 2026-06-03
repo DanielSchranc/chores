@@ -9,7 +9,7 @@ import {
 } from "@chores/db";
 import { CreateTeamMemberSchema, UpdateTeamMemberSchema } from "@chores/shared";
 
-import { o } from "../builder";
+import { o } from "@/server/rpc/builder";
 
 export const teamMembersRouter = {
   list: o.handler(async ({ context }) => {

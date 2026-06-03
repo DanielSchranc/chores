@@ -5,8 +5,8 @@ import { createRouterClient } from "@orpc/server";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 
-import { createContext } from "../server/rpc/context";
-import { router } from "../server/rpc/router";
+import { createContext } from "@/server/rpc/context";
+import { router } from "@/server/rpc/router";
 
 const getORPCClient = createIsomorphicFn()
   .server(() =>

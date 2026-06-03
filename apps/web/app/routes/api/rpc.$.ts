@@ -2,8 +2,8 @@ import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { createContext } from "../../../src/server/rpc/context";
-import { router } from "../../../src/server/rpc/router";
+import { createContext } from "@/server/rpc/context";
+import { router } from "@/server/rpc/router";
 
 const rpcHandler = new RPCHandler(router, {
   interceptors: [

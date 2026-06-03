@@ -8,7 +8,8 @@ import {
 } from "@tanstack/react-router";
 import React from "react";
 
-import { ThemeProvider } from "../../src/context/ThemeContext";
+import { ThemeProvider } from "@/context/ThemeContext";
+
 import appCss from "../../styles/app.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
